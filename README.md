@@ -1,149 +1,154 @@
-# Anima
+# Anima Pub
 
-**Ask Claude for a biology figure. Get an interactive, sourced, isometric one.**
+**Biology figures for papers, talks and posters, built on [Anima](https://github.com/Garinmckayl/anima).**
 
-<h3><b>Help anima become bigger https://pledgeswarm.com/p/anima-00f5 </b></h3>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/icons-dark.png">
+  <img src="assets/showcase/icons-light.png" alt="Eighteen icons from the library, including a kidney section, podocyte, glomerulus, black mouse, cochlea, skin block, sensor band, a person drinking, respiratory supercomplex, nephron, osmometer, muscle fibres and a DXA scan">
+</picture>
 
-<p>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Garinmckayl/anima"></a>
-  <a href="https://github.com/Garinmckayl/anima/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Garinmckayl/anima/ci.yml?branch=main&label=CI"></a>
-  <a href="https://github.com/Garinmckayl/anima/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Garinmckayl/anima?include_prereleases"></a>
-  <a href="https://github.com/Garinmckayl/anima/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Garinmckayl/anima?style=flat"></a>
-  <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime%20dependencies-0-brightgreen">
-</p>
+[Anima](https://github.com/Garinmckayl/anima) is a [Claude Code](https://claude.com/claude-code) skill that turns a question about biology into an interactive, sourced figure. Anima Pub keeps all of that and adds what research figures also need: a large icon library, cell and protein drawings, and export to the formats journals and slides use.
 
-A [Claude Code](https://claude.com/claude-code) skill that turns "show me how cocaine and amphetamine act differently at a dopamine synapse" into a live, standalone page: real structures, a mechanism you can toggle, a readout driven by one small model, and a citation for every number on screen.
+It is an independent extension, not an official Anima release.
 
-<p align="center">
-  <img src="assets/demo.gif" alt="Five interactive figures: dopamine receptors, stimulants at the dopamine transporter, the reward pathway, semaglutide on a beta cell, and estrogen in an aggression circuit" width="720">
-</p>
+**[What's new](#whats-new)** · **[Get started](#get-started)** · **[Use the icons](#use-the-icons)** · **[Export a figure](#export-a-figure)** · **[Accuracy](#accuracy-and-limits)** · **[Credits](#credits-and-licence)**
 
-<p align="center">
-  <a href="https://anilogy.gg"><b>Anilogy — live figures, app &amp; documentation</b></a> ·
-  <a href="assets/anima-launch.mp4">35-second launch video</a> ·
-  <a href="assets/demo.mp4">Full demo (MP4)</a> ·
-  <a href="https://github.com/Garinmckayl/anima/issues/new?template=figure_request.yml">Request a figure</a>
-</p>
+## What's new
 
-## Why it exists
+| | Original Anima | Anima Pub adds |
+|---|---|---|
+| **Icons** | None; each figure draws its own parts | 293 drawn icons in one shared style, each in light and dark |
+| **People and studies** | – | Adults, teens and children, different body sizes, silhouettes, and study scenes |
+| **Cells and proteins** | General shapes, membranes, helices and molecules | Ready-made organelle, kidney, muscle, blood vessel and collagen parts, plus proteins traced from published structures |
+| **Outside icons** | – | Search across Bioicons and Reactome, with credits recorded for you |
+| **Output** | Interactive web pages, plus SVG from `.ani` files | SVG and 300 DPI PNG from one command, plus GIFs from a recording |
+| **Everything else** | Interactive figures, sourcing rules, checks, `.ani` format | Kept as they are |
 
-Most science graphics are either static diagrams or confident-looking animations with no sources. This skill holds itself to a different standard:
+### Organs, cells and proteins
 
-- **Show the real structure.** Receptors, transporters, vesicles, brain regions and skeletal formulas, drawn as what they are. A mechanical metaphor is allowed only when it is labelled as one.
-- **Every number is cited.** If a figure shows a half-life, a homology or a trial size, the source is on the page, with its conditions. Numbers that could not be verified are left out, not rounded into plausibility.
-- **Say how sure we are.** Each figure separates what is established from what is one leading model, and what is rodent work from what is human work. The estrogen figure states outright that the human evidence is weak.
-- **Make it move for a reason.** Toggles change the mechanism, not the decoration: block a receptor, block a transporter, change glucose, change exposure.
-- **Educational, never advice.** Drug figures explain mechanism only: no doses, no routes, no schedules, no recommendations.
+Healthy and diseased kidney, every nephron segment, the filtration barrier, muscle, mitochondria, islets, skin and more.
 
-## Install
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/cells-dark.png">
+  <img src="assets/showcase/cells-light.png" alt="Fibrotic kidney, altered filtration barrier, tubule segments, sarcomere, pancreatic islet, swelling cell, complex I, ATP synthase, collagen IV, rough ER, thick ascending limb cell and skin capillaries">
+</picture>
+
+### People and human studies
+
+Everyone shares the same proportions, so figures look like one set. The wearable sensor is a generic, screenless band and does not show a real product.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/people-dark.png">
+  <img src="assets/showcase/people-light.png" alt="A woman, an older man, a person with obesity, a teenager, a boy, a silhouette, and study scenes: weighing, infusion, sauna, breathing mask, blood draw and recruitment">
+</picture>
+
+### Lab work
+
+Instruments, assays, samples and animals. The default mouse is black, like C57BL/6; white and brown coats are included.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/lab-dark.png">
+  <img src="assets/showcase/lab-light.png" alt="Microscope, well plate, centrifuge, western blot, mass spectrometer, pipette, respirometer, brown mouse, metabolic cage, urine dipstick, hematocrit tubes and spectrometer">
+</picture>
+
+### Proteins at true relative size
+
+The respiratory chain is traced from Protein Data Bank structures [8PW6](https://www.rcsb.org/structure/8PW6), [1ZOY](https://www.rcsb.org/structure/1ZOY), [8H9S](https://www.rcsb.org/structure/8H9S) and [1HRC](https://www.rcsb.org/structure/1HRC). All the proteins share one scale with the membrane, so their sizes can be compared. The structures come from more than one species.
+
+![Respiratory chain in the inner mitochondrial membrane: complexes I to IV, coenzyme Q, cytochrome c and ATP synthase, with electron and proton paths](assets/showcase/respiratory-chain.png)
+
+## Get started
+
+You need [Node.js](https://nodejs.org) 20.10 or later. There is nothing else to install for the icons. Exporting also needs Chrome or Chromium, and GIFs need [ffmpeg](https://ffmpeg.org).
 
 ```sh
-npx skills add Garinmckayl/anima -g -a claude-code
+git clone -b pub-extensions https://github.com/stdecker/anima-pub.git
+cd anima-pub
+node scripts/icons.mjs
 ```
 
-Requires Claude Code and Node.js 20.10 or later. The drawing kit uses only Node built-ins and has zero runtime dependencies. Chrome or Chromium is needed only for the capture and verification scripts.
+That writes every icon as an SVG, in light and dark, to `exports/icons/`. Open `exports/icons/index.html` to browse and search them.
 
-## Use it
+### With Claude Code
 
-In Claude Code:
-
-```text
-/anima show how cocaine and amphetamine act differently at the dopamine transporter, with a drug selector and sourced mechanisms; standalone HTML
-```
+Open this folder in Claude Code and describe the figure. Name the icons or parts you want to reuse:
 
 ```text
-/anima visualize semaglutide acting on a pancreatic beta cell, with glucose-dependent insulin release, cited label numbers and an educational-use note
-```
-
-```text
-/anima show D1 and D2 receptor signalling in a striatal neuron, with the G-protein cycle and a receptor-antagonist toggle
+Follow SKILL.md to make a figure of how the kidney responds to dehydration. Use the icons in
+kit/icons, cite every number, and give me a light version I can export for a paper.
 ```
 
 ```text
-/anima make a mid-sagittal brain showing the mesolimbic pathway and one model of how it changes with repeated drug exposure; cite every claim
+Make a study timeline: recruitment, consent, group allocation, a sauna session and a blood draw.
+Use the icons in kit/icons and keep text to a minimum.
 ```
 
-More to try:
+## Use the icons
 
-```text
-/anima show how CRISPR-Cas9 finds and cuts a target sequence, with a guide-mismatch toggle and cited cleavage numbers
+**In PowerPoint or Illustrator:** drag in an SVG from `exports/icons/`. The icons avoid SVG filters and masks, which often break on import.
+
+**In code:** place an icon by name.
+
+```js
+import { icon, iconSvg, ICONS } from './kit/icons/index.mjs';
+
+const kidney = icon('kidney', { x: 40, y: 40, size: 160, theme: 'light' });
+kidney.svg;            // SVG markup to put in your figure
+kidney.anchors.right;  // a point to attach an arrow or label to
+
+iconSvg('podocyte', { theme: 'dark' });  // one complete SVG file, as text
+ICONS.map((i) => i.id);                  // every name
 ```
 
-```text
-/anima animate the mitochondrial electron transport chain with a proton-gradient readout and an inhibitor toggle
+**Looking for something else?** Search Bioicons and Reactome, then download a result. Its author, licence and source are saved in `assets/icon-credits.json`.
+
+```sh
+node scripts/fetch-icon.mjs kidney --list
+node scripts/fetch-icon.mjs kidney --pick 1 --as organs/my-kidney
 ```
 
-Name the biological subject, the mechanism to explain, the audience and the output format. The skill sizes the job first (Figure, Hero or Epic), collects sources before drawing, builds the page, then checks it the way a reviewer would: zoomed in, in both themes, at phone width.
+`node scripts/pick-icons.mjs` opens a page where you choose between versions of the same icon. Later searches are then ranked by what you tend to pick.
 
-## Gallery
+## Export a figure
 
-Each figure builds to a standalone HTML page in dark and light themes. The links open the live pages, so they run in your browser. To open them from a clone, use the files in `examples/`.
+```sh
+node scripts/export-pub.mjs examples/crispr-cas9/crispr-cas9-light.html
+```
 
-| | |
+This writes an SVG and a 300 DPI PNG to `exports/`. Useful options:
+
+| Option | What it does |
 |---|---|
-| **[Dopamine receptors](https://anilogy.gg/examples/dopamine-receptors/dopamine-receptors.html)** ([light](https://anilogy.gg/examples/dopamine-receptors/dopamine-receptors-light.html))<br>D1-like receptors couple Gαs/olf and raise cAMP; D2-like receptors couple Gαi/o and lower it. Full G-protein cycle, a dopamine-level slider and a generic D2-antagonist toggle.<br><a href="https://anilogy.gg/examples/dopamine-receptors/dopamine-receptors.html"><img src="assets/thumbs/dopamine-receptors.png" width="420" alt="dopamine receptors"></a> | **[Stimulants at the transporter](https://anilogy.gg/examples/stimulants-dat/stimulants-dat.html)** ([light](https://anilogy.gg/examples/stimulants-dat/stimulants-dat-light.html))<br>None, cocaine or amphetamine. Reuptake, blockade, and amphetamine's transport, vesicle leak and reverse efflux. Skeletal formulas from PubChem.<br><a href="https://anilogy.gg/examples/stimulants-dat/stimulants-dat.html"><img src="assets/thumbs/stimulants-dat.png" width="420" alt="stimulants dat"></a> |
-| **[Reward and addiction](https://anilogy.gg/examples/reward-addiction/reward-addiction.html)** ([light](https://anilogy.gg/examples/reward-addiction/reward-addiction-light.html))<br>The mesolimbic pathway, a cue sequence, and one leading model of what changes after repeated exposure. Framed as a model, with sources.<br><a href="https://anilogy.gg/examples/reward-addiction/reward-addiction.html"><img src="assets/thumbs/reward-addiction.png" width="420" alt="reward addiction"></a> | **[Semaglutide and GLP-1](https://anilogy.gg/examples/semaglutide-glp1/semaglutide-glp1.html)** ([light](https://anilogy.gg/examples/semaglutide-glp1/semaglutide-glp1-light.html))<br>A GLP-1 receptor agonist on a beta cell: glucose-dependent insulin release, the molecule's engineered features, and the preclinical-versus-clinical state of the appetite and reward evidence.<br><a href="https://anilogy.gg/examples/semaglutide-glp1/semaglutide-glp1.html"><img src="assets/thumbs/semaglutide-glp1.png" width="420" alt="semaglutide glp1"></a> |
-| **[Estrogen and aggression](https://anilogy.gg/examples/estrogen-aggression/estrogen-aggression.html)** ([light](https://anilogy.gg/examples/estrogen-aggression/estrogen-aggression-light.html))<br>Testosterone to estradiol by aromatase, then estrogen receptor α, in an amygdala-type neuron. States that the human evidence is weak (pooled Fisher z 0.16 across 14 studies).<br><a href="https://anilogy.gg/examples/estrogen-aggression/estrogen-aggression.html"><img src="assets/thumbs/estrogen-aggression.png" width="420" alt="estrogen aggression"></a> | **[A myelinated neuron](https://anilogy.gg/examples/neuron/neuron.html)** ([light](https://anilogy.gg/examples/neuron/neuron-light.html))<br>Saltatory conduction along a myelinated axon with a hoverable synapse.<br><a href="https://anilogy.gg/examples/neuron/neuron.html"><img src="assets/thumbs/neuron.png" width="420" alt="neuron"></a> |
-| **[Sunflower seedling bending toward light](https://anilogy.gg/examples/sunflower-bend/sunflower-bend.html)** ([light](https://anilogy.gg/examples/sunflower-bend/sunflower-bend-light.html))<br>BendLab's two-state model (sensing lag and a saturating bend rate) running live. Move the sliders to see when the rate limit matters and when it can't be read from the trajectory. Model by [BendLab](https://github.com/Yash-Tripath1/Bendlab), reviewed for accuracy by its author; not peer reviewed. Includes three fitted presets from the author.<br><a href="https://anilogy.gg/examples/sunflower-bend/sunflower-bend.html"><img src="assets/thumbs/sunflower-bend.png" width="420" alt="sunflower bend"></a> | **[CRISPR-Cas9 target cleavage](https://anilogy.gg/examples/crispr-cas9/crispr-cas9.html)** ([light](https://anilogy.gg/examples/crispr-cas9/crispr-cas9-light.html))<br>SpCas9 R-loop zippering across a 20-nt protospacer + 5'-NGG-3' PAM, REC3 allosteric licensing, HNH docking and −3 blunt double-strand cleavage—with an on-target vs seed-mismatch toggle and cycle scrubber.<br><a href="https://anilogy.gg/examples/crispr-cas9/crispr-cas9.html"><img src="assets/thumbs/crispr-cas9.png" width="420" alt="crispr cas9"></a> |
+| `--dpi 600` | Changes the PNG resolution |
+| `--transparent` | Leaves the background clear, for slides |
+| `--video demo.mp4` | Also makes a GIF from a recording |
+| `--out my-folder` | Saves somewhere else |
 
-## What every figure has
+## What comes from Anima
 
-- A framed card: `Fig n` top left, a short title top right, the interaction hint bottom left, a live readout bottom right.
-- One small pure model that drives both the motion and the readout.
-- Hover or keyboard focus on any part for a one-line explanation.
-- A pause control (Space), a still frame under `prefers-reduced-motion`, and no animation while offscreen.
-- A sources block with real links, a plain list of what was simplified, and an educational-not-medical-advice note.
-- Both themes, with light as a first-class citizen.
+The interactive figures, the isometric drawing kit, the sourcing rules and the [`.ani` document format](ani/README.md) are the original project's work. The eight example figures are in [`examples/`](examples) and run live on the original site:
 
-## Make your own
+[Dopamine receptors](https://anilogy.gg/examples/dopamine-receptors/dopamine-receptors.html) · [Stimulants at the transporter](https://anilogy.gg/examples/stimulants-dat/stimulants-dat.html) · [Reward and addiction](https://anilogy.gg/examples/reward-addiction/reward-addiction.html) · [Semaglutide and GLP-1](https://anilogy.gg/examples/semaglutide-glp1/semaglutide-glp1.html) · [Estrogen and aggression](https://anilogy.gg/examples/estrogen-aggression/estrogen-aggression.html) · [A myelinated neuron](https://anilogy.gg/examples/neuron/neuron.html) · [Sunflower seedling](https://anilogy.gg/examples/sunflower-bend/sunflower-bend.html) · [CRISPR-Cas9](https://anilogy.gg/examples/crispr-cas9/crispr-cas9.html)
 
-Copy the closest example and change the biology:
+## Where things are
 
-```sh
-node examples/dopamine-receptors/build.mjs
-node examples/dopamine-receptors/build.mjs --light
-```
+| Folder | Contents |
+|---|---|
+| [`kit/icons/`](kit/icons) | The icon library |
+| [`kit/`](kit) | Anima's drawing kit, plus the added cell, organ and protein parts ([full list](kit/organelles.mjs)) |
+| [`assets/icons/`](assets/icons) | Icons downloaded from open libraries |
+| [`scripts/`](scripts) | Build, search, export and checking tools |
+| [`SKILL.md`](SKILL.md) | The instructions Claude follows to make a figure |
 
-Each `build.mjs` imports the kit from `kit/` and writes standalone pages next to itself. `kit/blob.mjs` draws organic forms, `kit/branch.mjs` branching structures, `kit/chem.mjs` molecules, helices and ribbons, and `kit/bio-audit.mjs` checks membrane intersections, label targets and declared scale. WebGL shaders and a 3D mode are optional extras for figures that need them.
+## Accuracy and limits
 
-Record a demo of your own figures with `scripts/make-demo.mjs` (needs Chrome and ffmpeg), and check a page with `scripts/capture.mjs`, `scripts/drive.mjs` and `scripts/lines.mjs`. [`CONTRIBUTING.md`](CONTRIBUTING.md) lists every check.
+- **Every number needs a source.** Anima's rule stays: a figure cites its numbers, with species and conditions, and leaves out what can't be verified.
+- **Icons are illustrations.** They are drawn to be recognisable and are not to scale. Check that one fits your system before you publish it. Simplified ones are titled "(schematic)".
+- **Some parts are simpler than others.** A few of the larger cell drawings in `kit/` are still plain diagrams.
+- **Not medical advice.** These figures are for teaching and communication, not diagnosis or treatment.
 
-## The `.ani` format (draft 0.1)
+## Credits and licence
 
-[`ani/`](ani) holds the open-source specification and reference implementation of `.ani`, a JSON scientific document format that separates biology, evidence/review tracking, declarative behavior and scene graphics into explicit layers. It has no dependency on any hosted product—anyone can validate, hash-patch, audit evidence staleness, render SVG or export a standalone interactive HTML page locally:
+Anima was created by [Natnael Getenew](https://github.com/Garinmckayl) and contributors. If you find this useful, please [star the original](https://github.com/Garinmckayl/anima) or [support it](https://pledgeswarm.com/p/anima-00f5).
 
-```sh
-cd ani && npm ci && npm test
-node bin/ani.js validate examples/crispr-cas9.ani
-node bin/ani.js report examples/crispr-cas9.ani
-node bin/ani.js render examples/crispr-cas9.ani --theme light --time 7.5 --out crispr.svg
-node bin/ani.js export examples/crispr-cas9.ani --theme dark --out crispr.html
-```
-
-Read [`ani/SPEC.md`](ani/SPEC.md) and [`ani/README.md`](ani/README.md) for the full contract, or visit [anilogy.gg](https://anilogy.gg) for documentation and the hosted editor.
-
-## How it works
-
-- [`SKILL.md`](SKILL.md) defines the workflow, visual standards, sourcing rules and safety limits.
-- [`kit/`](kit) is the isometric drawing library plus the biology primitives.
-- [`ani/`](ani) is the `.ani` scientific document format (schema, validator, atomic patcher, review tracker, behavior runtime, SVG renderer, standalone HTML exporter and CLI).
-- [`references/`](references) has general, neurobiology, pharmacology and molecular-biology guidance alongside the craft and rendering guides.
-- [`evals/evals.json`](evals/evals.json) holds representative biology requests with what a good answer must contain.
-
-## Sources and limits
-
-Every displayed number, including sizes, concentrations, potentials, rates and doses, must cite its source in the caption or a sources block, with species, tissue, conditions and units. Schematic scales are labelled as schematic.
-
-These are educational figures. They are not medical advice, not a validated anatomy atlas, and not a diagnostic or prescribing tool. Drug figures explain mechanism only. Biology varies between species, tissues and individuals, and a 2D or isometric illustration cannot capture every spatial relationship.
-
-If you or someone you know is struggling with substance use, a local health service or helpline can help.
-
-## Contribute
-
-Anima grows by figures. If a subject you know well is missing, [request it](https://github.com/Garinmckayl/anima/issues/new?template=figure_request.yml) or send a pull request with one. Issues labelled [good first issue](https://github.com/Garinmckayl/anima/labels/good%20first%20issue) are a place to start, and [`CONTRIBUTING.md`](CONTRIBUTING.md) lists every check.
-
-If Anima saved you time, a [star](https://github.com/Garinmckayl/anima) helps others find it.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+The code is under the [MIT licence](LICENSE). Icons in `assets/icons/` keep their own licences (CC0 or CC BY). If you use a CC BY icon, credit its author as listed in [`assets/icon-credits.json`](assets/icon-credits.json).

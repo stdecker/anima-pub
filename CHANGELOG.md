@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added in Anima Pub
+
+- A library of 293 icons in light and dark (`kit/icons/`), with a builder and searchable page (`scripts/icons.mjs`).
+- Organelle, kidney, muscle, blood vessel, collagen and protein parts in `kit/`, with respiratory-chain proteins traced from Protein Data Bank structures.
+- Icon search, download and credits for Bioicons and Reactome (`scripts/fetch-icon.mjs`, `scripts/find-icon.mjs`, `scripts/pick-icons.mjs`).
+- Export to SVG, high-resolution PNG and GIF (`scripts/export-pub.mjs`).
+- A new `README.md` for this extended version.
+
 ### Added
 
 - `crispr-cas9`, an editorial SpCas9 endonuclease figure showing 20-nt protospacer + 5'-NGG-3' PAM R-loop zippering, REC3 licensing, HNH conformational docking, blunt −3 double-strand cleavage, an on-target vs seed-mismatch toggle, and a cycle scrubber.
