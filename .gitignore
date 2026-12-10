@@ -14,3 +14,7 @@ tmp/
 # Anima-pub caches & previews
 assets/.bioicons-index.json
 exports/icon-preview.html
+
+# Anima-pub caches & previews
+assets/.bioicons-index.json
+exports/icon-preview.html
