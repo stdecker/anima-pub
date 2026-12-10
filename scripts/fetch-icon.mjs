@@ -40,8 +40,8 @@ if (args[0] === '--like') {
 } else if (args[0] === '--taste') {
   const r = record(prefs.rounds);
   console.log(`${r.rounds} rounds. The model's guess was right ${r.right} of ${r.guessed} times (random guessing: about ${r.chance.toFixed(1)}).`);
-  const why = explain(fit(prefs.rounds), prefs.rounds);
-  console.log(why.length ? `You tend to choose: ${why.map((w) => w.text).join('; ')}.` : 'Not enough picks to describe a style yet. Run: node scripts/pick-icons.mjs');
+  const why = explain(fit(prefs.rounds, prefs.blocks), prefs.rounds);
+  console.log(why.length ? `You lean toward: ${why.map((w) => w.text).join('; ')}.` : 'No clear style yet (it is described once the guesses clearly beat chance). Run: node scripts/pick-icons.mjs');
 } else if (args[0] === '--id') {
   const as = opt('--as'); if (!args[1] || !as) die('Usage: --id <icon-id> --as <category/name>');
   let c = (await bioicons()).find((i) => i.id === args[1]);
@@ -68,7 +68,7 @@ if (args[0] === '--like') {
   }
   let found = (await search(query, { refresh: args.includes('--refresh') })).sort((a, b) => b.relevance - a.relevance);
   if (!found.length) { console.log(`No icon in Bioicons or Reactome has "${query}" in its name.`); process.exit(0); }
-  const weights = fit(prefs.rounds);
+  const weights = fit(prefs.rounds, prefs.blocks);
   {
     // style can only be judged by looking at the file, so read the closest name matches (nothing is saved)
     found = found.slice(0, 24);

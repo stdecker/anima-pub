@@ -1,0 +1,515 @@
+{
+  "animals/mouse": {
+    "title": "mouse-small",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Animals/Servier/mouse-small.svg",
+    "id": "bioicons:cc-by-3.0/Animals/Servier/mouse-small.svg",
+    "added": "2026-12-09"
+  },
+  "animals/mouse-obese": {
+    "title": "mouse-fat",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Animals/Servier/mouse-fat.svg",
+    "id": "bioicons:cc-by-3.0/Animals/Servier/mouse-fat.svg",
+    "added": "2026-12-09"
+  },
+  "animals/rat": {
+    "title": "rat-adult",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Animals/Servier/rat-adult.svg",
+    "id": "bioicons:cc-by-3.0/Animals/Servier/rat-adult.svg",
+    "added": "2026-12-09"
+  },
+  "cells/adipocyte": {
+    "title": "White_Adipocyte",
+    "author": "Rahel-Khdhr",
+    "license": "cc-by-4.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-4.0/Human_physiology/Rahel-Khdhr/White_Adipocyte.svg",
+    "id": "bioicons:cc-by-4.0/Human_physiology/Rahel-Khdhr/White_Adipocyte.svg",
+    "added": "2026-12-09"
+  },
+  "cells/antibody": {
+    "title": "antibody_heavy_chain_vdj_recombination",
+    "author": "Derek-Croote",
+    "license": "cc-0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-0/Blood_Immunology/Derek-Croote/antibody_heavy_chain_vdj_recombination.svg",
+    "id": "bioicons:cc-0/Blood_Immunology/Derek-Croote/antibody_heavy_chain_vdj_recombination.svg",
+    "added": "2026-12-09"
+  },
+  "cells/collagen": {
+    "title": "collagen-3d",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Tissues/Servier/collagen-3d.svg",
+    "id": "bioicons:cc-by-3.0/Tissues/Servier/collagen-3d.svg",
+    "added": "2026-12-09"
+  },
+  "cells/endothelium": {
+    "title": "Endothelial cell",
+    "author": "Reactome",
+    "license": "cc-by-4.0",
+    "source": "Reactome",
+    "url": "https://reactome.org/icon/R-ICO-014492.svg",
+    "id": "reactome:R-ICO-014492",
+    "added": "2026-12-09"
+  },
+  "cells/epithelium": {
+    "title": "epithelium-cell-column",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Tissues/Servier/epithelium-cell-column.svg",
+    "id": "bioicons:cc-by-3.0/Tissues/Servier/epithelium-cell-column.svg",
+    "added": "2026-12-09"
+  },
+  "cells/erythrocyte": {
+    "title": "erythrocyte-3",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Blood_Immunology/Servier/erythrocyte-3.svg",
+    "id": "bioicons:cc-by-3.0/Blood_Immunology/Servier/erythrocyte-3.svg",
+    "added": "2026-12-09"
+  },
+  "cells/fibroblast": {
+    "title": "Fibroblast",
+    "author": "Reactome",
+    "license": "cc-by-4.0",
+    "source": "Reactome",
+    "url": "https://reactome.org/icon/R-ICO-014583.svg",
+    "id": "reactome:R-ICO-014583",
+    "added": "2026-12-09"
+  },
+  "cells/golgi": {
+    "title": "golgi-2d-1",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Intracellular_components/Servier/golgi-2d-1.svg",
+    "id": "bioicons:cc-by-3.0/Intracellular_components/Servier/golgi-2d-1.svg",
+    "added": "2026-12-09"
+  },
+  "cells/ion-channel": {
+    "title": "channel-lid-membrane",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Receptors_channels/Servier/channel-lid-membrane.svg",
+    "id": "bioicons:cc-by-3.0/Receptors_channels/Servier/channel-lid-membrane.svg",
+    "added": "2026-12-09"
+  },
+  "cells/macrophage": {
+    "title": "macrophage",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Blood_Immunology/Servier/macrophage.svg",
+    "id": "bioicons:cc-by-3.0/Blood_Immunology/Servier/macrophage.svg",
+    "added": "2026-12-09"
+  },
+  "cells/mitochondrion": {
+    "title": "mitochondrium-1",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Intracellular_components/Servier/mitochondrium-1.svg",
+    "id": "bioicons:cc-by-3.0/Intracellular_components/Servier/mitochondrium-1.svg",
+    "added": "2026-12-09"
+  },
+  "cells/neuron": {
+    "title": "Motor neuron",
+    "author": "Reactome",
+    "license": "cc-by-4.0",
+    "source": "Reactome",
+    "url": "https://reactome.org/icon/R-ICO-014093.svg",
+    "id": "reactome:R-ICO-014093",
+    "added": "2026-12-09"
+  },
+  "cells/nucleus": {
+    "title": "nucleus",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Intracellular_components/Servier/nucleus.svg",
+    "id": "bioicons:cc-by-3.0/Intracellular_components/Servier/nucleus.svg",
+    "added": "2026-12-09"
+  },
+  "cells/rough-er": {
+    "title": "Endoplasmic_Reticulum",
+    "author": "jaiganesh",
+    "license": "cc-0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-0/Intracellular_components/jaiganesh/Endoplasmic_Reticulum.svg",
+    "id": "bioicons:cc-0/Intracellular_components/jaiganesh/Endoplasmic_Reticulum.svg",
+    "added": "2026-12-09"
+  },
+  "clinical/blood-tube": {
+    "title": "tube_blood",
+    "author": "Helicase 11",
+    "license": "cc-by-4.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-4.0/Lab_apparatus/Helicase_11/tube_blood.svg",
+    "id": "bioicons:cc-by-4.0/Lab_apparatus/Helicase 11/tube_blood.svg",
+    "added": "2026-12-09"
+  },
+  "clinical/iv": {
+    "title": "perfusion-bag",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/perfusion-bag.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/perfusion-bag.svg",
+    "added": "2026-12-09"
+  },
+  "clinical/scale": {
+    "title": "scale",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Lab_apparatus/Servier/scale.svg",
+    "id": "bioicons:cc-by-3.0/Lab_apparatus/Servier/scale.svg",
+    "added": "2026-12-09"
+  },
+  "clinical/tablet": {
+    "title": "drug-tablet-7",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/drug-tablet-7.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/drug-tablet-7.svg",
+    "added": "2026-12-09"
+  },
+  "clinical/thermometer": {
+    "title": "thermometer",
+    "author": "kehan",
+    "license": "cc-0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-0/General_items/kehan/thermometer.svg",
+    "id": "bioicons:cc-0/General_items/kehan/thermometer.svg",
+    "added": "2026-12-09",
+    "frame": [
+      56.752,
+      25.215,
+      96.495,
+      254.674
+    ]
+  },
+  "food/fatty": {
+    "title": "fried-food",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/General_items/Servier/fried-food.svg",
+    "id": "bioicons:cc-by-3.0/General_items/Servier/fried-food.svg",
+    "added": "2026-12-09"
+  },
+  "food/healthy": {
+    "title": "salad",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/General_items/Servier/salad.svg",
+    "id": "bioicons:cc-by-3.0/General_items/Servier/salad.svg",
+    "added": "2026-12-09"
+  },
+  "lab/centrifuge": {
+    "title": "centrifuge",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Lab_apparatus/Servier/centrifuge.svg",
+    "id": "bioicons:cc-by-3.0/Lab_apparatus/Servier/centrifuge.svg",
+    "added": "2026-12-09"
+  },
+  "lab/computer": {
+    "title": "laptop",
+    "author": "Simon Dürr",
+    "license": "cc-0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-0/Computer_hardware/Simon_D%C3%BCrr/laptop.svg",
+    "id": "bioicons:cc-0/Computer_hardware/Simon Dürr/laptop.svg",
+    "added": "2026-12-09"
+  },
+  "lab/conical-tube": {
+    "title": "falcon-50ml-empty",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Microbiology/Servier/falcon-50ml-empty.svg",
+    "id": "bioicons:cc-by-3.0/Microbiology/Servier/falcon-50ml-empty.svg",
+    "added": "2026-12-09"
+  },
+  "lab/culture-flask": {
+    "title": "culture-flask-filled-lid",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Microbiology/Servier/culture-flask-filled-lid.svg",
+    "id": "bioicons:cc-by-3.0/Microbiology/Servier/culture-flask-filled-lid.svg",
+    "added": "2026-12-09"
+  },
+  "lab/flask": {
+    "title": "erlenmeyer_filled",
+    "author": "KeHan",
+    "license": "cc-0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-0/Lab_apparatus/KeHan/erlenmeyer_filled.svg",
+    "id": "bioicons:cc-0/Lab_apparatus/KeHan/erlenmeyer_filled.svg",
+    "added": "2026-12-09"
+  },
+  "lab/flow-cytometer": {
+    "title": "flow-cytometer-cell-sorter",
+    "author": "Derek-Croote",
+    "license": "cc-0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-0/Lab_apparatus/Derek-Croote/flow-cytometer-cell-sorter.svg",
+    "id": "bioicons:cc-0/Lab_apparatus/Derek-Croote/flow-cytometer-cell-sorter.svg",
+    "added": "2026-12-09"
+  },
+  "lab/gel": {
+    "title": "electrophoresis-gel",
+    "author": "DBCLS",
+    "license": "cc-by-4.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-4.0/Microbiology/DBCLS/electrophoresis-gel.svg",
+    "id": "bioicons:cc-by-4.0/Microbiology/DBCLS/electrophoresis-gel.svg",
+    "added": "2026-12-09"
+  },
+  "lab/iv-bag": {
+    "title": "perfusion-bag",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/perfusion-bag.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/perfusion-bag.svg",
+    "added": "2026-12-10"
+  },
+  "lab/mass-spec": {
+    "title": "Liquid_Chromatograph_Mass_Spectrometer",
+    "author": "DBCLS",
+    "license": "cc-by-4.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-4.0/Lab_apparatus/DBCLS/Liquid_Chromatograph_Mass_Spectrometer.svg",
+    "id": "bioicons:cc-by-4.0/Lab_apparatus/DBCLS/Liquid_Chromatograph_Mass_Spectrometer.svg",
+    "added": "2026-12-09",
+    "frame": [
+      45.72,
+      237.72,
+      928.56,
+      482.06
+    ]
+  },
+  "lab/microscope": {
+    "title": "microscope-stereo",
+    "author": "DBCLS",
+    "license": "cc-by-4.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-4.0/Lab_apparatus/DBCLS/microscope-stereo.svg",
+    "id": "bioicons:cc-by-4.0/Lab_apparatus/DBCLS/microscope-stereo.svg",
+    "added": "2026-12-09"
+  },
+  "lab/microtube": {
+    "title": "microtube-open-translucent",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Microbiology/Servier/microtube-open-translucent.svg",
+    "id": "bioicons:cc-by-3.0/Microbiology/Servier/microtube-open-translucent.svg",
+    "added": "2026-12-09"
+  },
+  "lab/mouse": {
+    "title": "Mouse",
+    "author": "Ben-Murrell",
+    "license": "cc-0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-0/Animals/Ben-Murrell/Mouse.svg",
+    "id": "bioicons:cc-0/Animals/Ben-Murrell/Mouse.svg",
+    "added": "2026-12-09"
+  },
+  "lab/petri-dish": {
+    "title": "petri-dish-blue",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Microbiology/Servier/petri-dish-blue.svg",
+    "id": "bioicons:cc-by-3.0/Microbiology/Servier/petri-dish-blue.svg",
+    "added": "2026-12-09"
+  },
+  "lab/pipette": {
+    "title": "micropipette",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Chemistry/Servier/micropipette.svg",
+    "id": "bioicons:cc-by-3.0/Chemistry/Servier/micropipette.svg",
+    "added": "2026-12-09"
+  },
+  "lab/syringe": {
+    "title": "syringe",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/syringe.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/syringe.svg",
+    "added": "2026-12-09"
+  },
+  "lab/well-plate": {
+    "title": "96_well_plate",
+    "author": "Marcel Tisch",
+    "license": "cc-0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-0/Cell_culture/Marcel_Tisch/96_well_plate.svg",
+    "id": "bioicons:cc-0/Cell_culture/Marcel Tisch/96_well_plate.svg",
+    "added": "2026-12-09"
+  },
+  "organs/adipocyte": {
+    "title": "adipocyte-1",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/adipocyte-1.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/adipocyte-1.svg",
+    "added": "2026-12-10"
+  },
+  "organs/artery": {
+    "title": "Continuous_capillary",
+    "author": "DBCLS",
+    "license": "cc-by-4.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-4.0/Human_physiology/DBCLS/Continuous_capillary.svg",
+    "id": "bioicons:cc-by-4.0/Human_physiology/DBCLS/Continuous_capillary.svg",
+    "added": "2026-12-09",
+    "frame": [
+      14.884,
+      131.341,
+      370.605,
+      137.318
+    ]
+  },
+  "organs/bladder": {
+    "title": "bladder",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/bladder.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/bladder.svg",
+    "added": "2026-12-09"
+  },
+  "organs/brain": {
+    "title": "brain-1",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/brain-1.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/brain-1.svg",
+    "added": "2026-12-09"
+  },
+  "organs/eye": {
+    "title": "eye-crosssection",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/eye-crosssection.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/eye-crosssection.svg",
+    "added": "2026-12-09"
+  },
+  "organs/heart": {
+    "title": "heart-front",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/heart-front.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/heart-front.svg",
+    "added": "2026-12-09"
+  },
+  "organs/islet": {
+    "title": "langerhans-islet-pancreas",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/langerhans-islet-pancreas.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/langerhans-islet-pancreas.svg",
+    "added": "2026-12-10"
+  },
+  "organs/kidney": {
+    "title": "kidney-2",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/kidney-2.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/kidney-2.svg",
+    "added": "2026-12-09"
+  },
+  "organs/liver": {
+    "title": "liver",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/liver.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/liver.svg",
+    "added": "2026-12-09"
+  },
+  "organs/lungs": {
+    "title": "lung",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/lung.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/lung.svg",
+    "added": "2026-12-09"
+  },
+  "organs/muscle": {
+    "title": "muscle-3",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/muscle-3.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/muscle-3.svg",
+    "added": "2026-12-09"
+  },
+  "organs/nephron": {
+    "title": "nephron_2d",
+    "author": "EmilyADaniel",
+    "license": "cc-0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-0/Tissues/EmilyADaniel/nephron_2d.svg",
+    "id": "bioicons:cc-0/Tissues/EmilyADaniel/nephron_2d.svg",
+    "added": "2026-12-10"
+  },
+  "organs/pancreas": {
+    "title": "pancreas",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/pancreas.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/pancreas.svg",
+    "added": "2026-12-09"
+  },
+  "organs/skin": {
+    "title": "skin-normal",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/skin-normal.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/skin-normal.svg",
+    "added": "2026-12-09"
+  },
+  "people/runner": {
+    "title": "runner",
+    "author": "Servier",
+    "license": "cc-by-3.0",
+    "source": "Bioicons",
+    "url": "https://bioicons.com/icons/cc-by-3.0/Human_physiology/Servier/runner.svg",
+    "id": "bioicons:cc-by-3.0/Human_physiology/Servier/runner.svg",
+    "added": "2026-12-09"
+  }
+}

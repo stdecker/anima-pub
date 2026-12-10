@@ -35,7 +35,7 @@ export async function bioicons(refresh = false) {
       list = readJson(INDEX_CACHE);
     }
   }
-  index = list.map((it) => { const rel = `${it.license}/${it.category}/${it.author}/${it.name}.svg`; return { id: `bioicons:${rel}`, source: 'Bioicons', name: it.name, author: it.author, category: it.category, license: it.license, url: `https://bioicons.com/icons/${rel.split('/').map(encodeURIComponent).join('/')}` }; });
+  index = list.map((it) => { const rel = `${it.license}/${it.category}/${it.author}/${it.name}.svg`; return { id: `bioicons:${rel}`, source: 'Bioicons', name: it.name, author: it.author, category: it.category, license: it.license, url: `https://bioicons.com/icons/${rel.replace(/ /g, '_').split('/').map(encodeURIComponent).join('/')}` }; });
   return index;
 }
 export async function reactome(query) {
@@ -83,7 +83,7 @@ export async function importIcon(c, as, { rebuild = true, frame = null } = {}) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, svg, 'utf8');
   const credits = readJson(CREDITS_PATH, {});
-  credits[as] = { title: c.name, author: c.author, license: c.license, source: c.source, url: c.url, id: c.id, added: new Date().toISOString().slice(0, 10), ...(frame ? { frame } : {}) };
+  credits[as] = { title: c.name, author: c.author, license: c.license, source: c.source, url: c.url, id: c.id, added: new Date().toLocaleDateString('en-CA'), ...(frame ? { frame } : {}) };
   writeJson(CREDITS_PATH, Object.fromEntries(Object.entries(credits).sort(([x], [y]) => (x < y ? -1 : 1))));
   if (rebuild) build();
   return dest;

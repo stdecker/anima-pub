@@ -34,7 +34,7 @@ function panel() {
   const r = state.record;
   $('fill').style.width = `${(100 * done) / state.concepts.length}%`;
   $('score').textContent = `${done} of ${state.concepts.length} topics answered.${r.guessed < 3 ? '' : ` Before each pick, the model guesses what you will choose: ${r.right} right of ${r.guessed}. Guessing blindly would get about ${r.chance.toFixed(0)}.`}`;
-  $('why').textContent = state.explain.length ? `So far you lean toward: ${state.explain.map((e) => e.text).join('; ')}.` : 'Your style shows up here after five picks.';
+  $('why').textContent = state.explain.length ? `So far you lean toward: ${state.explain.map((e) => e.text).join('; ')}.` : 'Your style is described here once the guesses clearly beat chance.';
   $('jump').replaceChildren(...state.concepts.map((c, i) => new Option(`${c.done ? '✓ ' : ''}${c.label}`, i, false, i === at)));
 }
 
@@ -58,7 +58,7 @@ async function show(i) {
     const svg = draw(c.art, n); b.append(svg); b.onclick = () => pick(c);
     const key = document.createElement('span'); key.className = 'key'; key.textContent = n + 1;
     const no = document.createElement('button'); no.className = 'no'; no.textContent = 'Never show'; no.setAttribute('aria-label', `Never show option ${n + 1} again`);
-    no.onclick = async () => { try { state = await call('/api/block', { id: c.id }); c.gone = true; card.remove(); say('Removed. It will not be offered again.'); } catch (e) { say(e.message); } };
+    no.onclick = async () => { try { state = await call('/api/block', { i: d.i, id: c.id }); c.gone = true; card.remove(); panel(); say('Removed. It will not be offered again.'); } catch (e) { say(e.message); } };
     card.append(b, key, no); $('grid').append(card);
     c.frame = trim(svg, c.art.viewBox);
   });

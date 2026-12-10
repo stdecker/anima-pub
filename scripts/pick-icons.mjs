@@ -12,7 +12,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { ROOT, bioicons, search, fetchSvg, importIcon, build } from './icon-lib/sources.mjs';
 import { cleanSvg, styleOf } from './icon-lib/svg.mjs';
-import { loadPrefs, savePrefs, addRound, fit, record, explain } from './icon-lib/taste.mjs';
+import { loadPrefs, savePrefs, addRound, addBlock, fit, record, explain } from './icon-lib/taste.mjs';
 import { CONCEPTS } from './icon-lib/concepts.mjs';
 import { ICONS, iconSvg } from '../kit/icons/index.mjs';
 
@@ -68,7 +68,7 @@ function state() {
   const withDrawn = prefs.rounds.filter((r) => r.shown.some((c) => c.source === 'Anima'));
   return {
     concepts: CONCEPTS.map(([as, label]) => ({ as, label, done: by.has(as), picked: by.get(as)?.picked ?? null })),
-    record: record(prefs.rounds), explain: explain(fit(prefs.rounds), prefs.rounds),
+    record: record(prefs.rounds), explain: explain(fit(prefs.rounds, prefs.blocks), prefs.rounds),
     drawnKept: withDrawn.filter((r) => r.picked?.startsWith('anima:')).length,
     drawnPassed: withDrawn.filter((r) => !r.picked?.startsWith('anima:')).length,
   };
@@ -98,10 +98,11 @@ const api = {
     savePrefs(prefs);
     return { ...state(), hit: last.guess && b.picked ? last.guess === b.picked : null };
   },
-  'POST /api/block': (q, b) => {
+  'POST /api/block': async (q, b) => {
     if (typeof b.id !== 'string' || !/^(bioicons|reactome|anima):/.test(b.id)) throw new Error('bad id');
-    const prefs = loadPrefs();
-    if (!prefs.rejected.includes(b.id)) prefs.rejected.push(b.id);
+    if (!CONCEPTS[Number(b.i)]) throw new Error('no such topic');
+    const all = await round(Number(b.i)); const prefs = loadPrefs();
+    addBlock(prefs, { concept: CONCEPTS[Number(b.i)][0], id: b.id, shown: all.filter((c) => !prefs.rejected.includes(c.id)) });
     savePrefs(prefs);
     return state();
   },

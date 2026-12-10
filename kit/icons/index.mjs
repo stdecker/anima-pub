@@ -13,26 +13,61 @@ import { KIDNEY_ICONS, ALPORT_ICONS } from './kidney.mjs';
 import { METABOLIC_ICONS } from './metabolic.mjs';
 import { LAB_ICONS } from './lab.mjs';
 import { CLINICAL_ICONS } from './clinical.mjs';
+import { fit } from './soft.mjs';
+import { SOFT_KIDNEY } from './soft-kidney.mjs';
+import { SOFT_PROTEINS } from './soft-proteins.mjs';
+import { SOFT_STUDIES } from './soft-studies.mjs';
+import { SOFT_ORGANS } from './soft-organs.mjs';
+import { SOFT_PEOPLE } from './soft-people.mjs';
+import { SOFT_BATCH } from './soft-batch.mjs';
+import { SOFT_SKIN } from './soft-skin.mjs';
+import { SOFT_DEVICE } from './soft-device.mjs';
+import { SOFT_FLUIDS } from './soft-fluids.mjs';
+import { SOFT_SCENES } from './soft-scenes.mjs';
+import { SOFT_INSTRUMENTS } from './soft-instruments.mjs';
+import { HUMANS, HUMAN_TITLES } from './soft-human.mjs';
+
+const tagsFor = (id) => ['person', 'participant', ...(/woman|girl/.test(id) ? ['female'] : /man|boy/.test(id) ? ['male'] : ['gender-neutral']), ...(/obese/.test(id) ? ['obesity'] : []), ...(/older/.test(id) ? ['elderly', 'aging'] : /teen/.test(id) ? ['adolescent'] : /boy|girl|child/.test(id) ? ['young', 'pediatric'] : ['adult'])];
+const PEOPLE_ICONS = Object.keys(HUMANS).map((id) => ({ id, title: HUMAN_TITLES[id], tags: tagsFor(id) }));
+const EXTRA_ICONS = [{ id: 'mouse-brown', title: 'Mouse, brown coat', tags: ['animal model'] }, { id: 'rat', title: 'Rat', tags: ['animal model'] }, { id: 'antibody', title: 'Antibody (IgG)', basis: 'schematic', tags: ['immunoglobulin', 'western blot', 'elisa'] }];
+
+const HYDRATION_ICONS = [
+  ['skin-dark', 'Skin cross-section, dark skin', ['melanin', 'epidermis', 'skin tone']], ['skin-hydrated', 'Skin, well hydrated', ['tissue water', 'dermis']], ['skin-dehydrated', 'Skin, dehydrated', ['tissue water', 'dermis', 'hypohydration']],
+  ['melanin-low', 'Epidermis with little melanin', ['melanocyte', 'skin tone']], ['melanin-high', 'Epidermis with more melanin', ['melanocyte', 'skin tone']], ['capillaries', 'Skin capillary loops', ['microcirculation', 'papillary dermis']], ['light-wavelengths', 'Light of different colours reaching different depths in skin', ['optical', 'led', 'penetration']],
+  ['wearable-outer', 'Wearable sensor band, outer side', ['device', 'screenless', 'band']], ['wearable-exploded', 'Wearable sensor, parts pulled apart', ['device', 'circuit board', 'battery']], ['phone-app', 'Phone app', ['device', 'data']], ['wearable-sync', 'Wearable sending data to a phone', ['device', 'wireless']], ['wearable-body-sites', 'Sensor sites on the body', ['device', 'wrist', 'arm', 'thigh']],
+  ['fluid-shift-dehydration', 'Water leaving cells during dehydration', ['osmosis', 'fluid shift', 'interstitial']], ['fluid-shift-rehydration', 'Water returning to cells after drinking', ['osmosis', 'fluid shift', 'interstitial']], ['cell-hydrated', 'Cell, normal volume', ['cell volume']], ['cell-shrunken', 'Cell losing water', ['hypertonic', 'cell volume']], ['cell-swollen', 'Cell taking up water', ['hypotonic', 'cell volume']],
+  ['plasma-volume-normal', 'Normal plasma volume', ['blood', 'hematocrit']], ['plasma-volume-low', 'Low plasma volume', ['blood', 'hematocrit', 'dehydration']], ['vasopressin-axis', 'Vasopressin from the pituitary acting on the kidney', ['copeptin', 'adh', 'thirst']],
+  ['drinking', 'Drinking water', ['hydration', 'rehydration']], ['weigh-in', 'Person on a scale', ['body mass', 'weight']], ['iv-infusion-lying', 'IV infusion while lying down', ['infusion', 'saline', 'wearable']], ['sleeping', 'Sleeping with a wearable', ['overnight', 'wearable']], ['sauna-wearable', 'Sauna with a wearable', ['heat', 'sweat', 'wearable']],
+].map(([id, title, tags]) => ({ id, title, tags, basis: 'schematic' }));
 
 export const ICON_GROUPS = [
+  ['people', 'People', PEOPLE_ICONS],
   ['mitochondria', 'Mitochondria', MITO_ICONS], ['molecules', 'Ions and molecules', MOLECULE_ICONS], ['kidney', 'Kidney', KIDNEY_ICONS], ['proteostasis', 'Alport and protein folding', ALPORT_ICONS],
-  ['metabolic', 'Muscle, organs and diet', METABOLIC_ICONS], ['lab', 'Lab methods and data', LAB_ICONS], ['clinical', 'Human studies and hydration', CLINICAL_ICONS],
+  ['metabolic', 'Muscle, organs and diet', METABOLIC_ICONS], ['lab', 'Lab methods and data', [...LAB_ICONS, ...EXTRA_ICONS]], ['clinical', 'Human studies and hydration', [...CLINICAL_ICONS, ...HYDRATION_ICONS]],
 ];
 const schematic = new Set(TRANSPORT_ICONS.map((i) => i.id).concat('ucp1', 'mcu', 'pyruvate-carrier', 'nnt', 'cpt1', 'kim-1'));
 const seen = new Map();
 for (const [group, , list] of ICON_GROUPS) for (const it of list) if (!seen.has(it.id)) seen.set(it.id, { basis: schematic.has(it.id) ? 'schematic' : 'drawing', ...it, group });
+// Softly shaded drawings take the place of the flat ones with the same id.
+for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
+  const it = seen.get(id); if (!it) throw new Error(`soft icon "${id}" has no entry in the icon lists`);
+  const made = {}; it.soft = true;
+  it.draw = ({ T, theme }) => (made[theme] ??= fit(build({ line: T.line, halo: T.page })));
+}
 export const ICONS = [...seen.values()];
+
+const render = (it, theme) => { const c = pens(theme); return c.finish(it.draw(c)); };
 
 /** Draw one icon for use inside a larger figure. Returns the same { svg, anchors } shape as every other builder. */
 export function icon(id, { x = 0, y = 0, size = 120, theme = 'light' } = {}) {
   const it = seen.get(id);
   if (!it) throw new Error(`unknown icon "${id}"`);
   const at = (u, v) => ({ x: x + u * size, y: y + v * size });
-  return { svg: `<g class="icon" data-icon="${id}" transform="translate(${x} ${y}) scale(${size / 120})">${it.draw(pens(theme))}</g>`, anchors: { center: at(0.5, 0.5), top: at(0.5, 0), bottom: at(0.5, 1), left: at(0, 0.5), right: at(1, 0.5) } };
+  return { svg: `<g class="icon" data-icon="${id}" transform="translate(${x} ${y}) scale(${size / 120})">${render(it, theme)}</g>`, anchors: { center: at(0.5, 0.5), top: at(0.5, 0), bottom: at(0.5, 1), left: at(0, 0.5), right: at(1, 0.5) } };
 }
 /** One icon as a complete SVG file. */
 export function iconSvg(id, { theme = 'light', size = 480 } = {}) {
   const it = seen.get(id);
   if (!it) throw new Error(`unknown icon "${id}"`);
-  return standalone(it.draw(pens(theme)), { title: it.title + (it.basis === 'schematic' ? ' (schematic)' : ''), size, box: [-4, -4, 128, 128] });
+  return standalone(render(it, theme), { title: it.title + (it.basis === 'schematic' ? ' (schematic)' : ''), size, box: [-4, -4, 128, 128] });
 }

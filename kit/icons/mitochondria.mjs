@@ -1,5 +1,6 @@
 /** kit/icons/mitochondria.mjs: traced complexes, organelle views and bioenergetic events. */
 import { proteinShape, PROTEIN_COLORS } from '../proteins.mjs';
+import { darker } from './soft.mjs';
 import { MITO_CARRIER_ICONS } from './membrane-proteins.mjs';
 
 /** A traced protein fitted to the icon, with its membrane when it has one. */
@@ -9,7 +10,7 @@ function traced(id, title, name, o = {}) {
     const k = Math.min((o.membrane ? 92 : 100) / (right - left), 106 / (bottom - top), 1.6); const y = 60 - ((top + bottom) / 2) * k; const x = 60 - ((left + right) / 2) * k;
     const half = Math.max(5, 19 * k);
     const mem = o.membrane ? c.membrane(y, [[x + probe.box.beltLeft * k, x + probe.box.beltRight * k]], { half }) : '';
-    return mem + proteinShape({ name, id: `i-${id}`, x, y, scale: k, color: c.lt(o.color ?? PROTEIN_COLORS[name], c.theme === 'dark' ? 0.14 : 0), parts: o.parts ?? {}, ink: c.T.ink, line: 1.5 }).svg;
+    return mem + proteinShape({ name, id: `i-${id}`, x, y, scale: k, color: c.lt(o.color ?? PROTEIN_COLORS[name], c.theme === 'dark' ? 0.14 : 0), parts: o.parts ?? {}, ink: darker(c.lt(o.color ?? PROTEIN_COLORS[name], 0), 0.55), line: 1 }).svg;
   } };
 }
 
@@ -47,7 +48,7 @@ export const MITO_ICONS = [
   { ...traced('supercomplex', 'Respiratory supercomplex I + III₂ + IV', 'supercomplex', { membrane: true, tags: ['respirasome', 'etc'], parts: { complexIII: '#8d94c4', complexIV: '#a883bb' } }) },
   { id: 'atp-synthase-dimer', title: 'ATP synthase dimer', basis: 'schematic', tags: ['cristae', 'complex v'], draw: (c) => {
     // Heads point into the matrix and lean apart; the a-subunit sides meet at the ridge.
-    const one = (flip) => c.g(`translate(${flip ? 73 : 47} 87) rotate(${flip ? 32 : -32}) scale(1 -1)`, proteinShape({ name: 'atpSynthase', id: `i-dimer-${flip}`, x: 0, scale: 0.4, flip, color: c.lt('blue', c.theme === 'dark' ? 0.1 : 0), ink: c.T.ink, line: 1.5 }).svg);
+    const one = (flip) => c.g(`translate(${flip ? 73 : 47} 87) rotate(${flip ? 32 : -32}) scale(1 -1)`, proteinShape({ name: 'atpSynthase', id: `i-dimer-${flip}`, x: 0, scale: 0.4, flip, color: c.lt('blue', c.theme === 'dark' ? 0.1 : 0), ink: darker(c.lt('blue', 0), 0.55), line: 1 }).svg);
     return c.g('translate(10 8) scale(.83)', c.l('M6 116Q60 60 114 116', 'ink', 15) + c.l('M6 116Q60 60 114 116', 'head', 12) + c.l('M6 116Q60 60 114 116', 'tail', 3) + one(false) + one(true));
   } },
   traced('cytochrome-c', 'Cytochrome c', 'cytochromeC', { tags: ['etc', 'electron carrier'] }),
