@@ -10,3 +10,7 @@ audit.txt
 .scratch/
 tmp/
 .demo/
+
+# Anima-pub caches & previews
+assets/.bioicons-index.json
+exports/icon-preview.html
