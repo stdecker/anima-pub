@@ -1,9 +1,11 @@
 /**
  * kit/proteins.mjs
  * Proteins drawn from traced structures. Every shape shares one scale, so sizes compare correctly.
- * The outlines live in protein-shapes.mjs; this file only colours and places them.
+ * The outlines live in protein-shapes.mjs, and in pdb-shapes.mjs for proteins added with scripts/fetch-protein.mjs.
+ * This file only colours and places them.
  */
 import { PROTEIN_SHAPES } from './protein-shapes.mjs';
+import { PDB_SHAPES } from './pdb-shapes.mjs';
 
 const fmt = (n) => Number(n.toFixed(2));
 
@@ -30,6 +32,9 @@ const TONES = {
   creatineKinaseOctamer: { A: 0.1, B: -0.2, C: 0.1, D: -0.2, E: 0.28, F: -0.2, G: 0.28, H: -0.2 },
 };
 
+/** Tints that tell chains apart when one colour is asked for. */
+const STEPS = [0, 0.26, -0.18, 0.4, 0.13, -0.28];
+
 export const PROTEIN_COLORS = {
   complexI: '#5b7896', complexII: '#4f8f8b', complexIII: '#6c74a8', complexIV: '#8a6a9e', atpSynthase: '#3f76ad', cytochromeC: '#c4574b', supercomplex: '#5b7896',
   antCytosolOpen: '#7d77b5', antMatrixOpen: '#7d77b5', vdac: '#7d77b5', creatineKinase: '#7f8b9b', creatineKinaseOctamer: '#7f8b9b',
@@ -37,7 +42,7 @@ export const PROTEIN_COLORS = {
 
 /**
  * @param {object} opts
- * @param {keyof typeof PROTEIN_SHAPES} opts.name
+ * @param {string} opts.name         A name from PROTEIN_SHAPES or PDB_SHAPES
  * @param {string} [opts.id]
  * @param {number} [opts.x=0]       Centre of the protein's membrane axis
  * @param {number} [opts.y=0]       Membrane midplane
@@ -50,14 +55,15 @@ export const PROTEIN_COLORS = {
  * @returns {{ svg: string, anchors: object, box: object }}
  */
 export function proteinShape(opts = {}) {
-  const { name, id = `protein-${name}`, x = 0, y = 0, scale = 1, flip = false, color = PROTEIN_COLORS[name], parts = {}, ink = '#1f2428', line = 1.3 } = opts;
-  const shape = PROTEIN_SHAPES[name];
+  const { name, id = `protein-${name}`, x = 0, y = 0, scale = 1, flip = false, color = PROTEIN_COLORS[name] ?? null, parts = {}, ink = '#1f2428', line = 1.3 } = opts;
+  const shape = opts.shape ?? PROTEIN_SHAPES[name] ?? PDB_SHAPES[name];
   if (!shape) throw new Error(`unknown protein shape "${name}"`);
   const w = line / scale;
+  const fills = shape.fill && !color;
   const subunits = Object.entries(shape.parts)
-    .map(([key, d]) => `<path data-part="${key}" d="${d}" fill="${parts[key] ?? tint(color, TONES[name]?.[key] ?? 0)}" fill-rule="evenodd" stroke="${ink}" stroke-width="${fmt(w * 0.45)}" stroke-linejoin="round"/>`)
+    .map(([key, d], i) => `<path data-part="${key}" d="${d}" fill="${parts[key] ?? (fills ? shape.fill[key] : tint(color, TONES[name]?.[key] ?? (shape.fill ? STEPS[i % STEPS.length] : 0)))}" fill-rule="evenodd" stroke="${ink}" stroke-width="${fmt(w * 0.45)}" stroke-linejoin="round"/>`)
     .join('');
-  const svg = `<g id="${id}" class="protein" data-pdb="${shape.pdb}" transform="translate(${fmt(x)} ${fmt(y)}) scale(${fmt((flip ? -1 : 1) * scale * 1000) / 1000} ${fmt(scale * 1000) / 1000})"><path d="${shape.outline}" fill="${tint(color, -0.3)}" stroke="${ink}" stroke-width="${fmt(w * 2)}" stroke-linejoin="round"/>${subunits}<path d="${shape.shade}" fill="#0b1a2a" fill-rule="evenodd" opacity="0.13"/><path d="${shape.relief}" fill="#ffffff" fill-rule="evenodd" opacity="0.17"/></g>`;
+  const svg = `<g id="${id}" class="protein" data-pdb="${shape.pdb}" transform="translate(${fmt(x)} ${fmt(y)}) scale(${fmt((flip ? -1 : 1) * scale * 1000) / 1000} ${fmt(scale * 1000) / 1000})"><path d="${shape.outline}" fill="${tint(color ?? Object.values(shape.fill)[0], -0.3)}" stroke="${ink}" stroke-width="${fmt(w * 2)}" stroke-linejoin="round"/>${subunits}<path d="${shape.shade}" fill="#0b1a2a" fill-rule="evenodd" opacity="0.13"/><path d="${shape.relief}" fill="#ffffff" fill-rule="evenodd" opacity="0.17"/></g>`;
   const [a, t, b, d] = shape.box;
   const [left, right] = flip ? [-b, -a] : [a, b];
   const [bl, br] = flip ? [-shape.belt[1], -shape.belt[0]] : shape.belt;
@@ -69,4 +75,4 @@ export function proteinShape(opts = {}) {
   };
 }
 
-export { PROTEIN_SHAPES };
+export { PROTEIN_SHAPES, PDB_SHAPES };

@@ -1,12 +1,13 @@
 /**
  * kit/icons/index.mjs
  * The icon registry. Each icon has an id, title, group, search tags and a basis:
- *   structure  outline traced from a Protein Data Bank entry (kit/protein-shapes.mjs)
+ *   structure  outline traced from a Protein Data Bank entry (kit/protein-shapes.mjs, and kit/pdb-shapes.mjs for added ones)
  *   formula    skeletal formula whose molecular formula is tested
  *   schematic  simplified drawing that shows arrangement or function, not real shape
  */
 import { pens, standalone } from './core.mjs';
 import { MITO_ICONS } from './mitochondria.mjs';
+import { PDB_ICONS } from './pdb.mjs';
 import { TRANSPORT_ICONS } from './membrane-proteins.mjs';
 import { MOLECULE_ICONS } from './molecules.mjs';
 import { KIDNEY_ICONS, ALPORT_ICONS } from './kidney.mjs';
@@ -44,6 +45,7 @@ export const ICON_GROUPS = [
   ['people', 'People', PEOPLE_ICONS],
   ['mitochondria', 'Mitochondria', MITO_ICONS], ['molecules', 'Ions and molecules', MOLECULE_ICONS], ['kidney', 'Kidney', KIDNEY_ICONS], ['proteostasis', 'Alport and protein folding', ALPORT_ICONS],
   ['metabolic', 'Muscle, organs and diet', METABOLIC_ICONS], ['lab', 'Lab methods and data', [...LAB_ICONS, ...EXTRA_ICONS]], ['clinical', 'Human studies and hydration', [...CLINICAL_ICONS, ...HYDRATION_ICONS]],
+  ...(PDB_ICONS.length ? [['pdb', 'Proteins from the Protein Data Bank', PDB_ICONS]] : []),
 ];
 const schematic = new Set(TRANSPORT_ICONS.map((i) => i.id).concat('ucp1', 'mcu', 'pyruvate-carrier', 'nnt', 'cpt1', 'kim-1'));
 const seen = new Map();

@@ -11,15 +11,17 @@
 
 It is an independent extension, not an official Anima release.
 
-**[What's new](#whats-new)** · **[Get started](#get-started)** · **[Use the icons](#use-the-icons)** · **[Export a figure](#export-a-figure)** · **[Accuracy](#accuracy-and-limits)** · **[Credits](#credits-and-licence)**
+**[What's new](#whats-new)** · **[Get started](#get-started)** · **[Start from a manuscript](#start-from-a-manuscript)** · **[Use the icons](#use-the-icons)** · **[Draw a protein](#draw-a-protein-from-its-pdb-id)** · **[Export a figure](#export-a-figure)** · **[Accuracy](#accuracy-and-limits)** · **[Credits](#credits-and-licence)**
 
 ## What's new
 
 | | Original Anima | Anima Pub adds |
 |---|---|---|
-| **Icons** | None; each figure draws its own parts | 293 drawn icons in one shared style, each in light and dark |
+| **Icons** | None; each figure draws its own parts | 295 drawn icons in one shared style, each in light and dark |
 | **People and studies** | – | Adults, teens and children, different body sizes, silhouettes, and study scenes |
 | **Cells and proteins** | General shapes, membranes, helices and molecules | Ready-made organelle, kidney, muscle, blood vessel and collagen parts, plus proteins traced from published structures |
+| **Any published structure** | – | Give it a PDB ID and it draws the protein, at the same scale as the rest |
+| **Your manuscript** | – | Claude reads your draft, suggests a figure plan, then builds it once you approve |
 | **Outside icons** | – | Search across Bioicons and Reactome, with credits recorded for you |
 | **Output** | Interactive web pages, plus SVG from `.ani` files | SVG and 300 DPI PNG from one command, plus GIFs from a recording |
 | **Everything else** | Interactive figures, sourcing rules, checks, `.ani` format | Kept as they are |
@@ -57,6 +59,15 @@ The respiratory chain is traced from Protein Data Bank structures [8PW6](https:/
 
 ![Respiratory chain in the inner mitochondrial membrane: complexes I to IV, coenzyme Q, cytochrome c and ATP synthase, with electron and proton paths](assets/showcase/respiratory-chain.png)
 
+### Any protein from the Protein Data Bank
+
+These were drawn straight from their PDB IDs. [See how](#draw-a-protein-from-its-pdb-id).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase/fetched-proteins-dark.png">
+  <img src="assets/showcase/fetched-proteins-light.png" alt="Aquaporin-2 in a membrane, hemoglobin, an IgG2a antibody and the GroEL-GroES complex, each coloured by chain">
+</picture>
+
 ## Get started
 
 You need [Node.js](https://nodejs.org) 20.10 or later. There is nothing else to install for the icons. Exporting also needs Chrome or Chromium, and GIFs need [ffmpeg](https://ffmpeg.org).
@@ -83,6 +94,18 @@ Make a study timeline: recruitment, consent, group allocation, a sauna session a
 Use the icons in kit/icons and keep text to a minimum.
 ```
 
+### Start from a manuscript
+
+Give Claude your draft (Word, PDF, Markdown or LaTeX) and ask for a figure:
+
+```text
+Follow skills/pub-figure/SKILL.md to make a figure from my-manuscript.docx for a two-column journal.
+```
+
+Claude reads the draft and replies with a plan: the main message, the facts it would show, anything unclear, and which icons and parts it would use. It draws only after you approve the plan. Your own results are used as written, and other numbers need a published source.
+
+The instructions tell Claude to keep your manuscript out of literature searches and public commits. Claude itself does read the text, so check that your lab and journal allow that. Always compare the finished figure with your manuscript before you submit it.
+
 ## Use the icons
 
 **In PowerPoint or Illustrator:** drag in an SVG from `exports/icons/`. The icons avoid SVG filters and masks, which often break on import.
@@ -108,6 +131,22 @@ node scripts/fetch-icon.mjs kidney --pick 1 --as organs/my-kidney
 ```
 
 `node scripts/pick-icons.mjs` opens a page where you choose between versions of the same icon. Later searches are then ranked by what you tend to pick.
+
+## Draw a protein from its PDB ID
+
+```sh
+node scripts/fetch-protein.mjs --search "aquaporin 2"      # find an ID
+node scripts/fetch-protein.mjs 4HHB --preview              # compare six views
+node scripts/fetch-protein.mjs 4HHB --as hemoglobin --view 2
+```
+
+The last command saves a light and a dark SVG to `exports/proteins/` and prints the citation. The protein also joins the icon library, so `icon('hemoglobin')` works in figures. Hemoglobin and aquaporin-2 are already included.
+
+- **Scale:** every protein is drawn to one scale. To compare sizes in a figure, use `proteinShape` from `kit/proteins.mjs`. `icon()` resizes each one to fit.
+- **Colour:** each chain gets its own shade, and copies of the same protein share a colour. `--color` and `--color-by` change this.
+- **Angle:** `--turn`, `--tilt` and `--roll` adjust the view in degrees.
+- **Membrane proteins:** when the [OPM database](https://opm.phar.umich.edu) has the protein, it is drawn upright at its calculated position in the membrane.
+- **Not drawn:** bound drugs, lipids, ions, water and sugars. Surfaces are smoothed, so don't use them to show fine structural detail.
 
 ## Export a figure
 
@@ -139,6 +178,7 @@ The interactive figures, the isometric drawing kit, the sourcing rules and the [
 | [`assets/icons/`](assets/icons) | Icons downloaded from open libraries |
 | [`scripts/`](scripts) | Build, search, export and checking tools |
 | [`SKILL.md`](SKILL.md) | The instructions Claude follows to make a figure |
+| [`skills/pub-figure/`](skills/pub-figure/SKILL.md) | Extra instructions for making a figure from a manuscript |
 
 ## Accuracy and limits
 
@@ -151,4 +191,4 @@ The interactive figures, the isometric drawing kit, the sourcing rules and the [
 
 Anima was created by [Natnael Getenew](https://github.com/Garinmckayl) and contributors. If you find this useful, please [star the original](https://github.com/Garinmckayl/anima) or [support it](https://pledgeswarm.com/p/anima-00f5).
 
-The code is under the [MIT licence](LICENSE). Icons in `assets/icons/` keep their own licences (CC0 or CC BY). If you use a CC BY icon, credit its author as listed in [`assets/icon-credits.json`](assets/icon-credits.json).
+The code is under the [MIT licence](LICENSE). Protein drawings are made from [Protein Data Bank](https://www.rcsb.org) entries, and membrane positions come from [OPM](https://opm.phar.umich.edu); please cite the entry you use. Icons in `assets/icons/` keep their own licences (CC0 or CC BY). If you use a CC BY icon, credit its author as listed in [`assets/icon-credits.json`](assets/icon-credits.json).

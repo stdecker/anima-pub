@@ -18,3 +18,6 @@ exports/icon-preview.html
 # Anima-pub caches & previews
 assets/.bioicons-index.json
 exports/icon-preview.html
+assets/.pdb-cache/
+assets/.icon-last-list.json
+exports/proteins/

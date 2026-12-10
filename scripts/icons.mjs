@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path';
 import { ICONS, ICON_GROUPS, iconSvg } from '../kit/icons/index.mjs';
 import { ICON_THEMES } from '../kit/icons/core.mjs';
 import { MOLECULES, formulaOf } from '../kit/icons/molecules.mjs';
-import { PROTEIN_SHAPES } from '../kit/proteins.mjs';
+import { PROTEIN_SHAPES, PDB_SHAPES } from '../kit/proteins.mjs';
 
 const problems = [];
 for (const [key, m] of Object.entries(MOLECULES)) if (formulaOf(key) !== m.formula) problems.push(`${key}: drawn as ${formulaOf(key)}, expected ${m.formula}`);
@@ -34,7 +34,7 @@ const groups = ICON_GROUPS.map(([id, title]) => [id, title]);
 const data = ICONS.map((it) => ({ id: it.id, title: it.title, group: it.group, basis: it.basis, tags: it.tags ?? [], svg: art[it.id] }));
 const strip = (s) => s.replace(/ width="\d+" height="\d+"/, '').trim();
 const L = ICON_THEMES.light; const D = ICON_THEMES.dark;
-const sources = Object.entries(Object.fromEntries(Object.values(PROTEIN_SHAPES).map((p) => [p.pdb, p.source]))).map(([id, s]) => `<li><a href="https://www.rcsb.org/structure/${id}">${id}</a> ${s}</li>`).join('');
+const sources = Object.entries(Object.fromEntries([...Object.values(PROTEIN_SHAPES), ...Object.values(PDB_SHAPES)].map((p) => [p.pdb, p.source]))).map(([id, s]) => `<li><a href="https://www.rcsb.org/structure/${id}">${id}</a> ${s}</li>`).join('');
 writeFileSync(join(out, 'index.html'), `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anima icon library</title><style>
 :root{--page:${L.page};--text:${L.text};--muted:#5a6570;--line:#dfe4e9;--tile:#f7f9fa;--focus:${L.blue}}[data-theme=dark]{--page:${D.page};--text:${D.text};--muted:#a3afba;--line:#313a43;--tile:#1e252c;--focus:${D.sky}}
 *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:15px/1.45 Arial,Helvetica,sans-serif}header{position:sticky;top:0;background:var(--page);border-bottom:1px solid var(--line);padding:16px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;z-index:2}h1{font-size:20px;margin:0 12px 0 0}input,select,button{font:inherit;color:inherit;background:var(--tile);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:40px}input{flex:1 1 200px;max-width:340px}button{cursor:pointer}:focus-visible{outline:3px solid var(--focus);outline-offset:1px}#count{color:var(--muted)}main{padding:8px 24px 40px;max-width:1500px;margin:auto}h2{font-size:17px;margin:28px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.card{display:flex;flex-direction:column;text-align:center;padding:10px;width:100%}.card svg{width:100%;height:auto;max-height:128px;display:block}.card span{margin-top:8px;font-size:13px;overflow-wrap:anywhere}.card small{color:var(--muted);font-size:12px}dialog{background:var(--page);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:20px;width:min(440px,94vw)}dialog::backdrop{background:#0008}dialog svg{width:100%;height:auto;display:block}dialog h3{margin:8px 0 4px}dialog p{margin:0 0 14px;color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px}footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:36px;padding-top:12px}a{color:var(--focus)}</style></head><body>

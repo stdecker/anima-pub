@@ -6,9 +6,11 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Added in Anima Pub
 
-- A library of 293 icons in light and dark (`kit/icons/`), with a builder and searchable page (`scripts/icons.mjs`).
+- A library of 295 icons in light and dark (`kit/icons/`), with a builder and searchable page (`scripts/icons.mjs`).
 - Organelle, kidney, muscle, blood vessel, collagen and protein parts in `kit/`, with respiratory-chain proteins traced from Protein Data Bank structures.
 - Icon search, download and credits for Bioicons and Reactome (`scripts/fetch-icon.mjs`, `scripts/find-icon.mjs`, `scripts/pick-icons.mjs`).
+- Protein drawings from any Protein Data Bank ID, with search, six-view preview and membrane position (`scripts/fetch-protein.mjs`). Hemoglobin and aquaporin-2 are included.
+- Instructions for planning and building a figure from a manuscript (`skills/pub-figure/SKILL.md`).
 - Export to SVG, high-resolution PNG and GIF (`scripts/export-pub.mjs`).
 - A new `README.md` for this extended version.
 
