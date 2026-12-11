@@ -11,7 +11,7 @@
 
 It is an independent extension, not an official Anima release.
 
-**[What's new](#whats-new)** · **[Get started](#get-started)** · **[Start from a manuscript](#start-from-a-manuscript)** · **[Use the icons](#use-the-icons)** · **[Draw a protein](#draw-a-protein-from-its-pdb-id)** · **[Export a figure](#export-a-figure)** · **[Accuracy](#accuracy-and-limits)** · **[Credits](#credits-and-licence)**
+**[What's new](#whats-new)** · **[Get started](#get-started)** · **[Start from a manuscript](#start-from-a-manuscript)** · **[Use the icons](#use-the-icons)** · **[Draw a protein](#draw-a-protein-from-its-pdb-id)** · **[Outside sources](#outside-sources)** · **[Export a figure](#export-a-figure)** · **[Accuracy](#accuracy-and-limits)** · **[Credits](#credits-and-licence)**
 
 ## What's new
 
@@ -20,9 +20,11 @@ It is an independent extension, not an official Anima release.
 | **Icons** | None; each figure draws its own parts | 295 drawn icons in one shared style, each in light and dark |
 | **People and studies** | – | Adults, teens and children, different body sizes, silhouettes, and study scenes |
 | **Cells and proteins** | General shapes, membranes, helices and molecules | Ready-made organelle, kidney, muscle, blood vessel and collagen parts, plus proteins traced from published structures |
-| **Any published structure** | – | Give it a PDB ID and it draws the protein, at the same scale as the rest |
+| **Any published structure** | – | Give it a PDB ID and it draws the protein, at the same scale as the rest. Without one, a UniProt accession draws AlphaFold's predicted model |
+| **Any small molecule** | – | Give it a name or PubChem CID and it is drawn as a skeletal formula like the built-in ones |
 | **Your manuscript** | – | Claude reads your draft, suggests a figure plan, then builds it once you approve |
-| **Outside icons** | – | Search across Bioicons and Reactome, with credits recorded for you |
+| **Outside icons** | – | Search across Bioicons, Health Icons, Reactome and Servier, import NIH BioArt files, with credits recorded for you. Other names count: "PMN" finds neutrophil |
+| **Pathways** | – | Find a WikiPathways diagram and keep it as a reference to trace |
 | **Output** | Interactive web pages, plus SVG from `.ani` files | SVG and 300 DPI PNG from one command, plus GIFs from a recording |
 | **Everything else** | Interactive figures, sourcing rules, checks, `.ani` format | Kept as they are |
 
@@ -123,11 +125,12 @@ iconSvg('podocyte', { theme: 'dark' });  // one complete SVG file, as text
 ICONS.map((i) => i.id);                  // every name
 ```
 
-**Looking for something else?** Search Bioicons and Reactome, then download a result. Its author, licence and source are saved in `assets/icon-credits.json`.
+**Looking for something else?** Search Bioicons, Health Icons, Reactome and Servier Medical Art, then download a result. Its author, licence and source are saved in `assets/icon-credits.json`. See [Outside sources](#outside-sources) for each library's licence.
 
 ```sh
 node scripts/fetch-icon.mjs kidney --list
 node scripts/fetch-icon.mjs kidney --pick 1 --as organs/my-kidney
+node scripts/find-icon.mjs PMN        # offline: this library and the saved lists, with other names
 ```
 
 `node scripts/pick-icons.mjs` opens a page where you choose between versions of the same icon. Later searches are then ranked by what you tend to pick.
@@ -142,11 +145,39 @@ node scripts/fetch-protein.mjs 4HHB --as hemoglobin --view 2
 
 The last command saves a light and a dark SVG to `exports/proteins/` and prints the citation. The protein also joins the icon library, so `icon('hemoglobin')` works in figures. Hemoglobin and aquaporin-2 are already included.
 
+You can also start from a UniProt accession or a gene. It lists the PDB structures; if there are none, or you add `--alphafold`, it draws the AlphaFold predicted model instead:
+
+```sh
+node scripts/fetch-protein.mjs P41181                                # names, membrane regions and PDB IDs
+node scripts/fetch-protein.mjs --gene AQP2 --organism "Homo sapiens"
+node scripts/fetch-protein.mjs P41181 --alphafold --as aqp2-model
+```
+
+A predicted model says so in its title and source. Residues AlphaFold is unsure of (pLDDT below 50) are left out, and the model is placed in the membrane from UniProt's transmembrane regions.
+
 - **Scale:** every protein is drawn to one scale. To compare sizes in a figure, use `proteinShape` from `kit/proteins.mjs`. `icon()` resizes each one to fit.
 - **Colour:** each chain gets its own shade, and copies of the same protein share a colour. `--color` and `--color-by` change this.
 - **Angle:** `--turn`, `--tilt` and `--roll` adjust the view in degrees.
 - **Membrane proteins:** when the [OPM database](https://opm.phar.umich.edu) has the protein, it is drawn upright at its calculated position in the membrane.
 - **Not drawn:** bound drugs, lipids, ions, water and sugars. Surfaces are smoothed, so don't use them to show fine structural detail.
+
+## Outside sources
+
+These commands look things up in public databases and libraries. Your search words, names or IDs are sent to the service named; nothing else is. Bioicons, Health Icons and WikiPathways publish whole lists, which are downloaded and searched on your computer. Look-ups are kept in `assets/` cache files that git ignores, so later searches also work offline.
+
+| Source | Command | Licence and credit |
+|---|---|---|
+| [PubChem](https://pubchem.ncbi.nlm.nih.gov) | `node scripts/fetch-molecule.mjs caffeine` | Free to use. Cite the CID. Saved in `assets/molecules/` |
+| [AlphaFold DB](https://alphafold.ebi.ac.uk) and [UniProt](https://www.uniprot.org) | `node scripts/fetch-protein.mjs P41181 --alphafold` | Models are CC BY 4.0: cite the entry and the AlphaFold papers (printed for you). UniProt is CC BY 4.0 |
+| [Bioicons](https://bioicons.com) | `node scripts/fetch-icon.mjs kidney --list` | Per icon: mostly CC0 or CC BY, a few CC BY-SA, MIT or BSD. Credit the author unless CC0 |
+| [Health Icons](https://healthicons.org) | same search | CC0, no credit needed |
+| [Reactome](https://reactome.org) | same search | CC BY 4.0. Credit Reactome |
+| [Servier Medical Art](https://smart.servier.com) | same search | CC BY 4.0. Credit "Servier Medical Art". PNG images, so they don't stay sharp when enlarged |
+| [NIH BioArt](https://bioart.niaid.nih.gov) | Download the file from its page, then `node scripts/fetch-icon.mjs --file horse.svg --url https://bioart.niaid.nih.gov/bioart/600 --as animals/horse` | Mostly public domain. The licence is read from the entry's page. Credit line: "Illustration from NIAID NIH BioArt Source" |
+| [WikiPathways](https://www.wikipathways.org) | `node scripts/fetch-pathway.mjs glycolysis`, then `node scripts/fetch-pathway.mjs WP534` | CC0. Saved to `tracing/pathways/` (ignored by git) to trace from |
+| [Cell Ontology, Uberon, ChEBI](https://www.ebi.ac.uk/ols4) | Used by the icon search for other names | Synonyms only. Kept in `assets/.ontology-cache.json` |
+
+The author, licence and source of every imported icon go into `assets/icon-credits.json`. Before you publish, check the licence of every outside icon you use and give the credit it asks for.
 
 ## Export a figure
 
@@ -176,6 +207,7 @@ The interactive figures, the isometric drawing kit, the sourcing rules and the [
 | [`kit/icons/`](kit/icons) | The icon library |
 | [`kit/`](kit) | Anima's drawing kit, plus the added cell, organ and protein parts ([full list](kit/organelles.mjs)) |
 | [`assets/icons/`](assets/icons) | Icons downloaded from open libraries |
+| [`assets/molecules/`](assets/molecules) | Molecules added from PubChem, with CID and source |
 | [`scripts/`](scripts) | Build, search, export and checking tools |
 | [`SKILL.md`](SKILL.md) | The instructions Claude follows to make a figure |
 | [`skills/pub-figure/`](skills/pub-figure/SKILL.md) | Extra instructions for making a figure from a manuscript |
@@ -191,4 +223,4 @@ The interactive figures, the isometric drawing kit, the sourcing rules and the [
 
 Anima was created by [Natnael Getenew](https://github.com/Garinmckayl) and contributors. If you find this useful, please [star the original](https://github.com/Garinmckayl/anima) or [support it](https://pledgeswarm.com/p/anima-00f5).
 
-The code is under the [MIT licence](LICENSE). Protein drawings are made from [Protein Data Bank](https://www.rcsb.org) entries, and membrane positions come from [OPM](https://opm.phar.umich.edu); please cite the entry you use. Icons in `assets/icons/` keep their own licences (CC0 or CC BY). If you use a CC BY icon, credit its author as listed in [`assets/icon-credits.json`](assets/icon-credits.json).
+The code is under the [MIT licence](LICENSE). Protein drawings are made from [Protein Data Bank](https://www.rcsb.org) entries, and membrane positions come from [OPM](https://opm.phar.umich.edu); please cite the entry you use. Icons in `assets/icons/` keep their own licences (CC0, public domain or CC BY). If you use a CC BY icon, credit its author as listed in [`assets/icon-credits.json`](assets/icon-credits.json). Predicted models come from [AlphaFold DB](https://alphafold.ebi.ac.uk) (CC BY 4.0) and molecules from [PubChem](https://pubchem.ncbi.nlm.nih.gov).

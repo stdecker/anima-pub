@@ -10,6 +10,11 @@
 //   node scripts/fetch-protein.mjs --list                     # What has been added
 //   node scripts/fetch-protein.mjs --remove hemoglobin
 //
+// By UniProt accession or gene (lists the PDB structures; with none, or with --alphafold, draws AlphaFold's predicted model):
+//   node scripts/fetch-protein.mjs P41181                                  # UniProt entry: names, membrane regions, PDB IDs
+//   node scripts/fetch-protein.mjs --gene AQP2 --organism "Homo sapiens"   # Find the accession first
+//   node scripts/fetch-protein.mjs P41181 --alphafold --as aqp2-model      # Draw the predicted model
+//
 // Options:
 //   --turn 30 --tilt 10 --roll 90    Fine-tune the view, in degrees
 //   --chains A,B                     Draw only these chains
@@ -18,8 +23,12 @@
 //   --detail 1.5                     Above 1 keeps finer shape, below 1 is smoother (0.3 to 3)
 //   --assembly 2                     Another biological assembly; 0 is the file as deposited
 //   --no-membrane                    Ignore the membrane position
+//   --min-plddt 50                   Predicted models: leave out residues AlphaFold is less sure of (0 keeps all)
 //
-// Only the entry ID or your search words are sent, to rcsb.org and to the OPM membrane database.
+// A predicted model is marked as one in its title and source. It is placed in the membrane from UniProt's transmembrane
+// regions, because OPM only covers PDB entries. AlphaFold DB models are CC BY 4.0: cite them as printed.
+// Only the entry ID, accession, gene, organism or your search words are sent: to rcsb.org, the OPM membrane database,
+// rest.uniprot.org and alphafold.ebi.ac.uk.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,13 +36,14 @@ import { execFileSync, spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './icon-lib/sources.mjs';
 import { readId, details, searchPdb, structure } from './pdb-lib/source.mjs';
+import { readAccession, uniprotEntry, findUniprot, alphafold, modelStructure, ALPHAFOLD_CITATION } from './pdb-lib/uniprot.mjs';
 import { views, turned, trace } from './pdb-lib/trace.mjs';
 import { PDB_SHAPES } from '../kit/pdb-shapes.mjs';
 import { PROTEIN_SHAPES, proteinShape, tint } from '../kit/proteins.mjs';
 
 const args = process.argv.slice(2);
-const FLAGS = new Set(['--preview', '--list', '--no-membrane', '--no-open', '--help']);
-const VALUES = new Set(['--as', '--view', '--turn', '--tilt', '--roll', '--chains', '--color-by', '--color', '--detail', '--assembly', '--search', '--remove', '--title']);
+const FLAGS = new Set(['--preview', '--list', '--no-membrane', '--no-open', '--help', '--alphafold']);
+const VALUES = new Set(['--as', '--view', '--turn', '--tilt', '--roll', '--chains', '--color-by', '--color', '--detail', '--assembly', '--search', '--remove', '--title', '--gene', '--organism', '--min-plddt']);
 const SHAPES = path.join(ROOT, 'kit', 'pdb-shapes.mjs'); const OUT = path.join(ROOT, 'exports', 'proteins');
 const stop = (message) => { console.error(message); process.exit(1); };
 const opt = {}; const free = [];
@@ -75,7 +85,7 @@ function build(s, info, id, choice, g) {
   const t = trace(s, g.group, g.parts.length, basis, choice.origin, { detail: number('detail', 0.3, 3) ?? 1 });
   if (!t.outline) stop(`${id} is too small or too thin to draw as a surface. Try --detail 2.`);
   const seen = g.parts.map((p, i) => [p, t.parts[i]]).filter(([, d]) => d);
-  return { pdb: id, title: opt.title ?? clean(info.title), source: describe(info), ...(info.doi ? { doi: info.doi } : {}), ...(s.half ? { membrane: s.half } : {}), belt: t.belt, box: t.box, names: Object.fromEntries(seen.map(([p]) => [p.key, p.name])), fill: Object.fromEntries(seen.map(([p]) => [p.key, p.fill])), parts: Object.fromEntries(seen.map(([p, d]) => [p.key, d])), outline: t.outline, relief: t.relief, shade: t.shade };
+  return { pdb: id, title: opt.title ?? clean(info.title), source: describe(info), ...(info.extra ?? {}), ...(info.doi ? { doi: info.doi } : {}), ...(s.half ? { membrane: s.half } : {}), belt: t.belt, box: t.box, names: Object.fromEntries(seen.map(([p]) => [p.key, p.name])), fill: Object.fromEntries(seen.map(([p]) => [p.key, p.fill])), parts: Object.fromEntries(seen.map(([p, d]) => [p.key, d])), outline: t.outline, relief: t.relief, shade: t.shade };
 }
 
 async function main() {
@@ -86,7 +96,8 @@ async function main() {
     const hits = await searchPdb(opt.search); if (!hits.length) { console.log(`Nothing found for "${opt.search}".`); return; }
     console.log(hits.map((h) => `  ${h.id}  ${clean(h.title ?? '')}\n        ${describe(h)}`).join('\n')); console.log(`\nNext: node scripts/fetch-protein.mjs ${hits[0].id} --preview`); return;
   }
-  const id = readId(free[0]); if (!id) stop(`"${free[0] ?? ''}" is not a PDB ID. They have four characters, such as 4HHB. To look one up: --search "hemoglobin"`);
+  if (opt.gene || readAccession(free[0])) return fromUniprot();
+  const id = readId(free[0]); if (!id) stop(`"${free[0] ?? ''}" is not a PDB ID or UniProt accession. PDB IDs have four characters, such as 4HHB; accessions look like P41181. To look one up: --search "hemoglobin" or --gene AQP2 --organism "Homo sapiens"`);
   if (opt.color && !/^#[0-9a-f]{6}$/i.test(opt.color)) stop('--color must look like #5b7896.');
   const name = opt.as ?? id.toLowerCase(); if (!/^[a-z0-9][a-z0-9-]{0,48}$/.test(name)) stop('Names use lowercase letters, numbers and hyphens, such as --as hemoglobin.');
   if (!opt.preview) {
@@ -103,13 +114,59 @@ async function main() {
   }
   if (!s.chain.length) stop(`${id} has no protein or nucleic acid atoms to draw.`);
   console.log(`  ${s.chain.length.toLocaleString('en')} atoms in ${new Set(s.chain).size} chain(s), from ${s.half ? 'OPM, which places it in the membrane' : `the PDB ${s.from}`}`);
+  return draw(id, info, s, name);
+}
+
+/** UniProt accession or gene: show the entry and its PDB structures, or draw the AlphaFold model. */
+async function fromUniprot() {
+  let acc = readAccession(free[0]);
+  if (opt.gene) {
+    const hits = await findUniprot(opt.gene, opt.organism); if (!hits.length) stop(`UniProt has no entry for gene ${opt.gene}${opt.organism ? ` in ${opt.organism}` : ''}.`);
+    if (hits.length > 1) console.log(`UniProt matches for ${opt.gene}${opt.organism ? ` in ${opt.organism}` : ''}:\n${hits.slice(0, 8).map((h) => `  ${h.accession.padEnd(11)} ${h.gene}, ${h.organism}${h.reviewed ? '' : ' (unreviewed)'}  ${h.name}`).join('\n')}${opt.organism ? '' : '\nAdd --organism to choose, such as --organism "Homo sapiens".'}\nUsing the first.\n`);
+    acc = hits[0].accession;
+  }
+  if (opt.color && !/^#[0-9a-f]{6}$/i.test(opt.color)) stop('--color must look like #5b7896.');
+  const entry = await uniprotEntry(acc); if (!entry) stop(`UniProt has no entry ${acc}.`);
+  const tm = entry.transmembrane;
+  console.log(`${entry.accession}: ${entry.name}${entry.gene ? ` (${entry.gene})` : ''}, ${entry.organism}${entry.reviewed ? '' : ', unreviewed entry'}\n  ${tm.length ? `${tm.length} transmembrane region(s): ${tm.map((f) => `${f.start}-${f.end}`).join(', ')}` : 'No transmembrane regions in UniProt'}`);
+  if (entry.pdb.length && !opt.alphafold) {
+    const res = (p) => parseFloat(p.resolution) || 99; const best = [...entry.pdb].sort((a, b) => res(a) - res(b));
+    console.log(`  ${entry.pdb.length} experimental structure(s) in the PDB:\n${best.slice(0, 8).map((p) => `    ${p.id}  ${p.method}${p.resolution ? `, ${p.resolution.replace(' A', ' Å')}` : ''}, chains ${p.chains}`).join('\n')}`);
+    console.log(`\nNext: node scripts/fetch-protein.mjs ${best[0].id} --preview\nTo draw AlphaFold's predicted model instead: node scripts/fetch-protein.mjs ${entry.accession} --alphafold --preview`);
+    return;
+  }
+  const model = await alphafold(entry.accession); if (!model) stop(`${entry.pdb.length ? '' : 'There is no PDB structure, and '}AlphaFold DB has no model for ${entry.accession}.`);
+  const name = opt.as ?? `${(entry.gene ?? entry.accession).toLowerCase().replace(/[^a-z0-9]+/g, '-')}-model`;
+  if (!opt.preview) await checkName(name, model.id);
+  const minPlddt = number('min-plddt', 0, 100) ?? 50;
+  const s = await modelStructure(model, entry, { minPlddt, membrane: !opt['no-membrane'] });
+  if (!s.chain.length) stop(`No residues of ${model.id} reach pLDDT ${minPlddt}. Try --min-plddt 0.`);
+  console.log(`${model.id}: predicted model, not an experimental structure (AlphaFold DB v${model.version}, mean pLDDT ${model.plddt?.toFixed(1) ?? '?'})`);
+  console.log(`  ${s.chain.length.toLocaleString('en')} atoms; ${s.dropped.length ? `left out low-confidence residues ${s.dropped.join(', ')} (pLDDT below ${minPlddt}, or short stretches between them)` : 'every residue kept'}`);
+  console.log(`  ${s.placed ? `Membrane placed from UniProt's ${s.placed.helices} transmembrane region(s), ${s.placed.topology}; typical half thickness of ${s.half} Å assumed` : tm.length ? 'Not placed in a membrane (--no-membrane)' : 'Drawn without a membrane (UniProt lists no transmembrane region)'}`);
+  const info = {
+    title: `${entry.name} (predicted model)`, method: `AlphaFold DB predicted model v${model.version}, mean pLDDT ${model.plddt?.toFixed(1) ?? '?'}`, resolution: null, species: [entry.organism].filter(Boolean), doi: '10.1038/s41586-021-03819-2',
+    entities: [{ id: 1, name: entry.name, chains: ['A'] }],
+    extra: { predicted: true, uniprot: entry.accession, model: model.id, license: 'CC BY 4.0', ...(s.dropped.length ? { omitted: `residues ${s.dropped.join(', ')} (pLDDT < ${minPlddt})` } : {}), ...(s.placed ? { membraneFrom: `UniProt transmembrane regions (${s.placed.topology})` } : {}) },
+  };
+  return draw(model.id, info, s, name, { predicted: true, entry });
+}
+
+async function checkName(name, id) {
+  if (!/^[a-z0-9][a-z0-9-]{0,48}$/.test(name)) stop('Names use lowercase letters, numbers and hyphens, such as --as hemoglobin.');
+  if (PROTEIN_SHAPES[name]) stop(`"${name}" is already a protein in the kit. Choose another name.`);
+  const { ICONS } = await import('../kit/icons/index.mjs'); if (ICONS.some((i) => i.id === name && i.group !== 'pdb')) stop(`"${name}" is already an icon. Choose another name, such as ${name}-${id.toLowerCase()}.`);
+  if (PDB_SHAPES[name] && PDB_SHAPES[name].pdb !== id) stop(`"${name}" already holds ${PDB_SHAPES[name].pdb}. Choose another name, or run --remove ${name} first.`);
+}
+
+function draw(id, info, s, name, { predicted = false, entry = null } = {}) {
   const { origin, list } = views(s); const g = grouping(s, info); fs.mkdirSync(OUT, { recursive: true });
 
   if (opt.preview) {
     const shots = list.map((v) => { const shape = build(s, info, id, { ...v, origin }, g); return { label: v.label, shape }; }); const size = Math.max(...shots.map(({ shape: { box: b } }) => Math.max(b[2] - b[0], b[3] - b[1]))) * 1.06;
     const cards = shots.map(({ label, shape }, i) => { const [a, t, b, d] = shape.box; return `<figure><svg viewBox="${(a + b - size) / 2} ${(t + d - size) / 2} ${size} ${size}">${shape.membrane ? `<rect x="-9999" y="${-shape.membrane}" width="19998" height="${2 * shape.membrane}" fill="#e3bd86" opacity="0.35"/>` : ''}${proteinShape({ name: 'preview', id: `v${i}`, shape, line: size / 260 }).svg}</svg><figcaption><b>${i + 1}</b> ${label}${i ? '' : ' (default)'}</figcaption></figure>`; }).join('');
     const page = path.join(OUT, `${id.toLowerCase()}-preview.html`); const safe = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    fs.writeFileSync(page, `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${id} views</title><style>body{font:16px/1.5 Arial,sans-serif;margin:24px;color:#1f2933;background:#fff}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}figure{margin:0;border:1px solid #dfe4e9;border-radius:8px;padding:12px;text-align:center}svg{width:100%;aspect-ratio:1}code{background:#f1f4f6;padding:2px 6px;border-radius:4px}</style><h1>${id}</h1><p>${safe(clean(info.title))}<br>${safe(describe(info))}</p><p>Choose a number, then run <code>node scripts/fetch-protein.mjs ${id} --as your-name --view N</code></p><main>${cards}</main></html>`);
+    fs.writeFileSync(page, `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${id} views</title><style>body{font:16px/1.5 Arial,sans-serif;margin:24px;color:#1f2933;background:#fff}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}figure{margin:0;border:1px solid #dfe4e9;border-radius:8px;padding:12px;text-align:center}svg{width:100%;aspect-ratio:1}code{background:#f1f4f6;padding:2px 6px;border-radius:4px}</style><h1>${id}</h1><p>${safe(clean(info.title))}<br>${safe(describe(info))}</p><p>Choose a number, then run <code>node scripts/fetch-protein.mjs ${predicted ? `${entry.accession} --alphafold` : id} --as your-name --view N</code></p><main>${cards}</main></html>`);
     console.log(`Preview: ${path.relative(ROOT, page).replace(/\\/g, '/')}`);
     if (!opt['no-open']) { const [cmd, a] = process.platform === 'win32' ? ['explorer.exe', [page]] : [process.platform === 'darwin' ? 'open' : 'xdg-open', [page]]; spawn(cmd, a, { detached: true, stdio: 'ignore' }).on('error', () => {}).unref(); }
     return;
@@ -119,6 +176,7 @@ async function main() {
   // this process has already loaded the old list, so a fresh one writes the files
   const code = `import { writeFileSync } from 'node:fs'; import { iconSvg } from ${JSON.stringify(pathToFileURL(path.join(ROOT, 'kit', 'icons', 'index.mjs')).href)}; for (const t of ['light', 'dark']) writeFileSync(${JSON.stringify(path.join(OUT, name))} + '-' + t + '.svg', iconSvg(${JSON.stringify(name)}, { theme: t }));`;
   execFileSync(process.execPath, ['--input-type=module', '-e', code], { stdio: ['ignore', 'inherit', 'inherit'] });
+  if (predicted) { console.log(`\nAdded "${name}", view ${n} (${list[n - 1].label}). This is a predicted model, and its title says so.\n  SVG:    exports/proteins/${name}-light.svg and ${name}-dark.svg\n  Cite:   AlphaFold DB ${id} (UniProt ${entry.accession}), https://alphafold.ebi.ac.uk/entry/${entry.accession}, CC BY 4.0\n          ${ALPHAFOLD_CITATION}${s.placed ? `\n          Membrane position estimated from UniProt transmembrane regions, https://www.uniprot.org/uniprotkb/${entry.accession}` : ''}\n  Not shown: low-confidence residues, other chains of the assembly, bound ligands, lipids, ions and water.`); return; }
   console.log(`\nAdded "${name}", view ${n} (${list[n - 1].label}).\n  SVG:    exports/proteins/${name}-light.svg and ${name}-dark.svg\n  Cite:   PDB ${id}${info.doi ? `, https://doi.org/${info.doi}` : ''}${s.half ? '\n          Membrane position from OPM, https://opm.phar.umich.edu' : ''}\n  Not shown: bound drugs, lipids, ions, water and sugars. Check the view against ${`https://www.rcsb.org/3d-view/${id}`}`);
 }
 main().catch((e) => stop(e.message));

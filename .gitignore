@@ -21,3 +21,12 @@ exports/icon-preview.html
 assets/.pdb-cache/
 assets/.icon-last-list.json
 exports/proteins/
+
+# Internal tier: private drawings (for example of your own product). Never commit, push or publish them.
+/private/
+
+# Outside sources: caches and downloaded reference pathways
+assets/.healthicons-index.json
+assets/.ontology-cache.json
+assets/.wikipathways-index.json
+tracing/
