@@ -1,0 +1,10 @@
+{
+  "name": "anima-pub",
+  "version": "0.2.0",
+  "description": "Accurate, sourced biology figures for papers, posters and slides: a softly shaded icon library (organs, cells, body systems, people, proteins), figure building from a manuscript, PubChem/UniProt/AlphaFold/WikiPathways lookups and export to SVG, PNG and PowerPoint.",
+  "author": { "name": "stdecker", "url": "https://github.com/stdecker" },
+  "homepage": "https://github.com/stdecker/anima-pub",
+  "repository": "https://github.com/stdecker/anima-pub",
+  "license": "MIT",
+  "keywords": ["biology", "figures", "icons", "science", "publication", "svg"]
+}

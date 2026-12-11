@@ -1,0 +1,11 @@
+{
+  "name": "anima-pub",
+  "owner": { "name": "stdecker" },
+  "plugins": [
+    {
+      "name": "anima-pub",
+      "source": "./",
+      "description": "Accurate, sourced biology figures and a publication icon library for Claude Code."
+    }
+  ]
+}

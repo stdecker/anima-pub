@@ -82,6 +82,27 @@ node scripts/icons.mjs
 
 That writes every icon as an SVG, in light and dark, to `exports/icons/`. Open `exports/icons/index.html` to browse and search them.
 
+### As a Claude Code skill
+
+Like [Anima](https://github.com/Garinmckayl/anima), Anima Pub is a skill: [`SKILL.md`](SKILL.md) is its entry point. To use it from any project, clone it into your skills folder. It replaces Anima if you have it, since Anima Pub includes everything Anima does.
+
+```sh
+git clone -b pub-extensions https://github.com/stdecker/anima-pub.git ~/.claude/skills/anima
+```
+
+On Windows: `git clone -b pub-extensions https://github.com/stdecker/anima-pub.git "$HOME\.claude\skills\anima"`. Update with `git pull` in that folder.
+
+### Or as a Claude Code plugin
+
+If you prefer plugins, the same repository is also a plugin. It holds the same skill, split into four parts that Claude picks from: `anima` (figures), `pub-figure` (a figure from a manuscript), `pub-icons` (find, build, check and add icons) and `pub-sources` (PubChem, PDB, UniProt, AlphaFold DB, WikiPathways).
+
+```text
+/plugin marketplace add stdecker/anima-pub#pub-extensions
+/plugin install anima-pub@anima-pub
+```
+
+Use the skill or the plugin, not both. Either way, output goes to your project folder.
+
 ### With Claude Code
 
 Open this folder in Claude Code and describe the figure. Name the icons or parts you want to reuse:
