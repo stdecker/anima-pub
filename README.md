@@ -191,4 +191,6 @@ The interactive figures, the isometric drawing kit, the sourcing rules and the [
 
 Anima was created by [Natnael Getenew](https://github.com/Garinmckayl) and contributors. If you find this useful, please [star the original](https://github.com/Garinmckayl/anima) or [support it](https://pledgeswarm.com/p/anima-00f5).
 
+Natnael has reviewed Anima Pub and approved how it credits and describes the original project.
+
 The code is under the [MIT licence](LICENSE). Protein drawings are made from [Protein Data Bank](https://www.rcsb.org) entries, and membrane positions come from [OPM](https://opm.phar.umich.edu); please cite the entry you use. Icons in `assets/icons/` keep their own licences (CC0 or CC BY). If you use a CC BY icon, credit its author as listed in [`assets/icon-credits.json`](assets/icon-credits.json).
