@@ -265,32 +265,7 @@ export function glut4Translocation() {
   return art(256, 214, s, `${mem}${glut}${inArrow}${glus}${ves}${transArrow}${insBadge}`);
 }
 
-/** 9. Thermoregulation: central thermometer flanked by warm heat-dissipation (sweat/vasodilation) and cool heat-conservation (shiver). */
-export function thermoregulation(t = {}) {
-  const s = studio('thm');
-  const dark = isDark(t);
-
-  // Central softly shaded glass thermometer showing 37 C normal core temperature.
-  const glass = `<path d="M108 26A12 12 0 0 1 132 26V146A26 26 0 1 1 108 146Z" fill="${s.linear([[0, '#eef4f8'], [0.4, '#ffffff'], [1, '#ccd7e0']], [0, 0, 1, 0])}" stroke="#6c7d8c" stroke-width="1.5"/>`;
-  const merc = `<path d="M114 76H126V150A18 18 0 1 1 114 150Z" fill="${s.linear([[0, '#f08378'], [0.45, '#d44b47'], [1, '#982c34']], [0, 0, 1, 0])}"/>`
-    + `<circle cx="116" cy="162" r="5" fill="#ffffff" opacity="0.4"/>`;
-  const ticks = [46, 62, 78, 94, 110, 126].map((y) => `<path d="M126 ${y}H134" stroke="#7c8c9c" stroke-width="1.4"/>`).join('');
-
-  // Left: Cool/hypothermia heat-conservation badge (blue snowflake / shiver cue + upward arrow).
-  const cold = s.ball(44, 136, 28, 28, '#558ec7', { sw: 1.35, shine: 0.52 })
-    + `<path d="M44 120V152M30 128L58 144M58 128L30 144" stroke="#eef7fd" stroke-width="2.6" stroke-linecap="round"/>`
-    + `<path d="M78 136H96M90 131L97 136L90 141" fill="none" stroke="#558ec7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-  // Right: Hot/hyperthermia heat-dissipation badge (coral sun/sweat drop + downward arrow).
-  const hot = s.ball(196, 66, 28, 28, '#df6c52', { sw: 1.35, shine: 0.52 })
-    + `<path d="M196 48C204 60 207 68 207 73A11 11 0 0 1 185 73C185 68 188 60 196 48Z" fill="#d8effa" stroke="#588db0" stroke-width="1.1"/>`
-    + `<path d="M162 66H144M150 61L143 66L150 71" fill="none" stroke="#df6c52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-  const lbl = `<text x="120" y="216" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="${dark ? '#b6c4d2' : '#4a5a6a'}">37 °C</text>`;
-  return art(240, 226, s, `${glass}${merc}${ticks}${cold}${hot}${lbl}`);
-}
-
-/** 10. Ovarian cycle: ovarian cortex cutaway tracing follicular development -> ovulation -> golden corpus luteum -> corpus albicans. */
+/** 9. Ovarian cycle: ovarian cortex cutaway tracing follicular development -> ovulation -> golden corpus luteum -> corpus albicans. */
 export function ovarianCycle() {
   const s = studio('ovc');
   // Plump oval rosy-peach ovary silhouette with subtle ovulation rupture notch at upper-right.
@@ -419,39 +394,6 @@ export function arterialPlaque() {
     + wall + `<g clip-path="url(#soft-plq-l)">${plaque}${foam}${cap}${rbcs}</g>`);
 }
 
-/** 14. Lymph node cutaway: bean-shaped node with afferent/efferent lymphatics, cortical lymphoid follicles, and medullary cords. */
-export function lymphNode() {
-  const s = studio('lnp');
-  // Afferent lymphatic vessels entering along the convex upper/left capsule + efferent lymphatic & blood vessels at the lower-right hilum.
-  const aff = tree([
-    [[34, 48, 9], [58, 68, 9]],
-    [[86, 16, 9], [96, 44, 9]],
-    [[148, 22, 9], [140, 48, 9]],
-    [[18, 118, 9], [46, 118, 9]],
-  ], '#8fc7a2', { layers: 5, edge: 0.9, shade: 0.24, shine: 0.48 }).all;
-  const eff = tree([
-    [[166, 134, 11], [198, 152, 11], [224, 164, 10]],
-  ], '#78b890', { layers: 5, edge: 0.9, shade: 0.24, shine: 0.48 }).all;
-  const vessels = tube([[164, 118, 8], [202, 118, 8], [226, 118, 7.5]], 8, '#d44c47', { layers: 4, edge: 0.7, cap: false })
-    + tube([[164, 128, 8], [202, 132, 8], [226, 136, 7.5]], 8, '#4e7ab5', { layers: 4, edge: 0.7, cap: false });
-
-  // Kidney/bean-shaped fibrous capsule indented at the right hilum.
-  const nodeD = smooth([[110, 40], [156, 48], [182, 74], [176, 102], [160, 122], [176, 144], [180, 174], [154, 198], [108, 204], [64, 186], [42, 146], [42, 98], [66, 56]]);
-  const innerD = smooth([[110, 50], [148, 56], [170, 78], [164, 104], [150, 122], [164, 142], [168, 168], [146, 188], [108, 194], [72, 178], [52, 144], [52, 100], [72, 64]]);
-  const outer = `<path d="${nodeD}" fill="${s.dome('#d8cde8', { shine: 0.45, shade: 0.24 })}" stroke="#6f5e94" stroke-width="1.5"/>`
-    + `<path d="${innerD}" fill="${s.radial([[0, '#f4effa'], [0.7, '#e2d7f2'], [1, '#c6b4e0']], { cx: 0.4, cy: 0.36, r: 0.75 })}" stroke="#9d8ac0" stroke-width="1.1"/>`;
-
-  // Cortical lymphoid follicles with lighter germinal centers arranged around the outer rim.
-  const follicles = [[82, 76], [122, 68], [154, 84], [66, 112], [74, 152], [106, 176], [144, 172]].map(([x, y]) =>
-    s.ball(x, y, 15, 13.5, '#927ec4', { sw: 0.95, shine: 0.45 })
-    + `<circle cx="${x}" cy="${y}" r="6.8" fill="#dfd5f5" stroke="#7663ad" stroke-width="0.7"/>`).join('');
-
-  // Central medullary cords in deeper lavender.
-  const cords = `<path d="M104 102C116 108 128 112 140 116M100 124C116 124 130 126 144 126M106 146C118 140 130 136 142 134" fill="none" stroke="#8570ba" stroke-width="7.5" stroke-linecap="round" opacity="0.65"/>`;
-
-  return art(240, 232, s, `${aff}${eff}${vessels}${outer}${cords}${follicles}`);
-}
-
 export const SOFT_METABOLIC_PHYS = {
   'vo2-max-curve': vo2MaxCurve,
   'lactate-threshold': lactateThreshold,
@@ -461,10 +403,8 @@ export const SOFT_METABOLIC_PHYS = {
   glycolysis,
   'beta-oxidation': betaOxidation,
   'glut4-translocation': glut4Translocation,
-  thermoregulation,
   'ovarian-cycle': ovarianCycle,
   'hormone-cycle-plot': hormoneCyclePlot,
   'taste-bud': tasteBud,
   'arterial-plaque': arterialPlaque,
-  'lymph-node': lymphNode,
 };

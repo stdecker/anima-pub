@@ -78,40 +78,7 @@ export function pituitary() {
     + `${neurons}${somas}${portal}${terminals}`);
 }
 
-/** 3. Adrenal gland cutaway: pyramidal golden-ochre gland showing layered cortex wrapping the rosy-brown medulla. */
-export function adrenalGland() {
-  const s = studio('adr');
-  // Outer pyramidal / crescentic adrenal capsule.
-  const outerD = 'M122 24C146 24 176 58 198 106C214 142 222 176 212 194C202 212 162 204 120 198C78 204 38 212 28 194C18 176 26 142 42 106C64 58 98 24 122 24Z';
-  const capGrad = s.radial([[0, '#fae5aa'], [0.46, '#e5bc68'], [0.88, '#c0903c'], [1, '#9f722c']], { cx: 0.36, cy: 0.28, r: 0.80 });
-
-  // Outer cortex (zona glomerulosa + fasciculata) & inner cortex (zona reticularis).
-  const cortexD = 'M122 38C142 38 168 68 186 110C200 140 206 168 198 182C190 196 156 188 120 184C84 188 50 196 42 182C34 168 40 140 54 110C72 68 102 38 122 38Z';
-  const retD = 'M122 66C136 66 156 90 168 122C178 146 180 164 172 172C164 180 142 174 120 172C98 174 76 180 68 172C60 164 62 146 72 122C84 90 108 66 122 66Z';
-  // Central rosy-brown adrenal medulla (chromaffin tissue) with central adrenal vein.
-  const medD = 'M122 96C134 96 148 116 154 138C158 152 154 162 142 164C130 166 110 166 98 164C86 162 82 152 86 138C92 116 110 96 122 96Z';
-
-  // Delicate radial columnar striae in zona fasciculata.
-  let rays = '';
-  for (let a = -72; a <= 72; a += 14) {
-    const r = (a * Math.PI) / 180;
-    const x1 = 122 + Math.sin(r) * 52; const y1 = 148 - Math.cos(r) * 74;
-    const x2 = 122 + Math.sin(r) * 78; const y2 = 152 - Math.cos(r) * 104;
-    rays += `<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" stroke="#b88432" stroke-width="1.0" opacity="0.45"/>`;
-  }
-  const vein = tube([[120, 146, 12], [120, 178, 12], [118, 214, 11]], 12, '#4e7ab5', { layers: 5, edge: 0.9, shade: 0.28, shine: 0.45, cap: false });
-
-  return art(240, 228, s,
-    `<clipPath id="soft-adr-c"><path d="${cortexD}"/></clipPath>`
-    + `<path d="${outerD}" fill="${capGrad}" stroke="${darker('#c0903c', 0.48)}" stroke-width="1.5" stroke-linejoin="round"/>`
-    + `<path d="${cortexD}" fill="${s.radial([[0, '#fdf0c4'], [0.6, '#f0cc7a'], [1, '#d4a64e']], { cx: 0.38, cy: 0.34, r: 0.72 })}" stroke="#b8893a" stroke-width="1.15"/>`
-    + `<g clip-path="url(#soft-adr-c)">${rays}</g>`
-    + `<path d="${retD}" fill="${s.radial([[0, '#f0b88e'], [0.65, '#d88e66'], [1, '#b56a4c']], { cx: 0.4, cy: 0.38, r: 0.72 })}" stroke="#a05f46" stroke-width="1.05"/>`
-    + `<path d="${medD}" fill="${s.radial([[0, '#d6827c'], [0.58, '#b05254'], [1, '#85363e']], { cx: 0.42, cy: 0.38, r: 0.70 })}" stroke="#752c35" stroke-width="1.15"/>`
-    + vein);
-}
-
-/** 4. Endocrine signaling: secretory cell releasing hormones into a capillary to act on a distant target cell with receptors. */
+/** 3. Endocrine signaling: secretory cell releasing hormones into a capillary to act on a distant target cell with receptors. */
 export function endocrineSignaling() {
   const s = studio('end');
   // Secretory endocrine cell on the left (warm coral-peach).
@@ -315,27 +282,7 @@ export function vesicleExocytosis() {
   return art(240, 208, s, `${approach}${core}${heads}${upArrow}${cargo}`);
 }
 
-/** 11. Macrophage: amoeboid blue-periwinkle phagocyte with kidney-shaped nucleus extending pseudopods around a bacterium. */
-export function macrophage() {
-  const s = studio('mph');
-  // Organic amoeboid silhouette with two curved pseudopods cupping a green rod bacterium on the right.
-  const bodyPts = [[36, 132], [24, 102], [38, 66], [70, 42], [112, 34], [154, 48], [186, 62], [212, 64], [200, 82], [174, 88], [164, 108], [178, 126], [206, 134], [212, 152], [182, 162], [146, 184], [104, 198], [64, 186], [42, 162]];
-  const bodyD = smooth(bodyPts);
-  const bodyGrad = s.radial([[0, '#d8e8f8'], [0.46, '#8fb8df'], [0.86, '#5c89b8'], [1, '#466c96']], { cx: 0.36, cy: 0.30, r: 0.80 });
-
-  // Classic kidney-shaped (reniform) macrophage nucleus + phagolysosome granules.
-  const nucD = 'M82 78C104 72 122 88 120 112C118 138 100 154 78 148C64 144 60 128 72 120C82 114 82 104 72 98C62 92 66 82 82 78Z';
-  const nuc = `<path d="${nucD}" fill="${s.dome('#6d5ca8', { shine: 0.45, shade: 0.30 })}" stroke="#443678" stroke-width="1.35" stroke-linejoin="round"/>`;
-  const granules = [[138, 76, 5.2], [146, 138, 6.0], [122, 162, 5.0], [54, 150, 4.6], [134, 108, 4.4]].map(([x, y, r]) =>
-    s.ball(x, y, r, r, '#e6b25c', { sw: 0.75, shine: 0.55 })).join('');
-
-  // Rod-shaped green bacterium being engulfed between the pseudopods.
-  const bac = `<g transform="translate(198 104) rotate(-18)">${tube([[-16, 0], [0, 0], [16, 0]], 14, '#66b26a', { layers: 6, edge: 1.0, shade: 0.25, shine: 0.5 })}</g>`;
-
-  return art(240, 224, s, `<path d="${bodyD}" fill="${bodyGrad}" stroke="${darker('#5c89b8', 0.52)}" stroke-width="1.5"/>${nuc}${granules}${bac}`);
-}
-
-/** 12. Activated platelets & hemostasis: spiny activated platelets with filopodia and golden fibrin mesh trapping a red blood cell. */
+/** 10. Activated platelets & hemostasis: spiny activated platelets with filopodia and golden fibrin mesh trapping a red blood cell. */
 export function platelet() {
   const s = studio('plt');
   // Golden fibrin mesh strands criss-crossing in the background and foreground.
@@ -362,33 +309,7 @@ export function platelet() {
   return art(240, 236, s, `${fibrinBack}${rbc}${star(82, 92, 18, '#c5a2d6')}${star(92, 166, 15, '#d6b0d8')}${star(168, 66, 15, '#c5a2d6')}${fibrinFront}`);
 }
 
-/** 13. Neutrophil (PMN): round pale-lavender leukocyte with characteristic 3-lobed purple nucleus and fine granules. */
-export function neutrophil() {
-  const s = studio('ntg');
-  // Softly ruffled spherical neutrophil cytoplasm.
-  const pts = Array.from({ length: 24 }, (_, i) => {
-    const a = (i * 2 * Math.PI) / 24;
-    const r = 92 + 3.2 * Math.sin(i * 3.1) + 2.0 * Math.cos(i * 5.3);
-    return [120 + r * Math.cos(a), 120 + r * Math.sin(a)];
-  });
-  const bodyD = smooth(pts);
-  const body = `<path d="${bodyD}" fill="${s.radial([[0, '#faf6fe'], [0.55, '#e2d8ee'], [0.90, '#c0b0d6'], [1, '#a390be']], { cx: 0.36, cy: 0.28, r: 0.80 })}" stroke="#766494" stroke-width="1.5"/>`;
-
-  // Characteristic multilobed (3-4 lobes) dark purple nucleus connected by thin chromatin bridges.
-  const bridges = `<path d="M76 92Q110 72 144 82M148 92Q160 126 140 156M126 164Q96 168 78 144" fill="none" stroke="#534085" stroke-width="4.2" stroke-linecap="round"/>`;
-  const lobes = s.ball(76, 98, 22, 17, '#6b56a6', { rot: -26, sw: 1.2, shine: 0.45 })
-    + s.ball(152, 86, 21, 16, '#6b56a6', { rot: 28, sw: 1.2, shine: 0.45 })
-    + s.ball(136, 156, 23, 17, '#6b56a6', { rot: -16, sw: 1.2, shine: 0.45 })
-    + s.ball(78, 146, 15, 13, '#6b56a6', { rot: 14, sw: 1.1, shine: 0.45 });
-
-  // Fine pale-violet & rose-pink cytoplasmic granules.
-  const grans = [[114, 118], [108, 60], [182, 122], [110, 186], [52, 120], [170, 146], [96, 128], [124, 96], [164, 62], [60, 74], [176, 96], [90, 174]].map(([x, y], i) =>
-    `<circle cx="${x}" cy="${y}" r="${i % 2 ? 2.6 : 2.1}" fill="${i % 3 ? '#9f82bf' : '#d689a4'}" opacity="0.68"/>`).join('');
-
-  return art(240, 240, s, `${body}${grans}${bridges}${lobes}`);
-}
-
-/** 14. Spinal reflex arc: sensory afferent entering dorsal horn -> interneuron -> motor efferent to a skeletal muscle effector. */
+/** 11. Spinal reflex arc: sensory afferent entering dorsal horn -> interneuron -> motor efferent to a skeletal muscle effector. */
 export function reflexArc() {
   const s = studio('rfx');
   // Compact spinal cord cross-section on upper-left (centered at 86, 86).
@@ -425,7 +346,6 @@ export function reflexArc() {
 export const SOFT_PHYS_SYSTEMS = {
   eye,
   pituitary,
-  'adrenal-gland': adrenalGland,
   'endocrine-signaling': endocrineSignaling,
   'ecg-waveform': ecgWaveform,
   spirometry,
@@ -433,8 +353,6 @@ export const SOFT_PHYS_SYSTEMS = {
   'enzyme-catalysis': enzymeCatalysis,
   'atp-hydrolysis': atpHydrolysis,
   'vesicle-exocytosis': vesicleExocytosis,
-  macrophage,
   platelet,
-  neutrophil,
   'reflex-arc': reflexArc,
 };

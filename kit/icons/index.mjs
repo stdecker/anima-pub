@@ -29,6 +29,7 @@ import { SOFT_BIO_LAB } from './soft-bioenergetics-lab.mjs';
 import { SOFT_EXTRA } from './soft-physiology-extra.mjs';
 import { SOFT_COURSE_PHYS } from './soft-physiology-course.mjs';
 import { SOFT_COURSE_PHYS2 } from './soft-physiology-course2.mjs';
+import { SOFT_COURSE_PHYS3 } from './soft-physiology-course3.mjs';
 import { SOFT_PEOPLE } from './soft-people.mjs';
 import { SOFT_BATCH } from './soft-batch.mjs';
 import { SOFT_SKIN } from './soft-skin.mjs';
@@ -144,6 +145,20 @@ const PHYSIOLOGY_ICONS = [
   ['cytoskeleton', 'Cytoskeleton filaments (actin, intermediate, microtubule)', ['cell biology', 'actin', 'microtubule', 'intermediate filament', 'cytoskeleton'], 'drawing'],
   ['lysosome-autophagy', 'Lysosome and autophagy (autophagosome fusion & recycling)', ['cell biology', 'lysosome', 'autophagy', 'organelle', 'degradation', 'recycling'], 'schematic'],
   ['spermatogenesis', 'Spermatogenesis (diploid 2n to haploid sperm n)', ['reproductive', 'meiosis', 'sperm', 'spermatogonium', 'testis'], 'schematic'],
+  ['twitch-summation-tetanus', 'Muscle twitch, wave summation, unfused and fused tetanus', ['muscle', 'twitch', 'summation', 'tetanus', 'tension', 'frequency'], 'schematic'],
+  ['graded-vs-action-potential', 'Graded potential (decremental) vs. action potential (all-or-none)', ['neurophysiology', 'graded potential', 'action potential', 'membrane', 'conduction'], 'schematic'],
+  ['sensory-adaptation', 'Sensory adaptation (tonic vs. phasic receptors)', ['sensory', 'adaptation', 'tonic', 'phasic', 'mechanoreceptor', 'firing rate'], 'schematic'],
+  ['autonomic-receptors', 'Autonomic receptors (nicotinic, muscarinic, α/β adrenergic)', ['autonomic', 'sympathetic', 'parasympathetic', 'acetylcholine', 'norepinephrine', 'receptors'], 'schematic'],
+  ['hematopoiesis', 'Hematopoiesis (myeloid and lymphoid blood cell lineages)', ['hematology', 'stem cell', 'bone marrow', 'myeloid', 'lymphoid', 'blood'], 'schematic'],
+  ['poiseuille-vasoconstriction', 'Poiseuille’s law (vasoconstriction vs. vasodilation flow)', ['cardiovascular', 'hemodynamics', 'poiseuille', 'resistance', 'vasoconstriction', 'vasodilation'], 'schematic'],
+  ['vq-matching', 'Pulmonary V/Q matching and hypoxic vasoconstriction', ['respiratory', 'ventilation', 'perfusion', 'shunt', 'hypoxia', 'lungs'], 'schematic'],
+  ['chemoreceptor-breathing', 'Chemoreceptor control of ventilation (PCO₂/H⁺ feedback)', ['respiratory', 'chemoreceptor', 'medulla', 'carotid body', 'co2', 'ventilation'], 'schematic'],
+  ['peristalsis-segmentation', 'GI motility (peristalsis vs. segmentation)', ['digestive', 'motility', 'peristalsis', 'segmentation', 'intestine', 'smooth muscle'], 'schematic'],
+  ['fed-vs-fasting-metabolism', 'Fed (absorptive) vs. fasting (post-absorptive) metabolism', ['metabolism', 'insulin', 'glucagon', 'absorptive', 'fasting', 'ketogenesis'], 'schematic'],
+  ['hpt-axis', 'Hypothalamic–pituitary–thyroid (HPT) axis', ['endocrine', 'thyroid', 'trh', 'tsh', 't3', 't4', 'negative feedback'], 'schematic'],
+  ['oxytocin-positive-feedback', 'Oxytocin positive feedback loop (parturition)', ['endocrine', 'reproductive', 'positive feedback', 'oxytocin', 'labor', 'ferguson reflex'], 'schematic'],
+  ['primary-vs-secondary-immune', 'Primary vs. secondary immune response (IgM/IgG memory)', ['immune', 'antibody', 'igg', 'igm', 'memory', 'vaccination'], 'schematic'],
+  ['complement-mac', 'Complement opsonization and Membrane Attack Complex (MAC)', ['immune', 'innate immunity', 'complement', 'c3b', 'mac', 'lysis'], 'schematic'],
 ].map(([id, title, tags, basis]) => ({ id, title, tags, basis }));
 
 const HYDRATION_ICONS = [
@@ -193,7 +208,7 @@ export const ICON_TIER = globalThis.process?.env?.ICON_TIER === 'internal' ? 'in
 const PRIVATE = ICON_TIER === 'internal' ? await import('../../private/icons/index.mjs').catch(() => { throw new Error('ICON_TIER=internal needs private/icons/index.mjs, which is not in this copy. Unset ICON_TIER to build the public icons.'); }) : { PRIVATE_ICONS: {}, PRIVATE_META: {}, PRIVATE_NEW: [] };
 // Internal-only icons join the group of the icon they are like.
 for (const { like, ...e } of PRIVATE.PRIVATE_NEW ?? []) seen.set(e.id, { basis: 'drawing', group: seen.get(like).group, ...e });
-for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_PHYS_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_EXTRA, ...SOFT_COURSE_PHYS, ...SOFT_COURSE_PHYS2, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS, ...SOFT_ANATOMY, ...SOFT_CELLS, ...SOFT_SYSTEMS, ...PRIVATE.PRIVATE_ICONS })) {
+for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_PHYS_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_EXTRA, ...SOFT_COURSE_PHYS, ...SOFT_COURSE_PHYS2, ...SOFT_COURSE_PHYS3, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS, ...SOFT_ANATOMY, ...SOFT_CELLS, ...SOFT_SYSTEMS, ...PRIVATE.PRIVATE_ICONS })) {
   const it = seen.get(id); if (!it) throw new Error(`soft icon "${id}" has no entry in the icon lists`);
   const made = {}; it.soft = true;
   it.draw = ({ T, theme }) => (made[theme] ??= fit(build({ line: T.line, halo: T.page })));
