@@ -422,7 +422,7 @@ export function reflexArc() {
   return art(250, 218, s, `${cord}${muscle}${sensory}${inter}${motor}`);
 }
 
-export const SOFT_SYSTEMS = {
+export const SOFT_PHYS_SYSTEMS = {
   eye,
   pituitary,
   'adrenal-gland': adrenalGland,
