@@ -695,6 +695,66 @@ export function neuromuscularJunction() {
     + receptors + axon + myelin + termMito + vesicles + ach);
 }
 
+/** 12. Cardiac muscle: branched striated cardiomyocytes joined by dark stepped intercalated discs with central oval nuclei. */
+export function cardiacMuscle() {
+  const s = studio('scm');
+  const c = '#cf5a52';
+  // Anastomosing branched cardiomyocyte network built seamlessly with soft.mjs tree().
+  const branches = [
+    [[14, 52, 34], [78, 52, 34], [148, 54, 34], [226, 50, 34]],
+    [[14, 140, 34], [86, 138, 34], [164, 140, 34], [226, 138, 34]],
+    [[74, 54, 24], [108, 96, 22], [142, 138, 24]],
+    [[152, 54, 22], [186, 94, 22], [218, 136, 22]],
+    [[16, 96, 20], [50, 114, 20], [82, 136, 22]],
+  ];
+  const network = tree(branches, c, { layers: 8, shine: 0.44, shade: 0.28, edge: 1.3, cap: false });
+  // Draw crisp transverse sarcomere striations across the branched fibres using short strokes aligned to each branch.
+  let striations = '';
+  for (const b of branches) {
+    const pts = spline(b, 8.5);
+    for (let i = 1; i < pts.length - 1; i += 1) {
+      const [x, y, w] = pts[i];
+      const [ax, ay] = pts[i - 1]; const [bx, by] = pts[i + 1];
+      const l = Math.hypot(bx - ax, by - ay) || 1;
+      const nx = -(by - ay) / l; const ny = (bx - ax) / l;
+      const r = w * 0.45;
+      striations += `<path d="M${f1(x - nx * r)} ${f1(y - ny * r)}L${f1(x + nx * r)} ${f1(y + ny * r)}" stroke="#77212c" stroke-width="2.1" opacity="0.34"/>`;
+    }
+  }
+  // Stepped dark intercalated discs (cell-cell junctions characteristic of cardiac muscle).
+  const disc = (x, y, h, rot = 0) => `<path d="M0 ${-h}L2.5 ${-h * 0.55}L-2 ${-h * 0.15}L2.5 ${h * 0.3}L-1.5 ${h * 0.7}L0.5 ${h}" transform="translate(${x} ${y}) rotate(${rot})" fill="none" stroke="#5d1624" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="M0 ${-h}L2.5 ${-h * 0.55}L-2 ${-h * 0.15}L2.5 ${h * 0.3}L-1.5 ${h * 0.7}L0.5 ${h}" transform="translate(${x} ${y}) rotate(${rot})" fill="none" stroke="#f6c7bc" stroke-width="0.9" opacity="0.45"/>`;
+  const discs = disc(112, 53, 15.5, 2) + disc(196, 52, 15.5, -2) + disc(64, 139, 15.5, -1) + disc(176, 139, 15.5, 2) + disc(108, 96, 10.5, -48) + disc(186, 94, 10.5, -48);
+  // Central oval purple nuclei (one per cardiomyocyte).
+  const nuclei = [[52, 52, 0], [156, 53, 1], [122, 139, -1], [208, 138, 0], [48, 114, 28]].map(([x, y, rot]) =>
+    s.ball(x, y, 11.5, 6.2, '#6a5aa8', { rot, sw: 0.9, shine: 0.5 })).join('');
+
+  return art(240, 190, s, `${network.all}${striations}${discs}${nuclei}`);
+}
+
+/** 13. Smooth muscle: interlocking non-striated spindle-shaped (fusiform) cells with elongated central nuclei. */
+export function smoothMuscle() {
+  const s = studio('ssm');
+  const cell = (cx, cy, len, halfH, color, rot = 0) => {
+    const d = `M${-len} 0C${-len * 0.62} ${-halfH * 0.95} ${-len * 0.25} ${-halfH} 0 ${-halfH}C${len * 0.25} ${-halfH} ${len * 0.62} ${-halfH * 0.95} ${len} 0C${len * 0.62} ${halfH * 0.95} ${len * 0.25} ${halfH} 0 ${halfH}C${-len * 0.25} ${halfH} ${-len * 0.62} ${halfH * 0.95} ${-len} 0Z`;
+    const fill = s.linear([[0, lighter(color, 0.42)], [0.35, color], [0.85, darker(color, 0.22)], [1, darker(color, 0.12)]], [0, 0, 0, 1]);
+    const sheen = `<path d="M${-len * 0.58} ${-halfH * 0.35}Q0 ${-halfH * 0.72} ${len * 0.58} ${-halfH * 0.35}" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.32"/>`;
+    const nuc = s.ball(0, 0.6, len * 0.27, halfH * 0.36, '#6a5aa8', { sw: 0.85, shine: 0.48 });
+    return `<g transform="translate(${cx} ${cy}) rotate(${rot})"><path d="${d}" fill="${fill}" stroke="${darker(color, 0.48)}" stroke-width="1.25" stroke-linejoin="round"/>${sheen}${nuc}</g>`;
+  };
+  const palette = ['#de7f75', '#d67067', '#e58f84'];
+  // Tightly staggered sheet of fusiform smooth muscle cells, back rows first.
+  const rows = [
+    [66, 38, 62, 13.5, 0, -2], [174, 42, 62, 13.5, 2, 1],
+    [120, 62, 74, 15.5, 1, 0],
+    [54, 86, 60, 14.5, 2, -1], [186, 86, 60, 14.5, 0, 2],
+    [120, 108, 76, 16, 0, -1],
+    [62, 132, 64, 14.5, 1, 1], [178, 132, 64, 14.5, 2, -2],
+    [120, 154, 72, 14, 1, 0],
+  ];
+  return art(240, 192, s, rows.map(([x, y, l, h, ci, r]) => cell(x, y, l, h, palette[ci], r)).join(''));
+}
+
 export const SOFT_MUSCLE = {
   muscle: skeletalMuscle,
   'muscle-biceps': muscleBiceps,
@@ -707,4 +767,6 @@ export const SOFT_MUSCLE = {
   'satellite-cell': satelliteCell,
   'myofiber-triad': myofiberTriad,
   'neuromuscular-junction': neuromuscularJunction,
+  'cardiac-muscle': cardiacMuscle,
+  'smooth-muscle': smoothMuscle,
 };
