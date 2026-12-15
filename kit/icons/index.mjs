@@ -27,6 +27,7 @@ import { SOFT_ADVANCED } from './soft-physiology-advanced.mjs';
 import { SOFT_METABOLIC_PHYS } from './soft-physiology-metabolic.mjs';
 import { SOFT_BIO_LAB } from './soft-bioenergetics-lab.mjs';
 import { SOFT_EXTRA } from './soft-physiology-extra.mjs';
+import { SOFT_COURSE_PHYS } from './soft-physiology-course.mjs';
 import { SOFT_PEOPLE } from './soft-people.mjs';
 import { SOFT_BATCH } from './soft-batch.mjs';
 import { SOFT_SKIN } from './soft-skin.mjs';
@@ -113,6 +114,22 @@ const PHYSIOLOGY_ICONS = [
   ['bone-remodeling', 'Compact bone osteon (Haversian system)', ['skeletal', 'bone', 'osteocyte', 'lamellae', 'histology'], 'drawing'],
   ['synovial-joint', 'Synovial joint cutaway', ['musculoskeletal', 'cartilage', 'synovial fluid', 'capsule', 'articulation'], 'drawing'],
   ['bone-cells', 'Osteoblast vs. osteoclast (bone remodeling)', ['skeletal', 'bone', 'osteoblast', 'osteoclast', 'resorption', 'calcium'], 'drawing'],
+  ['osmosis-tonicity', 'Osmosis and tonicity (hypotonic, isotonic, hypertonic RBCs)', ['osmosis', 'tonicity', 'hypotonic', 'isotonic', 'hypertonic', 'lysis', 'crenation'], 'schematic'],
+  ['resting-membrane-potential', 'Resting membrane potential (−70 mV)', ['membrane potential', 'na-k-atpase', 'potassium leak', 'electrochemical gradient', 'neurophysiology'], 'schematic'],
+  ['secondary-active-transport', 'Secondary active transport (symport & antiport)', ['membrane transport', 'cotransport', 'symport', 'antiport', 'sglt', 'sodium gradient'], 'schematic'],
+  ['cell-junctions', 'Epithelial cell junctions (tight, desmosome, gap)', ['epithelium', 'tight junction', 'desmosome', 'gap junction', 'connexon', 'cell biology'], 'drawing'],
+  ['cross-bridge-cycle', 'Myosin–actin cross-bridge cycle', ['muscle', 'contraction', 'myosin', 'actin', 'power stroke', 'atp', 'sarcomere'], 'schematic'],
+  ['length-tension-curve', 'Sarcomere length–tension relationship', ['muscle', 'sarcomere', 'tension', 'overlap', 'force', 'gordon huxley'], 'schematic'],
+  ['saltatory-conduction', 'Saltatory conduction (myelinated axon)', ['neurophysiology', 'myelin', 'schwann cell', 'node of ranvier', 'action potential'], 'schematic'],
+  ['synaptic-summation', 'Synaptic summation (EPSP, IPSP & threshold)', ['neurophysiology', 'epsp', 'ipsp', 'summation', 'threshold', 'graded potential'], 'schematic'],
+  ['brain-lobes', 'Cerebral cortex functional lobes', ['neuroanatomy', 'frontal', 'parietal', 'occipital', 'temporal', 'cerebellum', 'brainstem'], 'drawing'],
+  ['hpa-axis', 'Hypothalamic–pituitary–adrenal (HPA) stress axis', ['endocrine', 'stress', 'crh', 'acth', 'cortisol', 'negative feedback'], 'schematic'],
+  ['glucose-homeostasis', 'Blood glucose homeostasis (insulin vs. glucagon)', ['endocrine', 'metabolism', 'insulin', 'glucagon', 'pancreas', 'liver', 'negative feedback'], 'schematic'],
+  ['steroid-vs-peptide-hormone', 'Peptide vs. steroid hormone signaling', ['endocrine', 'hormone', 'camp', 'second messenger', 'nuclear receptor', 'transcription'], 'schematic'],
+  ['venous-valve', 'Skeletal muscle pump and venous valve', ['cardiovascular', 'vein', 'valve', 'venous return', 'muscle pump', 'circulation'], 'drawing'],
+  ['respiratory-membrane', 'Blood–air respiratory membrane (gas diffusion)', ['respiratory', 'alveolus', 'capillary', 'diffusion', 'surfactant', 'oxygen', 'co2'], 'drawing'],
+  ['co2-transport-rbc', 'CO₂ transport in red blood cells (chloride shift)', ['respiratory', 'bicarbonate', 'carbonic anhydrase', 'chloride shift', 'band 3', 'hemoglobin'], 'schematic'],
+  ['leukocyte-diapedesis', 'Leukocyte extravasation (rolling, adhesion, diapedesis)', ['immune', 'inflammation', 'neutrophil', 'diapedesis', 'extravasation', 'endothelium'], 'schematic'],
 ].map(([id, title, tags, basis]) => ({ id, title, tags, basis }));
 
 const HYDRATION_ICONS = [
@@ -162,7 +179,7 @@ export const ICON_TIER = globalThis.process?.env?.ICON_TIER === 'internal' ? 'in
 const PRIVATE = ICON_TIER === 'internal' ? await import('../../private/icons/index.mjs').catch(() => { throw new Error('ICON_TIER=internal needs private/icons/index.mjs, which is not in this copy. Unset ICON_TIER to build the public icons.'); }) : { PRIVATE_ICONS: {}, PRIVATE_META: {}, PRIVATE_NEW: [] };
 // Internal-only icons join the group of the icon they are like.
 for (const { like, ...e } of PRIVATE.PRIVATE_NEW ?? []) seen.set(e.id, { basis: 'drawing', group: seen.get(like).group, ...e });
-for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_PHYS_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_EXTRA, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS, ...SOFT_ANATOMY, ...SOFT_CELLS, ...SOFT_SYSTEMS, ...PRIVATE.PRIVATE_ICONS })) {
+for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_PHYS_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_EXTRA, ...SOFT_COURSE_PHYS, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS, ...SOFT_ANATOMY, ...SOFT_CELLS, ...SOFT_SYSTEMS, ...PRIVATE.PRIVATE_ICONS })) {
   const it = seen.get(id); if (!it) throw new Error(`soft icon "${id}" has no entry in the icon lists`);
   const made = {}; it.soft = true;
   it.draw = ({ T, theme }) => (made[theme] ??= fit(build({ line: T.line, halo: T.page })));
