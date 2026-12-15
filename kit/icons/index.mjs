@@ -21,6 +21,7 @@ import { SOFT_STUDIES } from './soft-studies.mjs';
 import { SOFT_ORGANS } from './soft-organs.mjs';
 import { SOFT_MUSCLE } from './soft-muscle.mjs';
 import { SOFT_PHYSIOLOGY } from './soft-physiology.mjs';
+import { SOFT_SYSTEMS } from './soft-systems.mjs';
 import { SOFT_PEOPLE } from './soft-people.mjs';
 import { SOFT_BATCH } from './soft-batch.mjs';
 import { SOFT_SKIN } from './soft-skin.mjs';
@@ -36,15 +37,28 @@ const EXTRA_ICONS = [{ id: 'mouse-brown', title: 'Mouse, brown coat', tags: ['an
 
 const PHYSIOLOGY_ICONS = [
   ['heart-chambers', 'Heart cross-section (four chambers)', ['cardiovascular', 'atrium', 'ventricle', 'valve', 'circulation'], 'drawing'],
+  ['ecg-waveform', 'ECG waveform (P-QRS-T)', ['cardiovascular', 'electrocardiogram', 'ekg', 'cardiac cycle'], 'schematic'],
   ['alveolus', 'Pulmonary alveolus and capillaries', ['respiratory', 'gas exchange', 'lungs', 'oxygen', 'co2'], 'drawing'],
+  ['spirometry', 'Lung volumes (spirometry trace)', ['respiratory', 'tidal volume', 'vital capacity', 'irv', 'erv', 'rv'], 'schematic'],
+  ['oxyhemoglobin-curve', 'Oxyhemoglobin dissociation curve', ['respiratory', 'hemoglobin', 'oxygen', 'bohr effect', 'p50'], 'schematic'],
   ['capillary-bed', 'Capillary bed', ['microcirculation', 'arteriole', 'venule', 'gas exchange', 'vascular'], 'drawing'],
   ['neuron', 'Multipolar motor neuron', ['neurophysiology', 'axon', 'myelin', 'dendrite', 'nerve'], 'drawing'],
   ['synapse', 'Chemical synapse', ['neurophysiology', 'neurotransmitter', 'vesicle', 'receptor', 'cleft'], 'drawing'],
   ['action-potential', 'Action potential waveform', ['neurophysiology', 'depolarization', 'repolarization', 'threshold', 'membrane potential'], 'schematic'],
   ['spinal-cord', 'Spinal cord cross-section', ['neurophysiology', 'gray matter', 'white matter', 'reflex arc', 'dorsal root'], 'drawing'],
+  ['reflex-arc', 'Spinal reflex arc', ['neurophysiology', 'sensory', 'motor', 'interneuron', 'afferent', 'efferent'], 'schematic'],
   ['stomach', 'Stomach cutaway', ['digestive', 'gastric', 'rugae', 'gi'], 'drawing'],
   ['intestinal-villi', 'Intestinal villi', ['digestive', 'absorption', 'enterocyte', 'lacteal', 'gi'], 'drawing'],
   ['thyroid', 'Thyroid gland', ['endocrine', 'hormone', 'metabolism', 't3', 't4', 'trachea'], 'drawing'],
+  ['pituitary', 'Hypothalamus and pituitary gland', ['endocrine', 'adenohypophysis', 'neurohypophysis', 'hormone', 'hpa axis'], 'drawing'],
+  ['adrenal-gland', 'Adrenal gland cutaway', ['endocrine', 'cortex', 'medulla', 'cortisol', 'epinephrine', 'aldosterone'], 'drawing'],
+  ['endocrine-signaling', 'Endocrine hormone signaling', ['endocrine', 'hormone', 'bloodstream', 'receptor', 'target cell'], 'schematic'],
+  ['enzyme-catalysis', 'Enzyme–substrate catalysis', ['bioenergetics', 'metabolism', 'active site', 'activation energy', 'reaction'], 'schematic'],
+  ['atp-hydrolysis', 'ATP hydrolysis (ATP to ADP + Pi)', ['bioenergetics', 'thermodynamics', 'energy', 'phosphate', 'metabolism'], 'schematic'],
+  ['vesicle-exocytosis', 'Vesicle exocytosis (secretion)', ['cell transport', 'membrane', 'secretion', 'vesicle', 'fusion'], 'schematic'],
+  ['macrophage', 'Macrophage (phagocyte)', ['immune', 'phagocytosis', 'innate immunity', 'leukocyte'], 'drawing'],
+  ['neutrophil', 'Neutrophil (granulocyte)', ['immune', 'leukocyte', 'innate immunity', 'inflammation', 'pmn'], 'drawing'],
+  ['platelet', 'Activated platelets and fibrin clot', ['hemostasis', 'coagulation', 'clotting', 'blood', 'fibrin'], 'drawing'],
 ].map(([id, title, tags, basis]) => ({ id, title, tags, basis }));
 
 const HYDRATION_ICONS = [
@@ -66,7 +80,7 @@ const schematic = new Set(TRANSPORT_ICONS.map((i) => i.id).concat('ucp1', 'mcu',
 const seen = new Map();
 for (const [group, , list] of ICON_GROUPS) for (const it of list) if (!seen.has(it.id)) seen.set(it.id, { basis: schematic.has(it.id) ? 'schematic' : 'drawing', ...it, group });
 // Softly shaded drawings take the place of the flat ones with the same id.
-for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
+for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_SYSTEMS, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
   const it = seen.get(id); if (!it) throw new Error(`soft icon "${id}" has no entry in the icon lists`);
   const made = {}; it.soft = true;
   it.draw = ({ T, theme }) => (made[theme] ??= fit(build({ line: T.line, halo: T.page })));
