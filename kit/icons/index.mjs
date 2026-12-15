@@ -35,6 +35,9 @@ import { SOFT_FLUIDS } from './soft-fluids.mjs';
 import { SOFT_SCENES } from './soft-scenes.mjs';
 import { SOFT_INSTRUMENTS } from './soft-instruments.mjs';
 import { HUMANS, HUMAN_TITLES } from './soft-human.mjs';
+import { SOFT_ANATOMY } from './soft-anatomy.mjs';
+import { SOFT_CELLS } from './soft-cells.mjs';
+import { SOFT_SYSTEMS } from './soft-systems.mjs';
 
 const tagsFor = (id) => ['person', 'participant', ...(/woman|girl/.test(id) ? ['female'] : /man|boy/.test(id) ? ['male'] : ['gender-neutral']), ...(/obese/.test(id) ? ['obesity'] : []), ...(/older/.test(id) ? ['elderly', 'aging'] : /teen/.test(id) ? ['adolescent'] : /boy|girl|child/.test(id) ? ['young', 'pediatric'] : ['adult'])];
 const PEOPLE_ICONS = Object.keys(HUMANS).map((id) => ({ id, title: HUMAN_TITLES[id], tags: tagsFor(id) }));
@@ -66,7 +69,6 @@ const PHYSIOLOGY_ICONS = [
   ['spirometry', 'Lung volumes (spirometry trace)', ['respiratory', 'tidal volume', 'vital capacity', 'irv', 'erv', 'rv'], 'schematic'],
   ['oxyhemoglobin-curve', 'Oxyhemoglobin dissociation curve', ['respiratory', 'hemoglobin', 'oxygen', 'bohr effect', 'p50'], 'schematic'],
   ['capillary-bed', 'Capillary bed', ['microcirculation', 'arteriole', 'venule', 'gas exchange', 'vascular'], 'drawing'],
-  ['neuron', 'Multipolar motor neuron', ['neurophysiology', 'axon', 'myelin', 'dendrite', 'nerve'], 'drawing'],
   ['synapse', 'Chemical synapse', ['neurophysiology', 'neurotransmitter', 'vesicle', 'receptor', 'cleft'], 'drawing'],
   ['action-potential', 'Action potential waveform', ['neurophysiology', 'depolarization', 'repolarization', 'threshold', 'membrane potential'], 'schematic'],
   ['spinal-cord', 'Spinal cord cross-section', ['neurophysiology', 'gray matter', 'white matter', 'reflex arc', 'dorsal root'], 'drawing'],
@@ -82,13 +84,10 @@ const PHYSIOLOGY_ICONS = [
   ['nephron-transport', 'Nephron transport (filtration, reabsorption, secretion)', ['renal', 'kidney', 'urine formation', 'tubule', 'clearance'], 'schematic'],
   ['raas-axis', 'Renin–angiotensin–aldosterone system (RAAS)', ['renal', 'endocrine', 'blood pressure', 'angiotensin', 'aldosterone', 'renin'], 'schematic'],
   ['acid-base-buffer', 'Bicarbonate acid–base buffer balance', ['acid-base', 'ph', 'bicarbonate', 'co2', 'respiratory', 'renal'], 'schematic'],
-  ['stomach', 'Stomach cutaway', ['digestive', 'gastric', 'rugae', 'gi'], 'drawing'],
   ['intestinal-villi', 'Intestinal villi', ['digestive', 'absorption', 'enterocyte', 'lacteal', 'gi'], 'drawing'],
   ['colon', 'Large intestine (colon)', ['digestive', 'haustra', 'cecum', 'appendix', 'gi', 'microbiome'], 'drawing'],
   ['pancreatic-acinus', 'Pancreatic acinus (exocrine secretion)', ['digestive', 'exocrine', 'zymogen', 'enzymes', 'pancreas'], 'drawing'],
-  ['thyroid', 'Thyroid gland', ['endocrine', 'hormone', 'metabolism', 't3', 't4', 'trachea'], 'drawing'],
-  ['pituitary', 'Hypothalamus and pituitary gland', ['endocrine', 'adenohypophysis', 'neurohypophysis', 'hormone', 'hpa axis'], 'drawing'],
-  ['adrenal-gland', 'Adrenal gland cutaway', ['endocrine', 'cortex', 'medulla', 'cortisol', 'epinephrine', 'aldosterone'], 'drawing'],
+  ['pituitary', 'Pituitary gland (anterior & posterior lobes)', ['endocrine', 'adenohypophysis', 'neurohypophysis', 'hormone', 'hpa axis'], 'drawing'],
   ['endocrine-signaling', 'Endocrine hormone signaling', ['endocrine', 'hormone', 'bloodstream', 'receptor', 'target cell'], 'schematic'],
   ['enzyme-catalysis', 'Enzyme–substrate catalysis', ['bioenergetics', 'metabolism', 'active site', 'activation energy', 'reaction'], 'schematic'],
   ['atp-hydrolysis', 'ATP hydrolysis (ATP to ADP + Pi)', ['bioenergetics', 'thermodynamics', 'energy', 'phosphate', 'metabolism'], 'schematic'],
@@ -100,7 +99,6 @@ const PHYSIOLOGY_ICONS = [
   ['lactate-threshold', 'Blood lactate curve (lactate threshold)', ['exercise', 'lactate', 'anaerobic', 'training', 'threshold'], 'schematic'],
   ['substrate-crossover', 'Substrate crossover (fat vs. carbohydrate)', ['exercise', 'metabolism', 'fat oxidation', 'carbohydrate', 'intensity'], 'schematic'],
   ['energy-systems', 'ATP–PCr, glycolytic & oxidative systems', ['exercise', 'bioenergetics', 'pcr', 'glycolysis', 'oxidative'], 'schematic'],
-  ['thermoregulation', 'Thermoregulation (heat balance)', ['homeostasis', 'temperature', 'fever', 'sweat', 'shivering'], 'schematic'],
   ['ovarian-cycle', 'Ovarian cycle (follicle to corpus luteum)', ['reproductive', 'ovulation', 'follicle', 'corpus luteum', 'oocyte'], 'drawing'],
   ['hormone-cycle-plot', 'Menstrual hormone cycle (LH, E₂, P₄)', ['reproductive', 'endocrine', 'lh surge', 'estrogen', 'progesterone'], 'schematic'],
   ['fertilization', 'Fertilization (sperm and oocyte)', ['reproductive', 'sperm', 'oocyte', 'zona pellucida', 'conception'], 'drawing'],
@@ -108,10 +106,7 @@ const PHYSIOLOGY_ICONS = [
   ['calcium-homeostasis', 'Calcium homeostasis (PTH vs. calcitonin)', ['endocrine', 'calcium', 'pth', 'calcitonin', 'bone', 'kidney'], 'schematic'],
   ['taste-bud', 'Taste bud (gustatory receptors)', ['sensory', 'gustation', 'taste', 'tongue', 'chemoreceptor'], 'drawing'],
   ['arterial-plaque', 'Atherosclerosis (arterial plaque)', ['cardiovascular', 'pathology', 'plaque', 'cholesterol', 'stenosis'], 'drawing'],
-  ['lymph-node', 'Lymph node cutaway', ['lymphatic', 'immune', 'follicle', 'germinal center', 'lymph'], 'drawing'],
   ['vesicle-exocytosis', 'Vesicle exocytosis (secretion)', ['cell transport', 'membrane', 'secretion', 'vesicle', 'fusion'], 'schematic'],
-  ['macrophage', 'Macrophage (phagocyte)', ['immune', 'phagocytosis', 'innate immunity', 'leukocyte'], 'drawing'],
-  ['neutrophil', 'Neutrophil (granulocyte)', ['immune', 'leukocyte', 'innate immunity', 'inflammation', 'pmn'], 'drawing'],
   ['lymphocyte', 'Lymphocyte (T cell / B cell)', ['immune', 'adaptive immunity', 'leukocyte', 'receptor'], 'drawing'],
   ['antigen-presentation', 'Antigen presentation (APC to T cell)', ['immune', 'mhc', 'tcr', 'adaptive immunity', 'synapse'], 'schematic'],
   ['platelet', 'Activated platelets and fibrin clot', ['hemostasis', 'coagulation', 'clotting', 'blood', 'fibrin'], 'drawing'],
@@ -126,24 +121,53 @@ const HYDRATION_ICONS = [
   ['wearable-outer', 'Wearable sensor band, outer side', ['device', 'screenless', 'band']], ['wearable-exploded', 'Wearable sensor, parts pulled apart', ['device', 'circuit board', 'battery']], ['phone-app', 'Phone app', ['device', 'data']], ['wearable-sync', 'Wearable sending data to a phone', ['device', 'wireless']], ['wearable-body-sites', 'Sensor sites on the body', ['device', 'wrist', 'arm', 'thigh']],
   ['fluid-shift-dehydration', 'Water leaving cells during dehydration', ['osmosis', 'fluid shift', 'interstitial']], ['fluid-shift-rehydration', 'Water returning to cells after drinking', ['osmosis', 'fluid shift', 'interstitial']], ['cell-hydrated', 'Cell, normal volume', ['cell volume']], ['cell-shrunken', 'Cell losing water', ['hypertonic', 'cell volume']], ['cell-swollen', 'Cell taking up water', ['hypotonic', 'cell volume']],
   ['plasma-volume-normal', 'Normal plasma volume', ['blood', 'hematocrit']], ['plasma-volume-low', 'Low plasma volume', ['blood', 'hematocrit', 'dehydration']], ['vasopressin-axis', 'Vasopressin from the pituitary acting on the kidney', ['copeptin', 'adh', 'thirst']],
-  ['drinking', 'Drinking water', ['hydration', 'rehydration']], ['weigh-in', 'Person on a scale', ['body mass', 'weight']], ['iv-infusion-lying', 'IV infusion while lying down', ['infusion', 'saline', 'wearable']], ['sleeping', 'Sleeping with a wearable', ['overnight', 'wearable']], ['sauna-wearable', 'Sauna with a wearable', ['heat', 'sweat', 'wearable']],
+  ['drinking', 'Drinking water', ['hydration', 'rehydration']], ['weigh-in', 'Person on a scale', ['body mass', 'weight']], ['iv-infusion-lying', 'IV infusion while lying down', ['infusion', 'saline', 'wearable']], ['sleeping', 'Sleeping with a wearable', ['overnight', 'wearable']], ['sauna-wearable', 'Infrared sauna, head and arms out, wearable on the wrist', ['heat', 'sweat', 'wearable', 'infrared', 'ir sauna']],
 ].map(([id, title, tags]) => ({ id, title, tags, basis: 'schematic' }));
+
+// Organs, cells and body systems drawn in the soft style. An entry shows up once its module draws it.
+const listed = (drawn, rows) => rows.filter(([id]) => id in drawn).map(([id, title, tags]) => ({ id, title, tags, basis: 'drawing' }));
+const ANATOMY_ICONS = listed(SOFT_ANATOMY, [
+  ['stomach', 'Stomach', ['organ', 'digestion', 'gastric']], ['intestines', 'Small and large intestine', ['organ', 'gut', 'colon', 'digestion']],
+  ['bladder', 'Urinary bladder', ['organ', 'urine', 'renal']], ['spleen', 'Spleen', ['organ', 'immune', 'blood']],
+  ['thyroid', 'Thyroid gland', ['organ', 'endocrine', 'larynx']], ['adrenal-gland', 'Adrenal gland on the kidney', ['organ', 'endocrine', 'cortisol', 'aldosterone']],
+  ['bone', 'Long bone, cut open', ['organ', 'skeleton', 'marrow', 'cortical', 'trabecular']], ['skeleton', 'Human skeleton', ['skeleton', 'bone', 'anatomy']],
+  ['lymph-node', 'Lymph node', ['organ', 'immune', 'lymphatic']], ['hypothalamus-pituitary', 'Hypothalamus and pituitary gland', ['organ', 'brain', 'endocrine', 'vasopressin']],
+]);
+const CELL_ICONS = listed(SOFT_CELLS, [
+  ['neutrophil', 'Neutrophil', ['cell', 'immune', 'white blood cell', 'granulocyte']], ['macrophage', 'Macrophage', ['cell', 'immune', 'phagocyte']],
+  ['t-cell', 'T cell', ['cell', 'immune', 'lymphocyte']], ['b-cell', 'B cell', ['cell', 'immune', 'lymphocyte', 'antibody']],
+  ['platelets', 'Platelets, resting and activated', ['cell', 'blood', 'clotting', 'thrombocyte']], ['neuron', 'Neuron', ['cell', 'nerve', 'axon', 'dendrite']],
+  ['hepatocyte', 'Hepatocyte', ['cell', 'liver']], ['sweat-gland-cells', 'Sweat gland secretory cells', ['cell', 'sweat', 'eccrine', 'secretion']],
+]);
+const SYSTEM_ICONS = listed(SOFT_SYSTEMS, [
+  ['thermoregulation', 'Thermoregulation: brain, skin blood flow and sweating', ['heat', 'temperature', 'hypothalamus', 'sweat', 'vasodilation']],
+  ['sweat-gland', 'Eccrine sweat gland in skin', ['sweat', 'skin', 'eccrine', 'gland']], ['circulation', 'Whole-body circulation', ['heart', 'blood', 'artery', 'vein', 'cardiovascular']],
+  ['water-balance', 'Body water balance: intake, compartments and losses', ['hydration', 'fluid', 'plasma', 'interstitial', 'intracellular']],
+  ['renal-water-handling', 'How the body handles water through the kidney', ['kidney', 'vasopressin', 'urine', 'thirst', 'hydration']],
+]);
 
 export const ICON_GROUPS = [
   ['people', 'People', PEOPLE_ICONS],
   ['mitochondria', 'Mitochondria', MITO_ICONS], ['molecules', 'Ions and molecules', MOLECULE_ICONS], ['kidney', 'Kidney', KIDNEY_ICONS], ['proteostasis', 'Alport and protein folding', ALPORT_ICONS],
-  ['metabolic', 'Muscle, organs and diet', METABOLIC_ICONS], ['physiology', 'Human physiology (cardio, respiratory, neuro, GI, endocrine)', PHYSIOLOGY_ICONS], ['lab', 'Lab methods and data', [...LAB_ICONS, ...EXTRA_ICONS]], ['clinical', 'Human studies and hydration', [...CLINICAL_ICONS, ...HYDRATION_ICONS]],
+  ['metabolic', 'Muscle, organs and diet', METABOLIC_ICONS], ['organs', 'Organs', ANATOMY_ICONS], ['cells', 'Cells', CELL_ICONS], ['systems', 'Body systems', SYSTEM_ICONS], ['physiology', 'Human physiology (cardio, respiratory, neuro, GI, endocrine)', PHYSIOLOGY_ICONS], ['lab', 'Lab methods and data', [...LAB_ICONS, ...EXTRA_ICONS]], ['clinical', 'Human studies and hydration', [...CLINICAL_ICONS, ...HYDRATION_ICONS]],
   ...(PDB_ICONS.length ? [['pdb', 'Proteins from the Protein Data Bank', PDB_ICONS]] : []),
 ];
 const schematic = new Set(TRANSPORT_ICONS.map((i) => i.id).concat('ucp1', 'mcu', 'pyruvate-carrier', 'nnt', 'cpt1', 'kim-1'));
 const seen = new Map();
 for (const [group, , list] of ICON_GROUPS) for (const it of list) if (!seen.has(it.id)) seen.set(it.id, { basis: schematic.has(it.id) ? 'schematic' : 'drawing', ...it, group });
 // Softly shaded drawings take the place of the flat ones with the same id.
-for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_PHYS_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_EXTRA, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
+// Internal tier: exact drawings kept in /private, which git ignores. They replace the generic drawings only when
+// ICON_TIER=internal, so an ordinary build never contains them.
+export const ICON_TIER = globalThis.process?.env?.ICON_TIER === 'internal' ? 'internal' : 'public';
+const PRIVATE = ICON_TIER === 'internal' ? await import('../../private/icons/index.mjs').catch(() => { throw new Error('ICON_TIER=internal needs private/icons/index.mjs, which is not in this copy. Unset ICON_TIER to build the public icons.'); }) : { PRIVATE_ICONS: {}, PRIVATE_META: {}, PRIVATE_NEW: [] };
+// Internal-only icons join the group of the icon they are like.
+for (const { like, ...e } of PRIVATE.PRIVATE_NEW ?? []) seen.set(e.id, { basis: 'drawing', group: seen.get(like).group, ...e });
+for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_PHYS_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_EXTRA, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS, ...SOFT_ANATOMY, ...SOFT_CELLS, ...SOFT_SYSTEMS, ...PRIVATE.PRIVATE_ICONS })) {
   const it = seen.get(id); if (!it) throw new Error(`soft icon "${id}" has no entry in the icon lists`);
   const made = {}; it.soft = true;
   it.draw = ({ T, theme }) => (made[theme] ??= fit(build({ line: T.line, halo: T.page })));
 }
+for (const [id, meta] of Object.entries(PRIVATE.PRIVATE_META)) Object.assign(seen.get(id), meta);
 export const ICONS = [...seen.values()];
 
 const render = (it, theme) => { const c = pens(theme); return c.finish(it.draw(c)); };

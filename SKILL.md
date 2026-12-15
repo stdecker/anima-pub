@@ -94,7 +94,7 @@ The kit is in `kit/`:
 | `scripts/inline-kit.mjs` | `kitScript()`, `glScript()` and `turnScript()` return the kit, the WebGL layer and the 3D runtime as source to inline into a standalone page. |
 | `scripts/turn-check.mjs`, `scripts/turn-bench.mjs` | 3D figures: fidelity against the kit builders, a z-buffer order check, pixel pops, line ends at 24 angles and frame timing in the browser; Node CPU time per part kind. |
 
-When the request starts from a manuscript, draft, poster or grant, also follow `skills/pub-figure/SKILL.md`.
+When the request starts from a manuscript, draft, poster or grant, also follow `skills/pub-figure/SKILL.md`. To find, build, check or add icons, follow `skills/pub-icons/SKILL.md`. For a molecule, protein or pathway from PubChem, the PDB, UniProt, AlphaFold DB or WikiPathways, follow `skills/pub-sources/SKILL.md`.
 
 Pick the path that fits the project:
 

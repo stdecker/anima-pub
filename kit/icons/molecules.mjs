@@ -2,8 +2,12 @@
  * kit/icons/molecules.mjs
  * Small molecules. Skeletal formulas are built atom by atom, so their molecular formula can be computed and tested
  * (see formulaOf and scripts/icons.mjs --check).
+ * Molecules added with scripts/fetch-molecule.mjs come from PubChem 2D depictions (kit/pubchem-molecules.mjs). They keep
+ * PubChem's atom positions and hydrogen counts, and a built-in molecule of the same name always wins.
  */
-const HEX = { C: 'slate', N: 'blue', O: 'red', P: 'orange', S: 'gold', H: 'paper' };
+import { PUBCHEM_MOLECULES } from '../pubchem-molecules.mjs';
+
+const HEX = { C: 'slate', N: 'blue', O: 'red', P: 'orange', S: 'gold', H: 'paper', F: 'green', Cl: 'green', Br: 'brown', I: 'purple', B: 'tan', Na: 'purple', K: 'teal', Mg: 'plum', Ca: 'orange', Fe: 'brown', Se: 'gold', Si: 'tan' };
 const VALENCE = { C: 4, N: 3, O: 2, P: 5, S: 6 };
 
 /**
@@ -26,6 +30,9 @@ export const MOLECULES = {
   ceramide: { title: 'Ceramide (d18:1/16:0)', formula: 'C34H67NO3', atoms: [['O'], ['C', 0, -30], ['C', 1, 30], ['N', 2, 90], ['C', 3, 90], ['O', 4, 150, 2], ['C', 2, -30], ['O', 6, -90], ['C', 6, 30], ['C', 8, -30, 2], ...Array.from({ length: 13 }, (_, i) => ['C', 9 + i, i % 2 ? -30 : 30]), ...Array.from({ length: 15 }, (_, i) => ['C', i ? 22 + i : 4, i % 2 ? -30 : 30])] },
   taurine: { title: 'Taurine', formula: 'C2H7NO3S', atoms: [['N'], ['C', 0, 30], ['C', 1, -30], ['S', 2, 30], ['O', 3, 90, 2], ['O', 3, 0, 2], ['O', 3, -60]] },
 };
+export const BUILT_IN_MOLECULES = new Set(Object.keys(MOLECULES));
+// Fetched molecules: { title, formula, cid, atoms: ['C', ...], h: [hydrogens per atom], charges: { index: charge }, xy: [[x, y], ...] (y up), bonds: [[i, j, order]] }
+for (const [key, m] of Object.entries(PUBCHEM_MOLECULES)) if (!(key in MOLECULES)) MOLECULES[key] = m;
 
 function layout(m) {
   const rad = (a) => (a * Math.PI) / 180;
@@ -47,6 +54,7 @@ const PURINE = { atoms: [['C'], ['C'], ['N'], ['C'], ['N'], ['C'], ['N'], ['N'],
 
 export function molecule(key) {
   const m = MOLECULES[key];
+  if (m.xy) return { pos: m.xy.map(([x, y]) => [x, -y]), atoms: m.atoms.map((el, i) => [el, null, 0, 1, m.charges?.[i] ?? 0]), bonds: m.bonds, h: m.h };
   if (m.pentagon) {
     const pos = layout(m); pos[6] = [pos[1][0], pos[1][1] - 1];
     return { pos, atoms: PURINE.atoms, bonds: PURINE.bonds };
@@ -56,9 +64,13 @@ export function molecule(key) {
 
 /** Molecular formula with implicit hydrogens, in Hill order. */
 export function formulaOf(key) {
-  const { atoms, bonds } = molecule(key); const used = atoms.map(() => 0); let charge = 0; const count = { H: 0 };
+  const { atoms, bonds, h } = molecule(key); const used = atoms.map(() => 0); let charge = 0; const count = { H: 0 };
   for (const [a, b, o] of bonds) { used[a] += o; used[b] += o; }
-  atoms.forEach((a, i) => { const q = a[4] ?? 0; charge += q; count[a[0]] = (count[a[0]] ?? 0) + 1; count.H += VALENCE[a[0]] + q - used[i]; if (VALENCE[a[0]] + q - used[i] < 0) throw new Error(`${key}: atom ${i} has too many bonds`); });
+  atoms.forEach((a, i) => {
+    const q = a[4] ?? 0; charge += q; count[a[0]] = (count[a[0]] ?? 0) + 1;
+    if (h) { count.H += h[i]; return; } // PubChem lists every hydrogen, so nothing is guessed
+    count.H += VALENCE[a[0]] + q - used[i]; if (VALENCE[a[0]] + q - used[i] < 0) throw new Error(`${key}: atom ${i} has too many bonds`);
+  });
   const order = ['C', 'H', ...Object.keys(count).filter((k) => !'CH'.includes(k)).sort()];
   return order.filter((k) => count[k]).map((k) => k + (count[k] > 1 ? count[k] : '')).join('') + (charge < 0 ? '-'.repeat(-charge) : '+'.repeat(charge));
 }
@@ -77,12 +89,12 @@ export function drawMolecule(c, key, size = 110) {
   const line = Math.max(1.6, k * 0.12);
   for (const [a, b, o] of bonds) {
     const [x1, y1] = at[a]; const [x2, y2] = at[b]; const L = Math.hypot(x2 - x1, y2 - y1); const px = -(y2 - y1) / L; const py = (x2 - x1) / L;
-    const offs = o === 2 ? [-line, line] : [0];
+    const offs = o === 2 ? [-line, line] : o === 3 ? [-1.8 * line, 0, 1.8 * line] : [0];
     for (const d of offs) out += c.l(`M${(x1 + px * d).toFixed(1)} ${(y1 + py * d).toFixed(1)}L${(x2 + px * d).toFixed(1)} ${(y2 + py * d).toFixed(1)}`, 'line', line);
   }
   atoms.forEach((a, i) => {
     const r = a[0] === 'C' ? R * 0.62 : R;
-    out += a[0] === 'C' ? c.e(at[i][0], at[i][1], r, r, 'slate', { sw: Math.min(1.3, k * 0.1) }) : c.ball(at[i][0], at[i][1], r, HEX[a[0]], R > 5 ? a[0] : '', R * 1.15);
+    out += a[0] === 'C' ? c.e(at[i][0], at[i][1], r, r, 'slate', { sw: Math.min(1.3, k * 0.1) }) : c.ball(at[i][0], at[i][1], r, HEX[a[0]] ?? 'slate', R > 5 ? a[0] : '', R * (a[0].length > 1 ? 0.8 : 1.15));
   });
   return out;
 }
@@ -97,5 +109,5 @@ export const MOLECULE_ICONS = [
   { id: 'superoxide', title: 'Superoxide (O₂•⁻)', tags: ['ros', 'oxidative stress'], draw: (c) => c.ball(70, 66, 24, 'orange') + c.ball(40, 66, 24, 'orange') + c.e(90, 32, 4, 4, 'line', { sw: 0 }) + c.l('M98 32H110', 'line', 3.5) },
   { id: 'hydrogen-peroxide', title: 'Hydrogen peroxide (H₂O₂)', tags: ['ros', 'oxidative stress'], draw: (c) => c.ball(22, 80, 14, 'paper') + c.ball(98, 40, 14, 'paper') + c.ball(75, 60, 23, 'orange') + c.ball(43, 60, 23, 'orange') },
   { id: 'phosphate', title: 'Phosphate (Pi)', tags: ['phosphorylation'], draw: (c) => c.l('M60 60V28M60 60L88 76M60 60L32 76M60 60V92', 'line', 5) + c.ball(60, 24, 14, 'red') + c.ball(90, 76, 14, 'red') + c.ball(30, 76, 14, 'red') + c.ball(60, 96, 14, 'red') + c.ball(60, 60, 20, 'orange', 'P', 22) },
-  ...Object.entries(MOLECULES).map(([key, m]) => ({ id: key, title: m.title, tags: ['metabolite', m.formula.replace(/[-+]+$/, '')], basis: 'formula', draw: (c) => drawMolecule(c, key) })),
+  ...Object.entries(MOLECULES).map(([key, m]) => ({ id: key, title: m.title, tags: ['metabolite', m.formula.replace(/[-+]+$/, ''), ...(m.cid ? ['pubchem', `cid ${m.cid}`, ...(m.synonyms ?? [])] : [])], basis: 'formula', draw: (c) => drawMolecule(c, key) })),
 ];
