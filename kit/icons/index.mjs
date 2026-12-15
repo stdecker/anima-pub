@@ -24,6 +24,7 @@ import { SOFT_PHYSIOLOGY } from './soft-physiology.mjs';
 import { SOFT_SYSTEMS } from './soft-systems.mjs';
 import { SOFT_CORE } from './soft-physiology-core.mjs';
 import { SOFT_ADVANCED } from './soft-physiology-advanced.mjs';
+import { SOFT_METABOLIC_PHYS } from './soft-physiology-metabolic.mjs';
 import { SOFT_PEOPLE } from './soft-people.mjs';
 import { SOFT_BATCH } from './soft-batch.mjs';
 import { SOFT_SKIN } from './soft-skin.mjs';
@@ -80,6 +81,20 @@ const PHYSIOLOGY_ICONS = [
   ['endocrine-signaling', 'Endocrine hormone signaling', ['endocrine', 'hormone', 'bloodstream', 'receptor', 'target cell'], 'schematic'],
   ['enzyme-catalysis', 'Enzyme–substrate catalysis', ['bioenergetics', 'metabolism', 'active site', 'activation energy', 'reaction'], 'schematic'],
   ['atp-hydrolysis', 'ATP hydrolysis (ATP to ADP + Pi)', ['bioenergetics', 'thermodynamics', 'energy', 'phosphate', 'metabolism'], 'schematic'],
+  ['glycogen-granule', 'Glycogen granule (branched polymer)', ['metabolism', 'bioenergetics', 'glucose', 'muscle', 'liver', 'storage'], 'drawing'],
+  ['glycolysis', 'Glycolysis (glucose to pyruvate)', ['metabolism', 'bioenergetics', 'atp', 'nadh', 'glucose', 'pyruvate'], 'schematic'],
+  ['beta-oxidation', 'Fatty acid β-oxidation', ['metabolism', 'bioenergetics', 'lipids', 'acetyl-coa', 'mitochondria'], 'schematic'],
+  ['glut4-translocation', 'GLUT4 translocation (glucose uptake)', ['metabolism', 'insulin', 'skeletal muscle', 'exercise', 'glucose'], 'schematic'],
+  ['vo2-max-curve', 'VO₂max curve (graded exercise)', ['exercise', 'aerobic', 'oxygen uptake', 'fitness', 'plateau'], 'schematic'],
+  ['lactate-threshold', 'Blood lactate curve (lactate threshold)', ['exercise', 'lactate', 'anaerobic', 'training', 'threshold'], 'schematic'],
+  ['substrate-crossover', 'Substrate crossover (fat vs. carbohydrate)', ['exercise', 'metabolism', 'fat oxidation', 'carbohydrate', 'intensity'], 'schematic'],
+  ['energy-systems', 'ATP–PCr, glycolytic & oxidative systems', ['exercise', 'bioenergetics', 'pcr', 'glycolysis', 'oxidative'], 'schematic'],
+  ['thermoregulation', 'Thermoregulation (heat balance)', ['homeostasis', 'temperature', 'fever', 'sweat', 'shivering'], 'schematic'],
+  ['ovarian-cycle', 'Ovarian cycle (follicle to corpus luteum)', ['reproductive', 'ovulation', 'follicle', 'corpus luteum', 'oocyte'], 'drawing'],
+  ['hormone-cycle-plot', 'Menstrual hormone cycle (LH, E₂, P₄)', ['reproductive', 'endocrine', 'lh surge', 'estrogen', 'progesterone'], 'schematic'],
+  ['taste-bud', 'Taste bud (gustatory receptors)', ['sensory', 'gustation', 'taste', 'tongue', 'chemoreceptor'], 'drawing'],
+  ['arterial-plaque', 'Atherosclerosis (arterial plaque)', ['cardiovascular', 'pathology', 'plaque', 'cholesterol', 'stenosis'], 'drawing'],
+  ['lymph-node', 'Lymph node cutaway', ['lymphatic', 'immune', 'follicle', 'germinal center', 'lymph'], 'drawing'],
   ['vesicle-exocytosis', 'Vesicle exocytosis (secretion)', ['cell transport', 'membrane', 'secretion', 'vesicle', 'fusion'], 'schematic'],
   ['macrophage', 'Macrophage (phagocyte)', ['immune', 'phagocytosis', 'innate immunity', 'leukocyte'], 'drawing'],
   ['neutrophil', 'Neutrophil (granulocyte)', ['immune', 'leukocyte', 'innate immunity', 'inflammation', 'pmn'], 'drawing'],
@@ -110,7 +125,7 @@ const schematic = new Set(TRANSPORT_ICONS.map((i) => i.id).concat('ucp1', 'mcu',
 const seen = new Map();
 for (const [group, , list] of ICON_GROUPS) for (const it of list) if (!seen.has(it.id)) seen.set(it.id, { basis: schematic.has(it.id) ? 'schematic' : 'drawing', ...it, group });
 // Softly shaded drawings take the place of the flat ones with the same id.
-for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
+for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
   const it = seen.get(id); if (!it) throw new Error(`soft icon "${id}" has no entry in the icon lists`);
   const made = {}; it.soft = true;
   it.draw = ({ T, theme }) => (made[theme] ??= fit(build({ line: T.line, halo: T.page })));
