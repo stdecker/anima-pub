@@ -28,6 +28,7 @@ import { SOFT_METABOLIC_PHYS } from './soft-physiology-metabolic.mjs';
 import { SOFT_BIO_LAB } from './soft-bioenergetics-lab.mjs';
 import { SOFT_EXTRA } from './soft-physiology-extra.mjs';
 import { SOFT_COURSE_PHYS } from './soft-physiology-course.mjs';
+import { SOFT_COURSE_PHYS2 } from './soft-physiology-course2.mjs';
 import { SOFT_PEOPLE } from './soft-people.mjs';
 import { SOFT_BATCH } from './soft-batch.mjs';
 import { SOFT_SKIN } from './soft-skin.mjs';
@@ -130,6 +131,19 @@ const PHYSIOLOGY_ICONS = [
   ['respiratory-membrane', 'Blood–air respiratory membrane (gas diffusion)', ['respiratory', 'alveolus', 'capillary', 'diffusion', 'surfactant', 'oxygen', 'co2'], 'drawing'],
   ['co2-transport-rbc', 'CO₂ transport in red blood cells (chloride shift)', ['respiratory', 'bicarbonate', 'carbonic anhydrase', 'chloride shift', 'band 3', 'hemoglobin'], 'schematic'],
   ['leukocyte-diapedesis', 'Leukocyte extravasation (rolling, adhesion, diapedesis)', ['immune', 'inflammation', 'neutrophil', 'diapedesis', 'extravasation', 'endothelium'], 'schematic'],
+  ['hepatic-lobule', 'Hepatic lobule (central vein, sinusoids & portal triads)', ['digestive', 'liver', 'hepatic', 'portal triad', 'sinusoid', 'histology'], 'drawing'],
+  ['biliary-tree', 'Biliary tree (liver, gallbladder, bile ducts & duodenum)', ['digestive', 'gallbladder', 'bile', 'pancreas', 'duodenum', 'gi'], 'drawing'],
+  ['gastric-parietal-cell', 'Gastric parietal cell (HCl secretion & alkaline tide)', ['digestive', 'stomach', 'hcl', 'proton pump', 'carbonic anhydrase', 'gi'], 'schematic'],
+  ['lipid-absorption-chylomicron', 'Intestinal lipid absorption (micelle to chylomicron & lacteal)', ['digestive', 'lipids', 'chylomicron', 'micelle', 'enterocyte', 'lacteal'], 'schematic'],
+  ['blood-types-abo', 'ABO blood groups (antigens and antibodies)', ['hematology', 'blood type', 'abo', 'antigen', 'antibody', 'transfusion'], 'schematic'],
+  ['adaptive-immune-response', 'Adaptive immune response (humoral vs. cell-mediated)', ['immune', 'helper t cell', 'b cell', 'cytotoxic t cell', 'antibodies'], 'schematic'],
+  ['nephron-hormone-targets', 'Nephron hormone targets (ANP, PTH, aldosterone, ADH)', ['renal', 'nephron', 'adh', 'aldosterone', 'pth', 'anp', 'endocrine'], 'schematic'],
+  ['vestibular-system', 'Vestibular balance system (semicircular canals & otoliths)', ['sensory', 'balance', 'equilibrium', 'semicircular canals', 'utricle', 'saccule'], 'drawing'],
+  ['retinal-circuit', 'Retinal neural circuit (ganglion, bipolar, rods & cones)', ['sensory', 'vision', 'retina', 'photoreceptor', 'optic nerve', 'rpe'], 'schematic'],
+  ['motor-unit-recruitment', 'Motor unit recruitment (Henneman size principle)', ['muscle', 'exercise', 'motor unit', 'type i', 'type ii', 'size principle', 'force'], 'schematic'],
+  ['cytoskeleton', 'Cytoskeleton filaments (actin, intermediate, microtubule)', ['cell biology', 'actin', 'microtubule', 'intermediate filament', 'cytoskeleton'], 'drawing'],
+  ['lysosome-autophagy', 'Lysosome and autophagy (autophagosome fusion & recycling)', ['cell biology', 'lysosome', 'autophagy', 'organelle', 'degradation', 'recycling'], 'schematic'],
+  ['spermatogenesis', 'Spermatogenesis (diploid 2n to haploid sperm n)', ['reproductive', 'meiosis', 'sperm', 'spermatogonium', 'testis'], 'schematic'],
 ].map(([id, title, tags, basis]) => ({ id, title, tags, basis }));
 
 const HYDRATION_ICONS = [
@@ -179,7 +193,7 @@ export const ICON_TIER = globalThis.process?.env?.ICON_TIER === 'internal' ? 'in
 const PRIVATE = ICON_TIER === 'internal' ? await import('../../private/icons/index.mjs').catch(() => { throw new Error('ICON_TIER=internal needs private/icons/index.mjs, which is not in this copy. Unset ICON_TIER to build the public icons.'); }) : { PRIVATE_ICONS: {}, PRIVATE_META: {}, PRIVATE_NEW: [] };
 // Internal-only icons join the group of the icon they are like.
 for (const { like, ...e } of PRIVATE.PRIVATE_NEW ?? []) seen.set(e.id, { basis: 'drawing', group: seen.get(like).group, ...e });
-for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_PHYS_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_EXTRA, ...SOFT_COURSE_PHYS, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS, ...SOFT_ANATOMY, ...SOFT_CELLS, ...SOFT_SYSTEMS, ...PRIVATE.PRIVATE_ICONS })) {
+for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_PHYS_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_EXTRA, ...SOFT_COURSE_PHYS, ...SOFT_COURSE_PHYS2, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS, ...SOFT_ANATOMY, ...SOFT_CELLS, ...SOFT_SYSTEMS, ...PRIVATE.PRIVATE_ICONS })) {
   const it = seen.get(id); if (!it) throw new Error(`soft icon "${id}" has no entry in the icon lists`);
   const made = {}; it.soft = true;
   it.draw = ({ T, theme }) => (made[theme] ??= fit(build({ line: T.line, halo: T.page })));
