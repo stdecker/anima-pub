@@ -34,6 +34,19 @@ const tagsFor = (id) => ['person', 'participant', ...(/woman|girl/.test(id) ? ['
 const PEOPLE_ICONS = Object.keys(HUMANS).map((id) => ({ id, title: HUMAN_TITLES[id], tags: tagsFor(id) }));
 const EXTRA_ICONS = [{ id: 'mouse-brown', title: 'Mouse, brown coat', tags: ['animal model'] }, { id: 'rat', title: 'Rat', tags: ['animal model'] }, { id: 'antibody', title: 'Antibody (IgG)', basis: 'schematic', tags: ['immunoglobulin', 'western blot', 'elisa'] }];
 
+const PHYSIOLOGY_ICONS = [
+  ['heart-chambers', 'Heart cross-section (four chambers)', ['cardiovascular', 'atrium', 'ventricle', 'valve', 'circulation'], 'drawing'],
+  ['alveolus', 'Pulmonary alveolus and capillaries', ['respiratory', 'gas exchange', 'lungs', 'oxygen', 'co2'], 'drawing'],
+  ['capillary-bed', 'Capillary bed', ['microcirculation', 'arteriole', 'venule', 'gas exchange', 'vascular'], 'drawing'],
+  ['neuron', 'Multipolar motor neuron', ['neurophysiology', 'axon', 'myelin', 'dendrite', 'nerve'], 'drawing'],
+  ['synapse', 'Chemical synapse', ['neurophysiology', 'neurotransmitter', 'vesicle', 'receptor', 'cleft'], 'drawing'],
+  ['action-potential', 'Action potential waveform', ['neurophysiology', 'depolarization', 'repolarization', 'threshold', 'membrane potential'], 'schematic'],
+  ['spinal-cord', 'Spinal cord cross-section', ['neurophysiology', 'gray matter', 'white matter', 'reflex arc', 'dorsal root'], 'drawing'],
+  ['stomach', 'Stomach cutaway', ['digestive', 'gastric', 'rugae', 'gi'], 'drawing'],
+  ['intestinal-villi', 'Intestinal villi', ['digestive', 'absorption', 'enterocyte', 'lacteal', 'gi'], 'drawing'],
+  ['thyroid', 'Thyroid gland', ['endocrine', 'hormone', 'metabolism', 't3', 't4', 'trachea'], 'drawing'],
+].map(([id, title, tags, basis]) => ({ id, title, tags, basis }));
+
 const HYDRATION_ICONS = [
   ['skin-dark', 'Skin cross-section, dark skin', ['melanin', 'epidermis', 'skin tone']], ['skin-hydrated', 'Skin, well hydrated', ['tissue water', 'dermis']], ['skin-dehydrated', 'Skin, dehydrated', ['tissue water', 'dermis', 'hypohydration']],
   ['melanin-low', 'Epidermis with little melanin', ['melanocyte', 'skin tone']], ['melanin-high', 'Epidermis with more melanin', ['melanocyte', 'skin tone']], ['capillaries', 'Skin capillary loops', ['microcirculation', 'papillary dermis']], ['light-wavelengths', 'Light of different colours reaching different depths in skin', ['optical', 'led', 'penetration']],
@@ -46,7 +59,7 @@ const HYDRATION_ICONS = [
 export const ICON_GROUPS = [
   ['people', 'People', PEOPLE_ICONS],
   ['mitochondria', 'Mitochondria', MITO_ICONS], ['molecules', 'Ions and molecules', MOLECULE_ICONS], ['kidney', 'Kidney', KIDNEY_ICONS], ['proteostasis', 'Alport and protein folding', ALPORT_ICONS],
-  ['metabolic', 'Muscle, organs and diet', METABOLIC_ICONS], ['lab', 'Lab methods and data', [...LAB_ICONS, ...EXTRA_ICONS]], ['clinical', 'Human studies and hydration', [...CLINICAL_ICONS, ...HYDRATION_ICONS]],
+  ['metabolic', 'Muscle, organs and diet', METABOLIC_ICONS], ['physiology', 'Human physiology (cardio, respiratory, neuro, GI, endocrine)', PHYSIOLOGY_ICONS], ['lab', 'Lab methods and data', [...LAB_ICONS, ...EXTRA_ICONS]], ['clinical', 'Human studies and hydration', [...CLINICAL_ICONS, ...HYDRATION_ICONS]],
   ...(PDB_ICONS.length ? [['pdb', 'Proteins from the Protein Data Bank', PDB_ICONS]] : []),
 ];
 const schematic = new Set(TRANSPORT_ICONS.map((i) => i.id).concat('ucp1', 'mcu', 'pyruvate-carrier', 'nnt', 'cpt1', 'kim-1'));

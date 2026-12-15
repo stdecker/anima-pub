@@ -348,6 +348,382 @@ export function golgi() {
   return art(244, 240, s, `${body}${vesicles}`);
 }
 
+/** 12. Heart four-chamber cutaway: RA/RV (deoxygenated blue), LA/LV (oxygenated red), thicker LV wall, septum, valves and great vessels. */
+export function heartChambers() {
+  const s = studio('hch');
+  // Great vessels at top: SVC (blue), aortic arch (red), pulmonary trunk (blue-violet).
+  const svc = tube([[76, 16, 22], [76, 52, 22], [78, 84, 22]], 22, '#4e7ab5', { edge: 1.1, shade: 0.28, shine: 0.50 });
+  const aorta = tube([[118, 92, 24], [116, 56, 24], [130, 34, 24], [154, 38, 22], [162, 66, 20]], 23, '#d14c48', { edge: 1.1, shade: 0.28, shine: 0.50 });
+  const pulm = tree([
+    [[108, 108, 20], [114, 78, 19], [134, 62, 18], [166, 60, 16], [192, 64, 14]],
+    [[134, 62, 17], [110, 56, 14], [90, 56, 13]],
+  ], '#6185bd', { layers: 6, edge: 1.0, shade: 0.26, shine: 0.46 }).all;
+
+  // Outer muscular heart wall (thicker on anatomical left ventricle on viewer's right).
+  const wallPts = [[116, 76], [152, 72], [182, 88], [196, 120], [192, 158], [174, 194], [148, 220], [128, 226], [104, 214], [74, 190], [54, 158], [48, 122], [58, 92], [82, 76]];
+  const wallD = smooth(wallPts);
+  const wallGrad = s.radial([[0, '#eba095'], [0.45, '#d6625a'], [0.85, '#ab3c42'], [1, '#8d2d37']], { cx: 0.36, cy: 0.30, r: 0.80 });
+
+  // Four recessed chambers: viewer's left = Right Atrium & Right Ventricle (blue); viewer's right = Left Atrium & Left Ventricle (red).
+  const raD = 'M64 114C62 94 76 84 92 88C104 92 108 106 104 120C96 128 70 128 64 114Z';
+  const rvD = 'M66 134C78 130 98 132 108 142C116 158 122 184 124 206C106 198 84 182 72 162C66 150 64 140 66 134Z';
+  const laD = 'M136 106C138 90 156 84 170 92C180 100 180 118 168 126C154 130 136 122 136 106Z';
+  const lvD = 'M136 140C146 132 164 132 174 142C180 156 174 182 154 202C144 210 138 208 136 196C134 176 132 154 136 140Z';
+
+  const blueCh = s.radial([[0, '#7ba4d8'], [0.55, '#4b78b5'], [1, '#2f5285']], { cx: 0.4, cy: 0.35, r: 0.72 });
+  const redCh = s.radial([[0, '#ef877f'], [0.55, '#c94542'], [1, '#8e242c']], { cx: 0.4, cy: 0.35, r: 0.72 });
+
+  // Pale ivory AV valve leaflets (tricuspid left, mitral right).
+  const valves = `<path d="M68 127L82 136M104 126L92 136M138 128L149 138M172 128L160 138" fill="none" stroke="#f7ede2" stroke-width="3.2" stroke-linecap="round"/>`
+    + `<path d="M68 127L82 136M104 126L92 136M138 128L149 138M172 128L160 138" fill="none" stroke="#8e6c6a" stroke-width="1.0" stroke-linecap="round"/>`;
+  // Subtle directional blood-flow chevrons inside chambers.
+  const flow = `<path d="M84 106V116M80 112L84 117L88 112M156 104V114M152 110L156 115L160 110" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>`;
+
+  return art(240, 240, s,
+    `${aorta}${svc}${pulm}`
+    + `<path d="${wallD}" fill="${wallGrad}" stroke="${darker('#c94c48', 0.52)}" stroke-width="1.5"/>`
+    + `<path d="${raD}" fill="${blueCh}" stroke="#2f4d7a" stroke-width="1.2"/>`
+    + `<path d="${rvD}" fill="${blueCh}" stroke="#2f4d7a" stroke-width="1.2"/>`
+    + `<path d="${laD}" fill="${redCh}" stroke="#782028" stroke-width="1.2"/>`
+    + `<path d="${lvD}" fill="${redCh}" stroke="#782028" stroke-width="1.2"/>`
+    + `${valves}${flow}`);
+}
+
+/** 13. Pulmonary alveolus: grape-like cluster of alveolar sacs wrapped in a blue-to-red gas-exchange capillary bed. */
+export function alveolus() {
+  const s = studio('alv');
+  // Terminal bronchiole stalk descending from top into the alveolar duct.
+  const stalkGrad = s.linear([[0, '#d8c5bb'], [0.3, '#f7ece5'], [0.68, '#e3c9be'], [1, '#b8948e']], [0, 0, 1, 0]);
+  const stalk = `<path d="M104 14H136V64C136 74 128 84 120 84C112 84 104 74 104 64Z" fill="${stalkGrad}" stroke="#956b68" stroke-width="1.35"/>`
+    + `<ellipse cx="120" cy="14" rx="16" ry="4.6" fill="#9c6f6d" stroke="#855a58" stroke-width="1.2"/>`
+    + [28, 42, 56].map((y) => `<path d="M104 ${y}Q120 ${y + 4.5} 136 ${y}" fill="none" stroke="#b58d84" stroke-width="1.6" opacity="0.7"/>`).join('');
+
+  // Cluster of plump rosy-cream alveolar sacs (back sacs first, foreground sacs on top).
+  const sacs = [
+    [66, 114, 30], [174, 114, 30], [58, 160, 32], [182, 160, 32], [90, 198, 30], [150, 198, 30],
+    [94, 96, 30], [146, 96, 30], [84, 146, 34], [156, 146, 34], [120, 178, 34], [120, 126, 35],
+  ];
+  const cluster = sacs.map(([x, y, r]) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${s.radial([[0, '#fff2eb'], [0.48, '#f0b6ab'], [0.88, '#d4827a'], [1, '#b86262']], { cx: 0.35, cy: 0.28, r: 0.80 })}" stroke="#9d5256" stroke-width="1.3"/>`).join('');
+
+  // Anastomosing pulmonary capillary net wrapping over the alveoli: deoxygenated blue (left) -> purple-rose (middle) -> oxygenated red (right).
+  const capBlue = tree([
+    [[22, 68, 11], [48, 86, 9], [68, 114, 6.5], [84, 142, 5.5], [96, 178, 5]],
+    [[48, 86, 6.5], [76, 96, 5.5], [108, 110, 5]],
+    [[68, 114, 5.5], [52, 156, 5], [76, 188, 4.8]],
+  ], '#4e7bb8', { layers: 5, edge: 0.75, shade: 0.25, shine: 0.45 }).all;
+  const capMid = tree([
+    [[96, 110, 5], [120, 118, 5], [144, 110, 5]],
+    [[84, 142, 5], [116, 150, 5], [148, 144, 5]],
+    [[96, 178, 4.8], [122, 184, 4.8], [148, 176, 4.8]],
+    [[118, 118, 4.5], [120, 150, 4.5], [122, 184, 4.5]],
+  ], '#9c5b82', { layers: 4, edge: 0.65, shade: 0.24, shine: 0.4 }).all;
+  const capRed = tree([
+    [[218, 68, 11], [192, 86, 9], [172, 114, 6.5], [156, 142, 5.5], [146, 178, 5]],
+    [[192, 86, 6.5], [164, 96, 5.5], [136, 110, 5]],
+    [[172, 114, 5.5], [188, 156, 5], [164, 188, 4.8]],
+  ], '#d44c47', { layers: 5, edge: 0.75, shade: 0.25, shine: 0.45 }).all;
+
+  return art(240, 240, s, `${stalk}${cluster}${capMid}${capBlue}${capRed}`);
+}
+
+/** 14. Capillary bed: red arteriole branching into an anastomosing capillary network transitioning to a blue venule. */
+export function capillaryBed() {
+  const s = studio('cpb');
+  // Left oxygenated arterial side (crimson) + right deoxygenated venous side (blue) + central exchange plexus (violet-rose).
+  const artSide = tree([
+    [[12, 108, 22], [44, 108, 19], [72, 90, 12], [104, 60, 8], [126, 48, 7]],
+    [[44, 108, 17], [74, 126, 12], [106, 156, 8], [126, 168, 7]],
+    [[54, 108, 11], [86, 108, 8.5], [120, 108, 7.5]],
+    [[72, 90, 8], [104, 84, 7], [124, 82, 6.5]],
+    [[74, 126, 8], [104, 132, 7], [124, 134, 6.5]],
+  ], '#d44c47', { layers: 6, edge: 0.9, shade: 0.28, shine: 0.48 }).all;
+
+  const venSide = tree([
+    [[248, 108, 24], [216, 108, 20], [188, 90, 12.5], [156, 60, 8], [134, 48, 7]],
+    [[216, 108, 18], [186, 126, 12.5], [154, 156, 8], [134, 168, 7]],
+    [[206, 108, 11], [174, 108, 8.5], [140, 108, 7.5]],
+    [[188, 90, 8], [156, 84, 7], [136, 82, 6.5]],
+    [[186, 126, 8], [156, 132, 7], [136, 134, 6.5]],
+  ], '#4e7ab5', { layers: 6, edge: 0.9, shade: 0.28, shine: 0.48 }).all;
+
+  // Cross-connecting central capillary anastomoses transitioning cleanly from red to blue.
+  const plexus = tree([
+    [[116, 52, 7], [130, 48, 7], [144, 52, 7]],
+    [[116, 82, 6.5], [130, 82, 6.5], [144, 82, 6.5]],
+    [[114, 108, 7], [130, 108, 7], [146, 108, 7]],
+    [[116, 134, 6.5], [130, 134, 6.5], [144, 134, 6.5]],
+    [[116, 164, 7], [130, 168, 7], [144, 164, 7]],
+    [[116, 58, 5.5], [122, 82, 5.5], [118, 108, 5.5], [122, 134, 5.5], [116, 158, 5.5]],
+    [[144, 58, 5.5], [138, 82, 5.5], [142, 108, 5.5], [138, 134, 5.5], [144, 158, 5.5]],
+  ], '#9c5a82', { layers: 5, edge: 0.75, shade: 0.24, shine: 0.42 }).all;
+
+  // Tiny open vessel mouths at left arteriole & right venule.
+  const mouths = `<ellipse cx="12" cy="108" rx="4.5" ry="11" fill="#7c2026" stroke="#f09a90" stroke-width="1.3"/>`
+    + `<ellipse cx="248" cy="108" rx="4.8" ry="12" fill="#2b4875" stroke="#8fb3df" stroke-width="1.3"/>`;
+
+  return art(260, 212, s, `${plexus}${artSide}${venSide}${mouths}`);
+}
+
+/** 15. Multipolar motor neuron: dendritic soma with nucleus, myelinated axon with Nodes of Ranvier, and branching axon terminals. */
+export function neuron() {
+  const s = studio('nrn');
+  const gold = '#e5b95b';
+  // Dendrites radiating from soma + central axon extending right into branching terminal arbor.
+  const branches = [
+    // Soma-to-axon shaft
+    [[64, 104, 16], [96, 104, 9], [140, 104, 8], [190, 104, 8], [214, 104, 7]],
+    // Dendrites
+    [[64, 104, 14], [46, 74, 8], [32, 50, 4.5], [18, 36, 2.6]],
+    [[46, 74, 6], [56, 48, 3.6], [62, 32, 2.2]],
+    [[64, 104, 14], [38, 98, 7.5], [18, 92, 4], [8, 82, 2.4]],
+    [[38, 98, 5.5], [22, 114, 3.4], [10, 122, 2.2]],
+    [[64, 104, 14], [48, 134, 8], [34, 158, 4.5], [20, 174, 2.6]],
+    [[48, 134, 6], [62, 160, 3.8], [72, 178, 2.2]],
+    [[64, 104, 12], [74, 72, 6.5], [84, 52, 3.5]],
+    [[64, 104, 12], [76, 136, 6.5], [88, 156, 3.5]],
+    // Axon terminal arborization on right
+    [[210, 104, 7], [228, 82, 5], [244, 68, 3.8]],
+    [[210, 104, 7], [234, 100, 4.8], [250, 98, 3.8]],
+    [[210, 104, 7], [230, 124, 5], [246, 138, 3.8]],
+    [[226, 86, 4], [244, 82, 3.2]],
+    [[226, 120, 4], [244, 120, 3.2]],
+  ];
+  const cell = tree(branches, gold, { layers: 7, shine: 0.54, shade: 0.24, edge: 1.05 });
+
+  // Plump rounded cell body (soma) + prominent violet nucleus & nucleolus.
+  const soma = s.ball(64, 104, 24, 22, gold, { sw: 0, shine: 0.54, shade: 0.24 });
+  const nuc = s.ball(62, 104, 11.5, 10.5, '#6d5ca8', { sw: 0.95, shine: 0.48 }) + s.ball(65, 106, 3.6, 3.2, '#433478', { sw: 0.4 });
+
+  // Three sky-cream Schwann cell myelin sheath internodes along the axon (separated by clean Nodes of Ranvier).
+  const mGrad = s.linear([[0, '#eef5fb'], [0.35, '#d5e4f0'], [0.82, '#a3bbd0'], [1, '#8ea7be']], [0, 0, 0, 1]);
+  const myelin = [110, 146, 182].map((x) =>
+    `<rect x="${x - 14}" y="92" width="28" height="24" rx="10" fill="${mGrad}" stroke="#688196" stroke-width="1.2"/>`
+    + `<path d="M${x - 8} 96.5H${x + 8}" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>`).join('');
+
+  // Small rounded synaptic terminal boutons at the tips of the axon branches.
+  const boutons = [[246, 68], [246, 82], [252, 98], [246, 120], [248, 138]].map(([x, y]) => s.ball(x, y, 4.4, 4.4, '#e0aa45', { sw: 0.85, shine: 0.6 })).join('');
+
+  return art(262, 208, s, `${cell.rim}<circle cx="64" cy="104" r="25" fill="${darker(gold, 0.55)}"/>${cell.body}${soma}${nuc}${myelin}${boutons}`);
+}
+
+/** 16. Chemical synapse: presynaptic bouton with vesicles & mitochondrion, narrow cleft, postsynaptic dendrite with receptors. */
+export function synapse() {
+  const s = studio('syn');
+  // Presynaptic axon terminal descending from top and flaring into a rounded synaptic bouton.
+  const preD = 'M100 10H140V52C140 72 178 86 178 112C178 134 152 142 120 142C88 142 62 134 62 112C62 86 100 72 100 52Z';
+  const preGrad = s.radial([[0, '#fae2a2'], [0.46, '#e6b858'], [0.86, '#bf8c34'], [1, '#a07126']], { cx: 0.36, cy: 0.30, r: 0.82 });
+
+  // Postsynaptic dendritic spine cupping cleanly beneath the synaptic cleft.
+  const postD = 'M54 168C58 154 84 158 120 158C156 158 182 154 186 168C190 184 170 202 156 210V232H84V210C70 202 50 184 54 168Z';
+  const postGrad = s.radial([[0, '#d9cdf2'], [0.48, '#9d8ed1'], [0.86, '#7161a8'], [1, '#58498c']], { cx: 0.38, cy: 0.30, r: 0.80 });
+
+  // Presynaptic mitochondrion & teal synaptic vesicles packed with neurotransmitter.
+  const m = `<g transform="translate(120 66) rotate(-14)"><ellipse rx="22" ry="11" fill="${s.dome('#d9794c', { shine: 0.45, shade: 0.25 })}" stroke="#873e24" stroke-width="1.1"/><path d="M-15 0C-15 -5 -8 -5 -8 0C-8 5 -1 5 -1 0C-1 -5 6 -5 6 0C6 5 14 5 14 0" fill="none" stroke="#fae2b4" stroke-width="2" stroke-linecap="round"/></g>`;
+  const ves = [[86, 108], [104, 114], [122, 106], [140, 114], [156, 106], [96, 126], [116, 126], [136, 126], [152, 124], [112, 94], [134, 94]].map(([x, y]) =>
+    s.ball(x, y, 7.2, 7.2, '#62b59e', { sw: 0.9, shine: 0.62, shade: 0.22 }) + `<circle cx="${x}" cy="${y}" r="2.2" fill="#e6fbf4" opacity="0.7"/>`).join('');
+
+  // Released neurotransmitter molecules crossing the synaptic cleft.
+  const nt = [[88, 148], [104, 151], [118, 147], [132, 152], [148, 148], [124, 154], [96, 154]].map(([x, y]) =>
+    `<circle cx="${x}" cy="${y}" r="2.6" fill="#4aa892" stroke="#286659" stroke-width="0.6"/>`).join('');
+
+  // Ligand-gated ion channel receptors embedded in the postsynaptic density.
+  const receptors = [80, 100, 120, 140, 160].map((x) =>
+    `<rect x="${x - 5.5}" y="151" width="11" height="16" rx="4" fill="${s.linear([[0, '#a6ded0'], [0.45, '#56ab96'], [1, '#367868']], [0, 0, 1, 0])}" stroke="#295d51" stroke-width="0.95"/>`
+    + `<path d="M${x} 153V165" stroke="#eefbf7" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>`).join('');
+
+  return art(240, 240, s,
+    `<path d="${preD}" fill="${preGrad}" stroke="${darker('#bf8c34', 0.48)}" stroke-width="1.45" stroke-linejoin="round"/>`
+    + `${m}${ves}`
+    + `<path d="${postD}" fill="${postGrad}" stroke="${darker('#7161a8', 0.50)}" stroke-width="1.45" stroke-linejoin="round"/>`
+    + `${receptors}${nt}`);
+}
+
+/** 17. Action potential waveform: resting potential, threshold, depolarization upstroke, overshoot, repolarization, hyperpolarization. */
+export function actionPotential(t = {}) {
+  const s = studio('acp');
+  const axisCol = t.line ?? '#44515d';
+  const dark = Boolean(t.line) && parseInt(t.line.slice(1, 3), 16) > 128;
+  const muted = dark ? '#8a99a8' : '#7b8794';
+  const card = dark ? '#1f262e' : '#f6f8fa';
+  const border = dark ? '#384350' : '#d5dde5';
+
+  // Softly framed oscilloscope-style plot background.
+  const panel = `<rect x="10" y="14" width="232" height="186" rx="14" fill="${card}" stroke="${border}" stroke-width="1.4"/>`;
+  // Axes + 0 mV reference + dashed threshold (-55 mV) + resting (-70 mV) guide.
+  const axes = `<path d="M48 30V178H228" fill="none" stroke="${axisCol}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="M48 76H224" fill="none" stroke="${muted}" stroke-width="1.15" opacity="0.48"/>`
+    + `<path d="M48 132H224" fill="none" stroke="#d98b44" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.88"/>`;
+
+  // Classic action potential waveform path: rest (150) -> threshold (132) -> peak +30 (42) -> repol -> hyperpol (166) -> rest (150).
+  const wavePts = [[52, 150], [80, 150], [92, 146], [102, 132], [112, 86], [120, 44], [126, 42], [134, 74], [146, 128], [158, 162], [170, 166], [188, 155], [208, 150], [222, 150]];
+  const smoothWave = poly(spline(wavePts, 2.5));
+  const area = `${smoothWave}L222 150L52 150Z`;
+  const fillGrad = s.linear([[0, '#e5655b', 0.28], [0.65, '#e5655b', 0.08], [1, '#588ec9', 0.14]], [0, 0, 0, 1]);
+  // Softly glowing waveform stroke + highlighted peak & threshold dots.
+  const strokeGrad = s.linear([[0, '#5a8ec9'], [0.35, '#d98b44'], [0.55, '#d44d47'], [0.78, '#5a8ec9'], [1, '#5a8ec9']], [0, 0, 1, 0]);
+  const curve = `<path d="${area}" fill="${fillGrad}"/><path d="${smoothWave}" fill="none" stroke="${strokeGrad}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const dots = s.ball(102, 132, 4.8, 4.8, '#e09444', { sw: 0.9 }) + s.ball(123, 42, 5.4, 5.4, '#d44d47', { sw: 0.9 }) + s.ball(166, 166, 4.8, 4.8, '#5587c4', { sw: 0.9 });
+  const labels = `<text x="42" y="81" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="${muted}">0</text>`
+    + `<text x="42" y="155" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="${muted}">−70</text>`
+    + `<text x="42" y="48" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="${muted}">+30</text>`;
+
+  return art(252, 212, s, `${panel}${axes}${curve}${dots}${labels}`);
+}
+
+/** 18. Spinal cord cross-section: oval white matter, butterfly gray matter with dorsal/ventral horns, central canal, dorsal & ventral roots. */
+export function spinalCord() {
+  const s = studio('spc');
+  // Dorsal (top) & ventral (bottom) nerve roots with oval dorsal root ganglia on both sides.
+  const roots = tree([
+    [[54, 72, 9], [36, 54, 8], [16, 48, 8]],
+    [[54, 128, 9], [34, 146, 8], [16, 152, 8]],
+    [[206, 72, 9], [224, 54, 8], [244, 48, 8]],
+    [[206, 128, 9], [226, 146, 8], [244, 152, 8]],
+  ], '#e7c16a', { layers: 5, edge: 0.9, shade: 0.24, shine: 0.48 }).all;
+  const drg = s.ball(32, 52, 12, 8.5, '#e7c16a', { rot: 22, sw: 1.1, shine: 0.55 }) + s.ball(228, 52, 12, 8.5, '#e7c16a', { rot: -22, sw: 1.1, shine: 0.55 });
+
+  // Oval ivory-cream white matter with subtle dorsal median sulcus and ventral median fissure.
+  const whiteD = 'M130 34C178 34 214 60 214 100C214 140 178 166 134 166C132 150 132 142 130 142C128 142 128 150 126 166C82 166 46 140 46 100C46 60 82 34 130 34Z';
+  const whiteGrad = s.radial([[0, '#fdfaf3'], [0.62, '#efe6d8'], [1, '#d3c5b4']], { cx: 0.40, cy: 0.32, r: 0.78 });
+  const sulcus = `<path d="M130 34V80" fill="none" stroke="#b3a291" stroke-width="1.6" stroke-linecap="round"/>`;
+
+  // Signature warm-taupe/rose butterfly-shaped gray matter (slender dorsal horns, broader ventral motor horns, gray commissure).
+  const grayD = 'M130 88C144 88 150 74 158 58C164 48 176 50 174 62C170 76 166 86 174 96C184 106 186 124 176 136C166 146 150 142 144 128C140 116 138 112 130 112C122 112 120 116 116 128C110 142 94 146 84 136C74 124 76 106 86 96C94 86 90 76 86 62C84 50 96 48 102 58C110 74 116 88 130 88Z';
+  const grayGrad = s.radial([[0, '#dcb2a2'], [0.55, '#c28b7c'], [1, '#9d685e']], { cx: 0.42, cy: 0.35, r: 0.72 });
+  const canal = `<circle cx="130" cy="100" r="4.2" fill="#f7f1e6" stroke="#7c4f49" stroke-width="1.2"/>`;
+
+  return art(260, 200, s,
+    `${roots}${drg}`
+    + `<path d="${whiteD}" fill="${whiteGrad}" stroke="#9b8b7c" stroke-width="1.5" stroke-linejoin="round"/>`
+    + `${sulcus}<path d="${grayD}" fill="${grayGrad}" stroke="${darker('#c28b7c', 0.48)}" stroke-width="1.35" stroke-linejoin="round"/>${canal}`);
+}
+
+/** 19. Stomach cutaway: J-shaped esophagus, fundus, body, pylorus, and cutaway window revealing rosy undulating gastric rugae. */
+export function stomach() {
+  const s = studio('stm');
+  // Classic J-shaped stomach silhouette (esophagus top-left, rounded fundus top-right, greater curvature right/bottom, pylorus & duodenum bottom-left).
+  const stomD = 'M82 16H104V58C116 42 144 36 168 50C202 70 218 116 206 160C194 202 152 222 108 214C86 210 68 198 54 198C40 198 30 208 24 220L10 206C20 186 38 172 60 172C78 172 96 178 114 172C136 164 142 138 128 118C116 102 96 98 84 82C80 74 82 48 82 16Z';
+  const stomGrad = s.radial([[0, '#f8cfc4'], [0.45, '#e59a8d'], [0.85, '#c26965'], [1, '#a34e51']], { cx: 0.46, cy: 0.32, r: 0.78 });
+
+  // Cutaway interior window exposing deeper pink mucosa and undulating longitudinal rugae folds.
+  const winD = 'M116 84C138 64 176 74 188 106C198 136 184 178 148 194C122 204 94 198 78 188C104 184 128 176 140 156C152 134 140 104 116 84Z';
+  const winGrad = s.radial([[0, '#d86e6c'], [0.65, '#b64a4f'], [1, '#8c313b']], { cx: 0.45, cy: 0.42, r: 0.72 });
+  const rugae = [
+    'M138 78C152 96 156 122 146 148C138 168 122 182 98 190',
+    'M156 80C170 100 172 128 160 156C150 176 134 188 116 194',
+    'M172 94C182 114 180 140 168 164C160 178 148 188 138 192',
+  ].map((d) =>
+    `<path d="${d}" fill="none" stroke="#7d2531" stroke-width="3.2" stroke-linecap="round" opacity="0.52"/>`
+    + `<path d="${d}" transform="translate(-1.6 -1.2)" fill="none" stroke="#f6bbb2" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>`).join('');
+
+  const sheen = `<path d="M138 52C168 58 192 84 198 118" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity="0.35"/>`;
+  const esoMouth = `<ellipse cx="93" cy="16" rx="11" ry="3.8" fill="#a04b4f" stroke="#854246" stroke-width="1.2"/>`;
+
+  return art(232, 236, s,
+    `<path d="${stomD}" fill="${stomGrad}" stroke="${darker('#d67f76', 0.50)}" stroke-width="1.5" stroke-linejoin="round"/>`
+    + `<clipPath id="soft-stm-w"><path d="${winD}"/></clipPath>`
+    + `<path d="${winD}" fill="${winGrad}" stroke="#f3cfc4" stroke-width="2.4" stroke-linejoin="round"/>`
+    + `<g clip-path="url(#soft-stm-w)">${rugae}</g>`
+    + `${sheen}${esoMouth}`);
+}
+
+/** 20. Intestinal villi: three mucosal villi with columnar enterocytes, capillary loops, and central lymphatic lacteals. */
+export function intestinalVilli() {
+  const s = studio('inv');
+  // Submucosa base strip at the bottom.
+  const baseD = 'M14 176H246V214H14Z';
+  const base = `<path d="${baseD}" fill="${s.linear([[0, '#f3d0c4'], [0.6, '#dfa89b'], [1, '#c2837a']], [0, 0, 0, 1])}" stroke="#965b58" stroke-width="1.35"/>`;
+
+  // Three finger-like mucosal villi rising from the lamina propria.
+  const villus = (cx, h) => {
+    const top = 178 - h;
+    const w = 31;
+    const outerD = `M${cx - w} 180V${top + 28}C${cx - w} ${top - 6} ${cx + w} ${top - 6} ${cx + w} ${top + 28}V180Z`;
+    const coreD = `M${cx - w + 10} 180V${top + 30}C${cx - w + 10} ${top + 8} ${cx + w - 10} ${top + 8} ${cx + w - 10} ${top + 30}V180Z`;
+    const epi = `<path d="${outerD}" fill="${s.linear([[0, '#fbe1c8'], [0.45, '#ecb994'], [1, '#cf9470']], [0, 0, 1, 0])}" stroke="#9d6b4e" stroke-width="1.35"/>`;
+    const core = `<path d="${coreD}" fill="${s.radial([[0, '#fae6de'], [0.8, '#ecc4b8'], [1, '#d6a49a']], { cx: 0.4, cy: 0.35, r: 0.78 })}" stroke="#b87e76" stroke-width="0.9"/>`;
+    // Columnar enterocyte divisions & basal nuclei around the villus rim.
+    let cells = '';
+    for (let y = top + 34; y <= 166; y += 16) {
+      cells += `<path d="M${cx - w} ${y}H${cx - w + 10}M${cx + w - 10} ${y}H${cx + w}" stroke="#b57d5e" stroke-width="0.85" opacity="0.65"/>`
+        + `<circle cx="${cx - w + 5}" cy="${y - 8}" r="2.1" fill="#6d5ca8"/>`
+        + `<circle cx="${cx + w - 5}" cy="${y - 8}" r="2.1" fill="#6d5ca8"/>`;
+    }
+    // Central green-gold lymphatic lacteal + red-to-blue capillary loop.
+    const lacteal = tube([[cx, 184, 7.5], [cx, top + 54, 7], [cx, top + 28, 6.5]], 7, '#9ec97b', { layers: 4, edge: 0.7, shade: 0.22, shine: 0.48 });
+    const capArt = tube([[cx - 10, 184, 4.4], [cx - 13, top + 56, 4], [cx - 10, top + 22, 3.6], [cx, top + 16, 3.6]], 4, '#d44c47', { layers: 4, edge: 0.55, cap: false });
+    const capVen = tube([[cx, top + 16, 3.6], [cx + 10, top + 22, 3.6], [cx + 13, top + 56, 4], [cx + 10, 184, 4.4]], 4, '#4e7ab5', { layers: 4, edge: 0.55, cap: false });
+    return epi + core + cells + capArt + capVen + lacteal;
+  };
+
+  // Basal horizontal feeding artery, vein, and lymphatic duct running across the submucosa.
+  const subVessels = tube([[18, 188, 7], [242, 188, 7]], 7, '#d44c47', { layers: 4, edge: 0.6, cap: false })
+    + tube([[18, 198, 7], [242, 198, 7]], 7, '#4e7ab5', { layers: 4, edge: 0.6, cap: false })
+    + tube([[18, 207, 5.5], [242, 207, 5.5]], 5.5, '#9ec97b', { layers: 4, edge: 0.55, cap: false });
+
+  return art(260, 224, s, `${base}${villus(52, 134)}${villus(130, 152)}${villus(208, 134)}${subVessels}`);
+}
+
+/** 21. Thyroid gland: butterfly-shaped bilobed coral-rose gland straddling the cartilage-ringed ivory trachea. */
+export function thyroid() {
+  const s = studio('thy');
+  // Trachea & larynx (thyroid cartilage shield above, C-ringed trachea descending below).
+  const trachGrad = s.linear([[0, '#d5c6ba'], [0.28, '#fbf6f0'], [0.65, '#e8ddd2'], [1, '#baa9a0']], [0, 0, 1, 0]);
+  const trachea = `<path d="M98 16H142V226H98Z" fill="${trachGrad}" stroke="#8e7d78" stroke-width="1.4"/>`
+    + `<ellipse cx="120" cy="16" rx="22" ry="6" fill="#9a837f" stroke="#85716d" stroke-width="1.2"/>`;
+  // Shield-like thyroid cartilage (Adam's apple) at top.
+  const larynx = `<path d="M88 30C98 24 112 28 120 38C128 28 142 24 152 30L148 74C138 80 128 78 120 74C112 78 102 80 92 74Z" fill="${s.linear([[0, '#e5d8cb'], [0.35, '#fbf7f2'], [0.75, '#e2d4c7'], [1, '#bbaaa0']], [0, 0, 1, 0])}" stroke="#8d7c76" stroke-width="1.35" stroke-linejoin="round"/>`;
+  const rings = [94, 110, 126, 142, 158, 174, 190, 206].map((y) =>
+    `<path d="M98 ${y}Q120 ${y + 6} 142 ${y}" fill="none" stroke="#9e8c86" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<path d="M99 ${y - 2}Q120 ${y + 4} 141 ${y - 2}" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.72"/>`).join('');
+
+  // Butterfly-shaped bilobed coral-rose thyroid gland wrapping across the front of the trachea via its central isthmus.
+  const glandD = 'M120 112C132 112 138 104 144 86C150 68 168 62 180 76C194 94 196 134 184 162C174 184 152 192 140 176C134 168 134 150 120 150C106 150 106 168 100 176C88 192 66 184 56 162C44 134 46 94 60 76C72 62 90 68 96 86C102 104 108 112 120 112Z';
+  const glandGrad = s.radial([[0, '#f8bfb6'], [0.44, '#df7971'], [0.85, '#b64c4d'], [1, '#983940']], { cx: 0.36, cy: 0.30, r: 0.80 });
+  const sheen = `<ellipse cx="76" cy="118" rx="14" ry="32" transform="rotate(-10 76 118)" fill="${s.radial([[0, '#ffffff', 0.30], [1, '#ffffff', 0]], { cx: 0.5, cy: 0.5, r: 0.5 })}"/>`
+    + `<ellipse cx="164" cy="118" rx="14" ry="32" transform="rotate(10 164 118)" fill="${s.radial([[0, '#ffffff', 0.24], [1, '#ffffff', 0]], { cx: 0.5, cy: 0.5, r: 0.5 })}"/>`;
+  // Subtle surface lobulation & fine thyroidal vessels.
+  const vessels = `<path d="M72 86C78 108 74 136 82 162M168 86C162 108 166 136 158 162" fill="none" stroke="#9d343d" stroke-width="1.35" stroke-linecap="round" opacity="0.45"/>`;
+
+  return art(240, 240, s, `${trachea}${rings}${larynx}<path d="${glandD}" fill="${glandGrad}" stroke="${darker('#df7971', 0.52)}" stroke-width="1.5" stroke-linejoin="round"/>${sheen}${vessels}`);
+}
+
+/** 22. Chloroplast cutaway: double green envelope, stacked thylakoid grana discs, and connecting stroma lamellae. */
+export function chloroplast() {
+  const s = studio('chl');
+  const outerD = 'M14 100C14 44 62 22 128 22C194 22 242 44 242 100C242 156 194 178 128 178C62 178 14 156 14 100Z';
+  const innerD = 'M25 100C25 53 68 33 128 33C188 33 231 53 231 100C231 147 188 167 128 167C68 167 25 147 25 100Z';
+  const oGrad = s.linear([[0, '#9bd497'], [0.24, '#6cb26c'], [0.72, '#43844a'], [1, '#2f653a']], [0, 0, 0, 1]);
+  const stromaGrad = s.radial([[0, '#e2f4d8'], [0.65, '#c0e4b4'], [1, '#94c98b']], { cx: 0.42, cy: 0.36, r: 0.74 });
+
+  // Stroma lamellae bridges linking the grana stacks.
+  const lamellae = `<path d="M74 96L124 88L178 96M74 114L128 122L180 112M126 104L184 82" fill="none" stroke="#3f8248" stroke-width="4.5" stroke-linecap="round"/>`
+    + `<path d="M74 96L124 88L178 96M74 114L128 122L180 112M126 104L184 82" fill="none" stroke="#8fd08a" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>`;
+
+  // Stacked coin-like thylakoid discs (grana).
+  const discGrad = s.linear([[0, '#8dd286'], [0.35, '#59a65a'], [1, '#36753f']], [0, 0, 1, 0]);
+  const granum = (cx, baseY, count, rx = 20) => {
+    let out = '';
+    for (let i = 0; i < count; i += 1) {
+      const y = baseY - i * 8.5;
+      out += `<path d="M${cx - rx} ${y}V${y + 6.5}A${rx} 6 0 0 0 ${cx + rx} ${y + 6.5}V${y}Z" fill="${discGrad}" stroke="#2b5d34" stroke-width="0.95"/>`
+        + `<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="6" fill="${s.dome('#6cb86a', { shine: 0.55, shade: 0.22 })}" stroke="#2b5d34" stroke-width="0.95"/>`;
+    }
+    return out;
+  };
+  const grana = granum(74, 126, 5, 20) + granum(130, 134, 6, 21) + granum(184, 122, 5, 19);
+  const starch = s.ball(100, 62, 11, 6.5, '#f4e6c2', { rot: -12, sw: 0.85, shine: 0.5 });
+
+  return art(256, 200, s,
+    `<g transform="rotate(-7 128 100)">`
+    + `<path d="${outerD}" fill="${oGrad}" stroke="#285832" stroke-width="1.6"/>`
+    + `<path d="M40 48C74 32 142 28 198 42" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.34"/>`
+    + `<path d="${innerD}" fill="${stromaGrad}" stroke="#4e9454" stroke-width="1.2"/>`
+    + `${starch}${lamellae}${grana}`
+    + '</g>');
+}
+
 export const SOFT_PHYSIOLOGY = {
   heart,
   lungs,
@@ -360,4 +736,15 @@ export const SOFT_PHYSIOLOGY = {
   'mitochondrion-damaged': mitochondrionDamaged,
   nucleus,
   golgi,
+  'heart-chambers': heartChambers,
+  alveolus,
+  'capillary-bed': capillaryBed,
+  neuron,
+  synapse,
+  'action-potential': actionPotential,
+  'spinal-cord': spinalCord,
+  stomach,
+  'intestinal-villi': intestinalVilli,
+  thyroid,
+  chloroplast,
 };

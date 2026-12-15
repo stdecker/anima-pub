@@ -34,6 +34,7 @@ const lipidPE = (c, x, y, s, color) => c.l(`M${x - 4} ${y}Q${x - 7} ${y + s * 16
 export const MITO_ICONS = [
   { id: 'mitochondrion', title: 'Mitochondrion', tags: ['organelle', 'cristae'], draw: (c) => mito(c) },
   { id: 'mitochondrion-damaged', title: 'Damaged mitochondrion (swollen, few cristae)', tags: ['organelle', 'disease'], draw: (c) => mito(c, true) },
+  { id: 'chloroplast', title: 'Chloroplast', tags: ['organelle', 'photosynthesis', 'thylakoid', 'grana', 'bioenergetics', 'energy cascade'] },
   { id: 'crista', title: 'Crista with ATP synthase rows', tags: ['membrane', 'ultrastructure'], draw: (c) => {
     const d = 'M8 106H36V38Q36 14 60 14T84 38V106H112';
     let out = c.l(d, 'ink', 13) + c.l(d, 'orange', 9.5) + c.l(d, c.lt('orange', 0.5), 2.2);
