@@ -26,6 +26,7 @@ import { SOFT_CORE } from './soft-physiology-core.mjs';
 import { SOFT_ADVANCED } from './soft-physiology-advanced.mjs';
 import { SOFT_METABOLIC_PHYS } from './soft-physiology-metabolic.mjs';
 import { SOFT_BIO_LAB } from './soft-bioenergetics-lab.mjs';
+import { SOFT_EXTRA } from './soft-physiology-extra.mjs';
 import { SOFT_PEOPLE } from './soft-people.mjs';
 import { SOFT_BATCH } from './soft-batch.mjs';
 import { SOFT_SKIN } from './soft-skin.mjs';
@@ -48,12 +49,17 @@ const PHYSIOLOGY_ICONS = [
   ['active-transport', 'Primary active transport (ATP pump)', ['membrane transport', 'atpase', 'pump', 'uphill', 'atp'], 'schematic'],
   ['endocytosis', 'Receptor-mediated endocytosis', ['membrane transport', 'clathrin', 'vesicle', 'endosome', 'uptake'], 'schematic'],
   ['gpcr-signaling', 'G-protein coupled receptor (7-TM)', ['cell signaling', 'gpcr', 'g protein', 'receptor', 'transmembrane'], 'schematic'],
+  ['dna-transcription', 'DNA transcription (RNA polymerase)', ['molecular biology', 'dna', 'mrna', 'rna polymerase', 'gene expression'], 'schematic'],
+  ['ribosome-translation', 'Ribosome translation (protein synthesis)', ['molecular biology', 'ribosome', 'mrna', 'trna', 'polypeptide'], 'schematic'],
+  ['mitosis-cycle', 'Cell cycle (G₁, S, G₂, M)', ['cell biology', 'mitosis', 'proliferation', 'cell division'], 'schematic'],
   ['heart-chambers', 'Heart cross-section (four chambers)', ['cardiovascular', 'atrium', 'ventricle', 'valve', 'circulation'], 'drawing'],
   ['cardiac-conduction', 'Cardiac conduction system (SA/AV & Purkinje)', ['cardiovascular', 'pacemaker', 'sa node', 'av node', 'purkinje', 'bundle of his'], 'drawing'],
   ['cardiac-action-potential', 'Cardiac action potential (plateau phase)', ['cardiovascular', 'myocyte', 'plateau', 'calcium', 'repolarization'], 'schematic'],
   ['ecg-waveform', 'ECG waveform (P-QRS-T)', ['cardiovascular', 'electrocardiogram', 'ekg', 'cardiac cycle'], 'schematic'],
   ['frank-starling', 'Frank–Starling curve (cardiac output)', ['cardiovascular', 'preload', 'stroke volume', 'inotropy', 'edv'], 'schematic'],
   ['pressure-volume-loop', 'Cardiac pressure–volume loop', ['cardiovascular', 'lv', 'stroke work', 'cardiac cycle', 'espvr'], 'schematic'],
+  ['cardiac-cycle-wiggers', 'Cardiac cycle (Wiggers diagram)', ['cardiovascular', 'aortic pressure', 'lv pressure', 'ecg', 'systole', 'diastole'], 'schematic'],
+  ['starling-capillary-forces', 'Starling capillary forces (filtration vs. reabsorption)', ['cardiovascular', 'microcirculation', 'hydrostatic', 'oncotic', 'edema'], 'schematic'],
   ['baroreceptor-reflex', 'Baroreceptor reflex (aortic arch)', ['cardiovascular', 'blood pressure', 'homeostasis', 'medulla', 'autonomic'], 'drawing'],
   ['alveolus', 'Pulmonary alveolus and capillaries', ['respiratory', 'gas exchange', 'lungs', 'oxygen', 'co2'], 'drawing'],
   ['ventilatory-mechanics', 'Diaphragm and breathing mechanics', ['respiratory', 'ventilation', 'diaphragm', 'inspiration', 'boyles law'], 'drawing'],
@@ -69,7 +75,11 @@ const PHYSIOLOGY_ICONS = [
   ['sympathetic-vs-parasympathetic', 'Sympathetic vs. parasympathetic balance', ['autonomic', 'fight or flight', 'rest and digest', 'ans'], 'schematic'],
   ['outer-middle-inner-ear', 'Ear anatomy (tympanic membrane, ossicles & cochlea)', ['sensory', 'auditory', 'hearing', 'ossicles', 'eardrum', 'cochlea'], 'drawing'],
   ['olfactory-epithelium', 'Olfactory bulb and sensory neurons', ['sensory', 'smell', 'olfaction', 'odorant', 'cribriform'], 'drawing'],
+  ['photoreceptors', 'Retinal rod and cone photoreceptors', ['sensory', 'vision', 'retina', 'rod', 'cone', 'opsins'], 'drawing'],
+  ['pacinian-corpuscle', 'Pacinian corpuscle (mechanoreceptor)', ['sensory', 'touch', 'pressure', 'somatosensory', 'skin'], 'drawing'],
   ['countercurrent-multiplier', 'Loop of Henle countercurrent multiplier', ['renal', 'kidney', 'osmolarity', 'urine concentration', 'medulla'], 'schematic'],
+  ['juxtaglomerular-apparatus', 'Juxtaglomerular apparatus (JGA)', ['renal', 'macula densa', 'renin', 'afferent arteriole', 'gfr'], 'drawing'],
+  ['nephron-transport', 'Nephron transport (filtration, reabsorption, secretion)', ['renal', 'kidney', 'urine formation', 'tubule', 'clearance'], 'schematic'],
   ['raas-axis', 'Renin–angiotensin–aldosterone system (RAAS)', ['renal', 'endocrine', 'blood pressure', 'angiotensin', 'aldosterone', 'renin'], 'schematic'],
   ['acid-base-buffer', 'Bicarbonate acid–base buffer balance', ['acid-base', 'ph', 'bicarbonate', 'co2', 'respiratory', 'renal'], 'schematic'],
   ['stomach', 'Stomach cutaway', ['digestive', 'gastric', 'rugae', 'gi'], 'drawing'],
@@ -93,6 +103,9 @@ const PHYSIOLOGY_ICONS = [
   ['thermoregulation', 'Thermoregulation (heat balance)', ['homeostasis', 'temperature', 'fever', 'sweat', 'shivering'], 'schematic'],
   ['ovarian-cycle', 'Ovarian cycle (follicle to corpus luteum)', ['reproductive', 'ovulation', 'follicle', 'corpus luteum', 'oocyte'], 'drawing'],
   ['hormone-cycle-plot', 'Menstrual hormone cycle (LH, E₂, P₄)', ['reproductive', 'endocrine', 'lh surge', 'estrogen', 'progesterone'], 'schematic'],
+  ['fertilization', 'Fertilization (sperm and oocyte)', ['reproductive', 'sperm', 'oocyte', 'zona pellucida', 'conception'], 'drawing'],
+  ['placenta-exchange', 'Placental maternal–fetal exchange', ['reproductive', 'placenta', 'chorionic villi', 'fetal circulation'], 'drawing'],
+  ['calcium-homeostasis', 'Calcium homeostasis (PTH vs. calcitonin)', ['endocrine', 'calcium', 'pth', 'calcitonin', 'bone', 'kidney'], 'schematic'],
   ['taste-bud', 'Taste bud (gustatory receptors)', ['sensory', 'gustation', 'taste', 'tongue', 'chemoreceptor'], 'drawing'],
   ['arterial-plaque', 'Atherosclerosis (arterial plaque)', ['cardiovascular', 'pathology', 'plaque', 'cholesterol', 'stenosis'], 'drawing'],
   ['lymph-node', 'Lymph node cutaway', ['lymphatic', 'immune', 'follicle', 'germinal center', 'lymph'], 'drawing'],
@@ -126,7 +139,7 @@ const schematic = new Set(TRANSPORT_ICONS.map((i) => i.id).concat('ucp1', 'mcu',
 const seen = new Map();
 for (const [group, , list] of ICON_GROUPS) for (const it of list) if (!seen.has(it.id)) seen.set(it.id, { basis: schematic.has(it.id) ? 'schematic' : 'drawing', ...it, group });
 // Softly shaded drawings take the place of the flat ones with the same id.
-for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
+for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_SYSTEMS, ...SOFT_CORE, ...SOFT_ADVANCED, ...SOFT_METABOLIC_PHYS, ...SOFT_BIO_LAB, ...SOFT_EXTRA, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
   const it = seen.get(id); if (!it) throw new Error(`soft icon "${id}" has no entry in the icon lists`);
   const made = {}; it.soft = true;
   it.draw = ({ T, theme }) => (made[theme] ??= fit(build({ line: T.line, halo: T.page })));
