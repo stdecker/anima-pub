@@ -22,6 +22,7 @@ import { SOFT_ORGANS } from './soft-organs.mjs';
 import { SOFT_MUSCLE } from './soft-muscle.mjs';
 import { SOFT_PHYSIOLOGY } from './soft-physiology.mjs';
 import { SOFT_SYSTEMS } from './soft-systems.mjs';
+import { SOFT_CORE } from './soft-physiology-core.mjs';
 import { SOFT_PEOPLE } from './soft-people.mjs';
 import { SOFT_BATCH } from './soft-batch.mjs';
 import { SOFT_SKIN } from './soft-skin.mjs';
@@ -36,8 +37,19 @@ const PEOPLE_ICONS = Object.keys(HUMANS).map((id) => ({ id, title: HUMAN_TITLES[
 const EXTRA_ICONS = [{ id: 'mouse-brown', title: 'Mouse, brown coat', tags: ['animal model'] }, { id: 'rat', title: 'Rat', tags: ['animal model'] }, { id: 'antibody', title: 'Antibody (IgG)', basis: 'schematic', tags: ['immunoglobulin', 'western blot', 'elisa'] }];
 
 const PHYSIOLOGY_ICONS = [
+  ['homeostasis-feedback', 'Negative feedback loop (homeostasis)', ['homeostasis', 'feedback', 'set point', 'sensor', 'effector', 'regulation'], 'schematic'],
+  ['activation-energy', 'Activation energy diagram (enzyme catalysis)', ['thermodynamics', 'bioenergetics', 'enzyme', 'ea', 'delta g', 'reaction'], 'schematic'],
+  ['free-energy-gradient', 'Coupled exergonic and endergonic reactions (ΔG)', ['thermodynamics', 'bioenergetics', 'free energy', 'atp', 'coupling'], 'schematic'],
+  ['entropy-diffusion', 'Diffusion down a concentration gradient (entropy)', ['thermodynamics', 'entropy', 'diffusion', 'gradient', 'equilibrium'], 'schematic'],
+  ['passive-diffusion', 'Facilitated diffusion through a channel', ['membrane transport', 'channel', 'passive', 'gradient', 'diffusion'], 'schematic'],
+  ['active-transport', 'Primary active transport (ATP pump)', ['membrane transport', 'atpase', 'pump', 'uphill', 'atp'], 'schematic'],
+  ['endocytosis', 'Receptor-mediated endocytosis', ['membrane transport', 'clathrin', 'vesicle', 'endosome', 'uptake'], 'schematic'],
+  ['gpcr-signaling', 'G-protein coupled receptor (7-TM)', ['cell signaling', 'gpcr', 'g protein', 'receptor', 'transmembrane'], 'schematic'],
   ['heart-chambers', 'Heart cross-section (four chambers)', ['cardiovascular', 'atrium', 'ventricle', 'valve', 'circulation'], 'drawing'],
   ['ecg-waveform', 'ECG waveform (P-QRS-T)', ['cardiovascular', 'electrocardiogram', 'ekg', 'cardiac cycle'], 'schematic'],
+  ['frank-starling', 'Frank–Starling curve (cardiac output)', ['cardiovascular', 'preload', 'stroke volume', 'inotropy', 'edv'], 'schematic'],
+  ['pressure-volume-loop', 'Cardiac pressure–volume loop', ['cardiovascular', 'lv', 'stroke work', 'cardiac cycle', 'espvr'], 'schematic'],
+  ['baroreceptor-reflex', 'Baroreceptor reflex (aortic arch)', ['cardiovascular', 'blood pressure', 'homeostasis', 'medulla', 'autonomic'], 'drawing'],
   ['alveolus', 'Pulmonary alveolus and capillaries', ['respiratory', 'gas exchange', 'lungs', 'oxygen', 'co2'], 'drawing'],
   ['spirometry', 'Lung volumes (spirometry trace)', ['respiratory', 'tidal volume', 'vital capacity', 'irv', 'erv', 'rv'], 'schematic'],
   ['oxyhemoglobin-curve', 'Oxyhemoglobin dissociation curve', ['respiratory', 'hemoglobin', 'oxygen', 'bohr effect', 'p50'], 'schematic'],
@@ -58,7 +70,10 @@ const PHYSIOLOGY_ICONS = [
   ['vesicle-exocytosis', 'Vesicle exocytosis (secretion)', ['cell transport', 'membrane', 'secretion', 'vesicle', 'fusion'], 'schematic'],
   ['macrophage', 'Macrophage (phagocyte)', ['immune', 'phagocytosis', 'innate immunity', 'leukocyte'], 'drawing'],
   ['neutrophil', 'Neutrophil (granulocyte)', ['immune', 'leukocyte', 'innate immunity', 'inflammation', 'pmn'], 'drawing'],
+  ['lymphocyte', 'Lymphocyte (T cell / B cell)', ['immune', 'adaptive immunity', 'leukocyte', 'receptor'], 'drawing'],
+  ['antigen-presentation', 'Antigen presentation (APC to T cell)', ['immune', 'mhc', 'tcr', 'adaptive immunity', 'synapse'], 'schematic'],
   ['platelet', 'Activated platelets and fibrin clot', ['hemostasis', 'coagulation', 'clotting', 'blood', 'fibrin'], 'drawing'],
+  ['bone-remodeling', 'Compact bone osteon (Haversian system)', ['skeletal', 'bone', 'osteocyte', 'lamellae', 'histology'], 'drawing'],
 ].map(([id, title, tags, basis]) => ({ id, title, tags, basis }));
 
 const HYDRATION_ICONS = [
@@ -80,7 +95,7 @@ const schematic = new Set(TRANSPORT_ICONS.map((i) => i.id).concat('ucp1', 'mcu',
 const seen = new Map();
 for (const [group, , list] of ICON_GROUPS) for (const it of list) if (!seen.has(it.id)) seen.set(it.id, { basis: schematic.has(it.id) ? 'schematic' : 'drawing', ...it, group });
 // Softly shaded drawings take the place of the flat ones with the same id.
-for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_SYSTEMS, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
+for (const [id, build] of Object.entries({ ...SOFT_KIDNEY, ...SOFT_PROTEINS, ...SOFT_STUDIES, ...SOFT_ORGANS, ...SOFT_MUSCLE, ...SOFT_PHYSIOLOGY, ...SOFT_SYSTEMS, ...SOFT_CORE, ...SOFT_PEOPLE, ...SOFT_BATCH, ...SOFT_SKIN, ...SOFT_DEVICE, ...SOFT_FLUIDS, ...SOFT_SCENES, ...SOFT_INSTRUMENTS, ...HUMANS })) {
   const it = seen.get(id); if (!it) throw new Error(`soft icon "${id}" has no entry in the icon lists`);
   const made = {}; it.soft = true;
   it.draw = ({ T, theme }) => (made[theme] ??= fit(build({ line: T.line, halo: T.page })));
